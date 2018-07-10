@@ -49,7 +49,8 @@ $ sudo  systemctl enable docker
 * [Postup na oficiálních stránkách](https://docs.docker.com/compose/install/)
 * Použité příkazy:
 ```
-`### Download Docker Compose`
+
+### Download Docker Compose
 $ sudo  curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
 
 ### Allow executing
