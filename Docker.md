@@ -1,3 +1,8 @@
+#### Proměnné v textu
+| Proměnná | Popis | Příklad |
+|:-| :-| :-|
+| ${COMPOSE_HOME} | Adresář, ve kterém bude soubor s konfigurací pro docker-compose | `/home/docker/compose` |
+
 ## Docker
 
 ### Instalace Docker na CentOS 7:
