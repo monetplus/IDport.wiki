@@ -110,8 +110,6 @@ services:
 
     pushsrv:
         image: 172.27.185.100:8083/idport-app-pushsrv
-        ports:
-          - "8090:8080"
         environment:
           - "IDPORT_DB_ADDRESS=casedb"
         depends_on:
@@ -119,8 +117,6 @@ services:
 
     casedb:
         image: 172.27.185.100:8083/idport-db
-        ports:
-          - "1521:1521"
         healthcheck:
           test: ["CMD", "/usr/sbin/healthcheck.sh"]
           interval: 30s
