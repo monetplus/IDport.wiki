@@ -11,7 +11,7 @@
 * Použité příkazy:
 ```
 ### Remove old versions
-$ sudo  yum remove docker \
+$ sudo yum remove docker \
 docker-client \
 docker-client-latest \
 docker-common \
@@ -33,7 +33,7 @@ $ sudo yum-config-manager \
 https://download.docker.com/linux/centos/docker-ce.repo
 
 ### Install Docker
-$ sudo  yum install  -y docker-ce
+$ sudo yum install -y docker-ce
 
 ### Run Docker deamon
 $ sudo systemctl start docker
@@ -42,7 +42,7 @@ $ sudo systemctl start docker
 $ docker -v
 
 ### (Optional) Run Docker after start
-$ sudo  systemctl enable docker
+$ sudo systemctl enable docker
 ```
 
 ### Instalace docker-compose na CentOS 7
@@ -51,7 +51,7 @@ $ sudo  systemctl enable docker
 ```
 
 ### Download Docker Compose
-$ sudo  curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+$ sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
 
 ### Allow executing
 $ sudo chmod +x /usr/local/bin/docker-compose
@@ -133,7 +133,7 @@ $ docker-compose --project-name idport -f ${COMPOSE_HOME}/docker-compose.yml up 
 ```
 
 #### Docker: Known issues
-(momentně se neprojevuje) Aplikace nastartují dříve, než skončí inicializace databáze (než se provedou SQL skripty, které tvoří schémata, uživatele, vkládají potřebná data...).
+(momentálně se neprojevuje) Aplikace nastartují dříve, než skončí inicializace databáze (než se provedou SQL skripty, které tvoří schémata, uživatele, vkládají potřebná data...).
 Aplikačním serverům se proto nepodaří vytvořit si datasources pro aplikace.
 Řešení je provést restart kontejnerů s aplikačními servery poté, co je databáze připravená.
 
