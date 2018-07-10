@@ -10,39 +10,39 @@
 * [Postup na oficiálních stránkách](https://docs.docker.com/install/linux/docker-ce/centos/)
 * Použité příkazy:
 ```
-`### Remove old versions`
-`$` `sudo`  `yum remove docker \`
-`docker-client \`
-`docker-client-latest \`
-`docker-common \`
-`docker-latest \`
-`docker-latest-logrotate \`
-`docker-logrotate \`
-`docker-selinux \`
-`docker-engine-selinux \`
-`docker-engine`
+### Remove old versions
+$ sudo  yum remove docker \
+docker-client \
+docker-client-latest \
+docker-common \
+docker-latest \
+docker-latest-logrotate \
+docker-logrotate \
+docker-selinux \
+docker-engine-selinux \
+docker-engine
 
-`### Install required tools`
-`$` `sudo`  `yum` `install`  `-y yum-utils \`
-`device-mapper-persistent-data \`
-`lvm2`
+### Install required tools
+$ sudo yum install -y yum-utils \
+device-mapper-persistent-data \
+lvm2
 
-`### Add official repository`
-`$` `sudo`  `yum-config-manager \`
-`--add-repo \`
-`https:``//download``.docker.com``/linux/centos/docker-ce``.repo`
+### Add official repository
+$ sudo yum-config-manager \
+--add-repo \
+https://download.docker.com/linux/centos/docker-ce.repo
 
-`### Install Docker`
-`$` `sudo`  `yum` `install`  `-y docker-ce`
+### Install Docker
+$ sudo  yum install  -y docker-ce
 
-`### Run Docker deamon`
-`$` `sudo`  `systemctl start docker`
+### Run Docker deamon
+$ sudo systemctl start docker
 
-`### Test installation`
-`$ docker -``v`
+### Test installation
+$ docker -v
 
-`### (Optional) Run Docker after start`
-`$` `sudo`  `systemctl` `enable`  `docker`
+### (Optional) Run Docker after start
+$ sudo  systemctl enable docker
 ```
 
 ### Instalace docker-compose na CentOS 7
@@ -50,16 +50,16 @@
 * Použité příkazy:
 ```
 `### Download Docker Compose`
-`$` `sudo`  `curl -L https:``//github``.com``/docker/compose/releases/download/1``.21.2``/docker-compose-``$(``uname`  `-s)-$(``uname`  `-m) -o` `/usr/local/bin/docker-compose`
+$ sudo  curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
 
-`### Allow executing`
-`$` `sudo`  `chmod`  `+x` `/usr/local/bin/docker-compose`
+### Allow executing
+$ sudo chmod +x /usr/local/bin/docker-compose
 
-`### Verify installation`
-`$ docker-compose -version`
+### Verify installation
+$ docker-compose -version
 ```
 ### Spuštění IDPORT
-Ve složce `${COMPOSE_HOME}` je potřeba vytvořit soubor `docker-compose.yml` s následujícím obsahem:
+Ve složce ${COMPOSE_HOME} je potřeba vytvořit soubor docker-compose.yml s následujícím obsahem:
 ```
 version: '3'
 services:
