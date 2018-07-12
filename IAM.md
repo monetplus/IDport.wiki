@@ -1,6 +1,7 @@
 Následující popis je možné zobrazit v http://editor.swagger.io.
 
-```swagger: '2.0'
+```
+swagger: '2.0'
 info:
   description: 'This is a specification of APIs which serve needs of Identity Access Management [external] & authentication server CASE.'
   version: 1.1.1
