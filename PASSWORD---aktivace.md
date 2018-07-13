@@ -62,7 +62,7 @@ OUT     .data.instanceInfo.instanceId
 ## Aktivace instance
 * přepnutí instance do aktivního stavu
 * specifické parametry:
-** IN: `.instanceId` - identifikátor instance
+  * IN: `.instanceId` - identifikátor instance
 * volání endpointu:
 
 **`IAPI/activateInstance`**
