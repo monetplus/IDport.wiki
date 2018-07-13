@@ -7,7 +7,7 @@ Aktivace probíhá ve 4 krocích:
 3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
 
 V případě reaktivace instance pro již aktivní metodu je flow:
-1. [Získání soli](/#získání-soli) **`IAPI/methodParams`**
+1. [Získání soli](#získání-soli) **`IAPI/methodParams`**
 2. [Inicializace instance](#inicializace-instance) **`IAPI/initiateInstance`**
 3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
 
