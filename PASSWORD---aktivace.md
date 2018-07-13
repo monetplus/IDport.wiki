@@ -2,14 +2,14 @@
 Metoda PASSWORD je jednoinstanční, při aktivaci nové instance se stávající aktivní instance deaktivuje.
 
 Aktivace probíhá ve 4 krocích:
-1. [Aktivace metody PASSWORD](https://github.com/monetplus/IDport/wiki/PASSWORD---aktivace#aktivace-metody-password) **`IAPI/activateMethod`**
-2. [Inicializace instance](https://github.com/monetplus/IDport/wiki/PASSWORD---aktivace#inicializace-instance) **`IAPI/initiateInstance`**
-3. [Aktivace instance](https://github.com/monetplus/IDport/wiki/PASSWORD---aktivace#aktivace-instance) **`IAPI/activateInstance`**
+1. [Aktivace metody PASSWORD](#aktivace-metody-password) **`IAPI/activateMethod`**
+2. [Inicializace instance](#inicializace-instance) **`IAPI/initiateInstance`**
+3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
 
 V případě reaktivace instance pro již aktivní metodu je flow:
-1. [Získání soli](https://github.com/monetplus/IDport/wiki/PASSWORD---aktivace/#z%C3%ADsk%C3%A1n%C3%AD-soli) **`IAPI/methodParams`**
-2. [Inicializace instance](https://github.com/monetplus/IDport/wiki/PASSWORD---aktivace#inicializace-instance) **`IAPI/initiateInstance`**
-3. [Aktivace instance](https://github.com/monetplus/IDport/wiki/PASSWORD---aktivace#aktivace-instance) **`IAPI/activateInstance`**
+1. [Získání soli](/#získání-soli) **`IAPI/methodParams`**
+2. [Inicializace instance](#inicializace-instance) **`IAPI/initiateInstance`**
+3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
 
 ### Použité globální parametry:
 | Parametr | Popis | Hodnota/<Příklad> |
