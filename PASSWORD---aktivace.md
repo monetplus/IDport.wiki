@@ -1,7 +1,7 @@
 # Aktivace instance metody PASSWORD
 Metoda PASSWORD je jednoinstanční, při aktivaci nové instance se stávající aktivní instance deaktivuje.
 
-Aktivace probíhá ve 4 krocích:
+Aktivace probíhá ve 3 krocích:
 1. [Aktivace metody PASSWORD](#aktivace-metody-password) **`IAPI/activateMethod`**
 2. [Inicializace instance](#inicializace-instance) **`IAPI/initiateInstance`**
 3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
