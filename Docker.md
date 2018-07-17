@@ -121,6 +121,10 @@ services:
           test: ["CMD", "/usr/sbin/healthcheck.sh"]
           interval: 30s
           retries: 16
+    fe:
+        image: 172.27.185.100:8083/idport-fe
+        ports:
+          - "8085:80"
 ```
 
 Spuštění IDPORT aplikací se provede následujícím příkazem:
