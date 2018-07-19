@@ -9,8 +9,7 @@ info:
   license:
     name: '© Monet+, a.s.'
     url: 'https://www.monetplus.cz/'
-host: 'localhost:9000'
-basePath: /cspoj/api
+basePath: /iam
 tags:
   - name: iam-controller
     description: IAM Controller (for MEP)
