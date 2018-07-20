@@ -16,7 +16,7 @@ Stavový diagram metody PASSWORD
 * [Získání informací o metodě](#získání-informací-o-metodě) **`IAPI/methodInfo`**
 * [Získání soli a typu algoritmu](#získání-soli-a-typu-algoritmu) **`IAPI/methodParams`**
 * [Nastavení jména instance](#nastavení-jména-instance) **`IAPI/setInstanceName`**
-* [Manuální-zablokování-metody](#manuální-zablokování-metody) **`IAPI/blockMethod`**
+* [Manuální zablokování metody](#manuální-zablokování-metody) **`IAPI/blockMethod`**
 * [Manuální odblokování metody](#manuální-odblokování-metody) **`IAPI/unblockMethod`**
 * [Deaktivace metody](#deaktivace-metody) **`IAPI/deactivateMethod`**
 * [Manuální zablokování instance](#manuální-zablokování-instance) **`IAPI/blockInstance`**
