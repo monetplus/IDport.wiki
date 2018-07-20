@@ -13,14 +13,14 @@ Stavový diagram metody PASSWORD
 [[images/method-state-diag.png]]
 
 
-* [Získání informací o metodě](#ziskani-informaci-o-metode) **`IAPI/methodInfo`**
-* [Získání soli a typu algoritmu](#ziskani-soli-a-typu-algoritmu) **`IAPI/methodParams`**
-* [Nastavení jména instance](#nastaveni-jmena-instance) **`IAPI/setInstanceName`**
-* [Manuální-zablokování-metody](#manualni-zablokovani-metody) **`IAPI/blockMethod`**
-* [Manuální odblokování metody](#manualni-odblokovani-metody) **`IAPI/unblockMethod`**
+* [Získání informací o metodě](#získání-informací-o-metodě) **`IAPI/methodInfo`**
+* [Získání soli a typu algoritmu](#získání-soli-a-typu-algoritmu) **`IAPI/methodParams`**
+* [Nastavení jména instance](#nastavení-jména-instance) **`IAPI/setInstanceName`**
+* [Manuální-zablokování-metody](#manuální-zablokování-metody) **`IAPI/blockMethod`**
+* [Manuální odblokování metody](#manuální-odblokování-metody) **`IAPI/unblockMethod`**
 * [Deaktivace metody](#deaktivace-metody) **`IAPI/deactivateMethod`**
-* [Manuální zablokování instance](#manualni-zablokovani-instance) **`IAPI/blockInstance`**
-* [Manuální odblokování instance](#manualni-odblokovani-instance) **`IAPI/unblockInstance`**
+* [Manuální zablokování instance](#manuální-zablokování-instance) **`IAPI/blockInstance`**
+* [Manuální odblokování instance](#manuální-odblokování-instance) **`IAPI/unblockInstance`**
 * [Deaktivace instance](#deaktivace-instance) **`IAPI/deactivateInstance`**
 
 ### Použité globální parametry:
