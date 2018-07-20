@@ -5,7 +5,7 @@
 * Rozhraní
   * [IAPI](iapi)
   * [IAM](iam)
-* Scénáře
+* [Scénáře](flow)
   * PASSWORD
     * [Aktivace](PASSWORD---aktivace)
     * [Transakce](PASSWORD---transakce)
