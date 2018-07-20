@@ -4,7 +4,7 @@ All URIs are relative to */case-iapi*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*CaseIapiRestControllerApi* | [**activateInstanceUsingPOST**](iapi-docs/CaseIapiRestControllerApi.md#activateinstanceusingpost) | **POST** /v1/activateInstance | activateInstance
+*CaseIapiRestControllerApi* | [**activateInstanceUsingPOST**](/iapi-docs/CaseIapiRestControllerApi.md#activateinstanceusingpost) | **POST** /v1/activateInstance | activateInstance
 *CaseIapiRestControllerApi* | [**activateMethodUsingPOST**](iapi-docs/CaseIapiRestControllerApi.md#activatemethodusingpost) | **POST** /v1/activateMethod | activateMethod
 *CaseIapiRestControllerApi* | [**blockInstanceUsingPOST**](iapi-docs/CaseIapiRestControllerApi.md#blockinstanceusingpost) | **POST** /v1/blockInstance | blockInstance
 *CaseIapiRestControllerApi* | [**blockMethodUsingPOST**](iapi-docs/CaseIapiRestControllerApi.md#blockmethodusingpost) | **POST** /v1/blockMethod | blockMethod
