@@ -1,6 +1,8 @@
 # Správa metody PASSWORD a jejích instancí
 Metoda PASSWORD je jednoinstanční, tedy může mít pouze jednu aktivní instanci. Při aktivaci nové instance se stávající aktivní instance deaktivuje, instance v jiných stavech nejsou ovlivněny. Změny stavu metody jsou nezávislé na změnách stavů instancí a navzájem se neovlivňují. Pro aktivní použití metody PASSWORD je nutné mít v aktivním stavu zároveň metodu a instanci.
-Blokace neúspěšnými pokusy o ověření transakce jsou prováděny na metodě, nelze zablokovat instanci nebo transakci. Konfiguračně lze nastavit:
+
+Blokace neúspěšnými pokusy o ověření transakce jsou prováděny na metodě, nelze zablokovat instanci nebo transakci. 
+Konfiguračně lze nastavit:
 * počet pokusů o neplatné ověření transakce
 * doba dočasné blokace metody
 * počet opakování dočasné blokace před blokací trvalou
@@ -33,14 +35,14 @@ Stavový diagram metody PASSWORD
 * specifické parametry:
   * IN: `.methodTypes` - pole metod, pro které jsou žádány detailní informace
   * OUT: `.data.methodInfo[].methodType = PASSWORD` - typ metody
-	`.data.methodInfoi[].state` - stav metody
-	`.data.methodInfo[].activeInstances` - počet instancí v aktivním stavu
-	`.data.methodInfo[].instances[].instanceId` - identifikátor instance
-	`.data.methodInfo[].instances[].state` - stav instance
-	`.data.methodInfo[].instances[].instanceName` - explicitně nastavené pojmenování instance (**`IAPI/setInstanceName`**)
-	`.data.methodInfo[].failedAttempts` - počet neúspěšných pokusů o potvrzení transakce
-	`.data.methodInfo[].remainingAttempts` - počet zbývajících pokusů pro potvrzení transakce
-	`.data.methodInfo[].blockedUntil` - čas uvolnění dočasné blokace metody
+  * OUT: `.data.methodInfoi[].state` - stav metody
+  * OUT: `.data.methodInfo[].activeInstances` - počet instancí v aktivním stavu
+  * OUT: `.data.methodInfo[].instances[].instanceId` - identifikátor instance
+  * OUT: `.data.methodInfo[].instances[].state` - stav instance
+  * OUT: `.data.methodInfo[].instances[].instanceName` - explicitně nastavené pojmenování instance (**`IAPI/setInstanceName`**)
+  * OUT: `.data.methodInfo[].failedAttempts` - počet neúspěšných pokusů o potvrzení transakce
+  * OUT: `.data.methodInfo[].remainingAttempts` - počet zbývajících pokusů pro potvrzení transakce
+  * OUT: `.data.methodInfo[].blockedUntil` - čas uvolnění dočasné blokace metody
 * volání endpointu:
 
 **`IAPI/methodInfo`**
@@ -64,7 +66,7 @@ OUT:    .data.methodSpecific.salt
 ## Nastavení jména instance
 * specifické parametry:
   * IN: `.instanceId` - identifikátor instance (získaný z **`IAPI/initiateInstance`** nebo **`IAPI/methodInfo`**)
-	`.name` - pojmenování instance (je-li prázdné, dosud použité pojmenování se zruší)
+  * IN: `.name` - pojmenování instance (je-li prázdné, dosud použité pojmenování se zruší)
 * volání endpointu:
 
 **`IAPI/setInstanceName`**
