@@ -95,11 +95,6 @@ $ chmod +x /usr/local/bin/docker-compose
 $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
-### Problem with https client communicating with http host solved with:
-```
-$ sudo echo -e '{\n    "insecure-registries": ["172.27.185.100:8083"]\n}' > /etc/docker/daemon.json
-```
-
 ### Spuštění IDPORT
 Ve složce ${COMPOSE_HOME} je potřeba vytvořit soubor docker-compose.yml s následujícím obsahem:
 ```
@@ -191,4 +186,9 @@ docker logs -f idport_casedb_1
 Restart se provede příkazem:
 ```
 docker restart idport_iapi-ms_1 idport_hz_1 idport_pushsrv_1
+```
+
+Problem of https client communicating with http host solved with:
+```
+$ sudo echo -e '{\n    "insecure-registries": ["172.27.185.100:8083"]\n}' > /etc/docker/daemon.json
 ```
