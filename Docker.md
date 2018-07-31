@@ -2,6 +2,7 @@
 | Proměnná | Popis | Příklad |
 |:-| :-| :-|
 | ${COMPOSE_HOME} | Adresář, ve kterém bude soubor s konfigurací pro docker-compose | `/home/docker/compose` |
+| ${DISTRO} | Distribuce linuxu: debian / ubuntu | debian |
 
 ## Docker
 
@@ -49,7 +50,6 @@ $ sudo systemctl enable docker
 * [Postup na oficiálních stránkách](https://docs.docker.com/compose/install/)
 * Použité příkazy:
 ```
-
 ### Download Docker Compose
 $ sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
 
@@ -59,6 +59,42 @@ $ sudo chmod +x /usr/local/bin/docker-compose
 ### Verify installation
 $ docker-compose -version
 ```
+
+### Instalace Docker na Linux distro
+
+* Použité příkazy:
+```
+### Remove old versions
+$ sudo apt-get remove docker docker-engine docker.io
+
+### Install Docker using repos.
+$ sudo apt-get update
+$ sudo apt-get install \
+     apt-transport-https \
+     ca-certificates \
+     curl \
+     gnupg2 \
+     software-properties-common
+$ curl -fsSL https://download.docker.com/linux/{distro}/gpg | sudo apt-key add -
+$ sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/distro \
+   $(lsb_release -cs) \
+   stable"
+{ 
+Special on debian wheezy:
+Comment out this line in /etc/apt/sources.list
+	deb-src [arch=amd64] https://download.docker.com/linux/debian wheezy stable
+}
+$ sudo apt-get update
+$ sudo apt-get install docker-ce
+
+### Install docker-compose:
+$ sudo rm /usr/local/bin/docker-compose
+$ curl -L https://github.com/docker/compose/releases/download/1.11.1/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+$ chmod +x /usr/local/bin/docker-compose
+$ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
+```
+
 ### Spuštění IDPORT
 Ve složce ${COMPOSE_HOME} je potřeba vytvořit soubor docker-compose.yml s následujícím obsahem:
 ```
@@ -150,4 +186,9 @@ docker logs -f idport_casedb_1
 Restart se provede příkazem:
 ```
 docker restart idport_iapi-ms_1 idport_hz_1 idport_pushsrv_1
+```
+
+Problem of https client communicating with http host solved with:
+```
+$ sudo echo -e '{\n    "insecure-registries": ["172.27.185.100:8083"]\n}' > /etc/docker/daemon.json
 ```
