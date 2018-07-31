@@ -1,32 +1,32 @@
-# Aktivace instance metody PASSWORD
-Metoda PASSWORD je jednoinstanční, při aktivaci nové instance se stávající aktivní instance deaktivuje.
+# Instance activation of PASSWORD method
+The PASSWORD method is single-instance, active instance is deactivated, if there is new one activated.
 
-Aktivace probíhá ve 3 krocích:
-1. [Aktivace metody PASSWORD](#aktivace-metody-password) **`IAPI/activateMethod`**
-2. [Inicializace instance](#inicializace-instance) **`IAPI/initiateInstance`**
-3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
+The activation flow has 3 steps:
+1. [Activation of PASSWORD method](#activation-of-password-method) **`IAPI/activateMethod`**
+2. [Instance initiation](#instance-initiation) **`IAPI/initiateInstance`**
+3. [Instance activation](#instance-activation) **`IAPI/activateInstance`**
 
-V případě reaktivace instance pro již aktivní metodu je flow:
-1. [Získání soli](#získání-soli) **`IAPI/methodParams`**
-2. [Inicializace instance](#inicializace-instance) **`IAPI/initiateInstance`**
-3. [Aktivace instance](#aktivace-instance) **`IAPI/activateInstance`**
+The flow is following in case of instance reactivation for active method:
+1. [Salt obtaining](#salt-obtaining) **`IAPI/methodParams`**
+2. [Instance initiation](#instance-initiation) **`IAPI/initiateInstance`**
+3. [Instance activation](#instance-activation) **`IAPI/activateInstance`**
 
-### Použité globální parametry:
-| Parametr | Popis | Hodnota/<Příklad> |
+### Global parameters used:
+| Parametr | Description | Value/<Example> |
 |---|---|---|
-| `.tenant` | označení organizace | <Monet+> |
-| `.muid` | identifikátor uživatele | <cg2t1> |
-| `.methodType` | typ metody | "PASSWORD" |
+| `.tenant` | organisation name | <Monet+> |
+| `.muid` | user identifier | <cg2t1> |
+| `.methodType` | method type | "PASSWORD" |
 
-## Aktivace metody PASSWORD
-* nejprve je nutné aktivovat metodu PASSWORD
-* specifické parametry:
-  * IN: `.methodSpecific.algType` - typ algoritmu pro výpočet hashe hesla a ověření transakace
-  * OUT: `.data.methodSpecific.salt` - sůl pro výpočet hashe hesla (při algType = 2)
+## Activation of PASSWORD method
+* the method PASSWORD must be activated at first
+* specific parameters:
+  * IN: `.methodSpecific.algType` - algorithm type for calculation of password hash and transaction verification code
+  * OUT: `.data.methodSpecific.salt` - salt for password hash calculation (with algType = 2)
 * algType = 2
-  * hash hesla = sha256(salt||password)
-  * kód pro ověření transakce = sha256(sha256(salt||password)||nonce)
-* volání endpointu:
+  * password hash = sha256(salt||password)
+  * transaction verification code = sha256(sha256(salt||password)||nonce)
+* REST API callback:
 
 **`IAPI/activateMethod`**
 ```
@@ -35,9 +35,9 @@ IN     .tenant, .muid, .methodType
 OUT    .data.methodSpecific.salt
 ```
 
-## Získání soli
-* získání soli při již aktivované metodě
-* volání endpointu:
+## Salt obtaining
+* obtaining salt with active method
+* REST API callback:
 
 **`IAPI/methodParams`**
 ```
@@ -45,12 +45,12 @@ IN:     .tenant, .muid, .methodType
 OUT:    .data.methodSpecific.salt
 ```
 
-## Inicializace instance
-* vytvoření instance ve stavu INITIATED a uložení hashe hesla
-* specifické parametry:
-  * IN: `.methodSpecific.value` - base64 kódovaný hash hesla (dle typu algoritmu)
-  * OUT: `.data.instanceInfo.instanceId` - identifikátor založené instance
-* volání endpointu:
+## Instance initiation
+* creating instance in INITIATED state and saving the password hash
+* specific parameters:
+  * IN: `.methodSpecific.value` - base64-encoded password hash (according to algorithm type)
+  * OUT: `.data.instanceInfo.instanceId` - initiated instance identifier
+* REST API callback:
 
 **`IAPI/initiateInstance`**
 ```
@@ -59,11 +59,11 @@ IN      .tenant, .muid, .methodType
 OUT     .data.instanceInfo.instanceId
 ```
 
-## Aktivace instance
-* přepnutí instance do aktivního stavu
-* specifické parametry:
-  * IN: `.instanceId` - identifikátor instance
-* volání endpointu:
+## Instance activation
+* transition of instance state to ACTIVE
+* specific parameters:
+  * IN: `.instanceId` - instance identifier
+* REST API callback:
 
 **`IAPI/activateInstance`**
 ```
