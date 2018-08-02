@@ -1,7 +1,7 @@
 [Documentation](home)
 * Installation
   * [Docker](docker)
-  * [Wildfly](Instalace-prostředí---Wildfly)
+  * [Wildfly](Wildfly)
 * REST API
   * [IAPI](iapi)
   * [IAM](iam)
