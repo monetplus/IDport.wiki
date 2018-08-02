@@ -1,4 +1,9 @@
-Následující popis je možné zobrazit v http://editor.swagger.io.
+## Description of IAM REST interface
+
+It is possible to open following description in http://editor.swagger.io.
+
+[SWAGGER YAML](files/iam.yaml)
+
 
 ```
 swagger: '2.0'

@@ -1,15 +1,15 @@
-#### Proměnné v textu
-| Proměnná | Popis | Příklad |
+#### Variables used in the text
+| Variable | Description | Example |
 |:-| :-| :-|
-| ${COMPOSE_HOME} | Adresář, ve kterém bude soubor s konfigurací pro docker-compose | `/home/docker/compose` |
-| ${DISTRO} | Distribuce linuxu: debian / ubuntu | debian |
+| ${COMPOSE_HOME} | Directory with configuration file for docker-compose | `/home/docker/compose` |
+| ${DISTRO} | Linux distribution: debian / ubuntu | debian |
 
 ## Docker
 
-### Instalace Docker na CentOS 7:
+### Docker installation on CentOS 7:
 
-* [Postup na oficiálních stránkách](https://docs.docker.com/install/linux/docker-ce/centos/)
-* Použité příkazy:
+* [Instructions on the official site](https://docs.docker.com/install/linux/docker-ce/centos/)
+* Used commands:
 ```
 ### Remove old versions
 $ sudo yum remove docker \
@@ -46,9 +46,9 @@ $ docker -v
 $ sudo systemctl enable docker
 ```
 
-### Instalace docker-compose na CentOS 7
-* [Postup na oficiálních stránkách](https://docs.docker.com/compose/install/)
-* Použité příkazy:
+### Installation of docker-compose on CentOS 7
+* [Instructions on the official site](https://docs.docker.com/compose/install/)
+* Used commands:
 ```
 ### Download Docker Compose
 $ sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
@@ -60,9 +60,9 @@ $ sudo chmod +x /usr/local/bin/docker-compose
 $ docker-compose -version
 ```
 
-### Instalace Docker na Linux distro
+### Docker installation on Linux distro
 
-* Použité příkazy:
+* Used commands:
 ```
 ### Remove old versions
 $ sudo apt-get remove docker docker-engine docker.io
@@ -95,8 +95,8 @@ $ chmod +x /usr/local/bin/docker-compose
 $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
-### Spuštění IDPORT
-Ve složce ${COMPOSE_HOME} je potřeba vytvořit soubor docker-compose.yml s následujícím obsahem:
+### IDPORT startup
+You need to create file docker-compose.yml in ${COMPOSE_HOME} directory with following content:
 ```
 version: '3'
 services:
@@ -163,27 +163,27 @@ services:
           - "8085:80"
 ```
 
-Spuštění IDPORT aplikací se provede následujícím příkazem:
+You can start IDPORT applications with following command:
 ```
 $ docker-compose --project-name idport -f ${COMPOSE_HOME}/docker-compose.yml up -d
 ```
 
 #### Docker: Known issues
-(momentálně se neprojevuje) Aplikace nastartují dříve, než skončí inicializace databáze (než se provedou SQL skripty, které tvoří schémata, uživatele, vkládají potřebná data...).
-Aplikačním serverům se proto nepodaří vytvořit si datasources pro aplikace.
-Řešení je provést restart kontejnerů s aplikačními servery poté, co je databáze připravená.
+(does not happen at the moment) The applications start faster than the the database initialisation is finished (faster than SQL scripts which are creating schemas and users, insert data etc.).
+Therefore application servers cannot create datasources for applications.
+The solution is to restart containers with application servers after the database is ready.
 
-Databáze je inicializovaná ve chvíli, kdy se v logu kontejneru s databází objeví řádek:
+The database is intialized, if there is following row in the database container log:
 ```
 SQL> Disconnected from Oracle Database 11g Express Edition Release 11.2.0.2.0 - 64bit Production
 ```
 
-Logy je možné zobrazit následujícím příkazem:
+You can open logs with following command:
 ```
 docker logs -f idport_casedb_1
 ```
 
-Restart se provede příkazem:
+Yue can restart the application containers with following command:
 ```
 docker restart idport_iapi-ms_1 idport_hz_1 idport_pushsrv_1
 ```

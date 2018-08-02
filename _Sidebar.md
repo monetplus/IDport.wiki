@@ -1,14 +1,14 @@
-[Dokumentace](home)
-* Instalace
+[Documentation](home)
+* Installation
   * [Docker](docker)
   * [Wildfly](Instalace-prostředí---Wildfly)
-* Rozhraní
+* REST API
   * [IAPI](iapi)
   * [IAM](iam)
-* [Scénáře](flow)
+* [Scenarios](flow)
   * PASSWORD
-    * [Aktivace](PASSWORD---aktivace)
-    * [Transakce](PASSWORD---transakce)
-    * [Správa metody a instancí](PASSWORD---sprava)
+    * [Activation](PASSWORD---activation)
+    * [Transactions](PASSWORD---transactions)
+    * [Method and instance management](PASSWORD---management)
   * SMS
   * CM
