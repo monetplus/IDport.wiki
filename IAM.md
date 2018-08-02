@@ -2,7 +2,7 @@
 
 It is possible to open following description in http://editor.swagger.io.
 
-[SWAGGER YAML](files/iam.yaml)
+[Swagger YAML](files/iam.yaml)
 
 
 ```
