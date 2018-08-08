@@ -14,7 +14,8 @@ info:
   license:
     name: '© Monet+, a.s.'
     url: 'https://www.monetplus.cz/'
-basePath: /iam
+host: 'localhost:8080'
+basePath: /mep-iam-mock
 tags:
   - name: iam-controller
     description: IAM Controller (for MEP)
@@ -27,8 +28,8 @@ paths:
     post:
       tags:
         - case-controller
-      summary: Notifikace o změně stavu instance
-      description: 'Služba je volána při aktivaci nové instance nebo při deaktivaci instance (z mobilu či při expiraci); pokud je změna stavu instance provedena explicitním voláním na CASE (např. deactivateInstance), notifikace se zpětně nevolá.'
+      summary: Instance state changed notification
+      description: 'Service is called when new instance is activated or deactivated (using mobile phone or when expired); if state change is performed by explicit call on CASE (e.g. deactivateInstance), notification is not called'
       operationId: notifyInstanceStateChangedUsingPOST
       consumes:
         - application/json
@@ -38,7 +39,7 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
           required: true
           type: string
         - in: body
@@ -64,8 +65,8 @@ paths:
     post:
       tags:
         - case-controller
-      summary: Notifikace o změně stavu metody
-      description: 'Služba je volána v případě zablokování metody chybnými pokusy. Pokud je změna stavu metody provedena explicitním voláním na CASE (např. blockMethod), notifikace se do IAM zpětně nevolá. Stejně tak se služba nevolá, pokud vyprší čas dočasné blokace metody (v dočasné blokace se posílá informace o času blokace při zablokování).'
+      summary: Method state changed notification
+      description: 'Service is called in case of blocking method with wrong attempts. If method state change is performed by explicit call on CASE (e.g. blockMethod), notification is not sent back to IAM. Also service is not called when temporary blocking expires (for temporary blocking there is notification sent with information about blocking time when the the block happens).'
       operationId: notifyMethodStateChangedUsingPOST
       consumes:
         - application/json
@@ -75,7 +76,7 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
           required: true
           type: string
         - in: body
@@ -101,8 +102,8 @@ paths:
     post:
       tags:
         - case-controller
-      summary: Notifikace o změně stavu transakce
-      description: 'Služba je volána při uživatelské akci potvrzení/zamítnutí transakce z mobilního zařízení nebo pokud posledním chybným pokusem dojde k blokaci metody a tím k nemožnosti transakci potvrdit; při backendovém zrušení transakce (voláním cancelTransaction), její expiraci či ověření voláním služby verifyTransactionCode se notifikace nevolá.'
+      summary: Transaction state changed notification
+      description: 'Service is called at user action of confirm / reject transaction using mobile device or when last wrong attempt will block method (and cause transaction could not be confirmed); when BE cancels transaction (calling cancelTransaction), when it is expired or confirmed with calling service verifyTransactionCode, the notification is not called.'
       operationId: notifyTransactionStateChangedUsingPOST
       consumes:
         - application/json
@@ -112,7 +113,7 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
           required: true
           type: string
         - in: body
@@ -138,8 +139,8 @@ paths:
     post:
       tags:
         - case-controller
-      summary: Odeslání zprávy
-      description: Odeslání zprávy definovaným kanálem na definovaný kontakt.
+      summary: Send message
+      description: Send message through defined channel to defined contact.
       operationId: sendMessageUsingPOST
       consumes:
         - application/json
@@ -149,7 +150,7 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
           required: true
           type: string
         - in: body
@@ -160,7 +161,7 @@ paths:
             $ref: '#/definitions/SendMessageRequest'
       responses:
         '200':
-          description: OK. Ve výčtu channel se v response nevrací ANY.
+          description: OK. In channel enumeration value ANY is not returned.
           schema:
             $ref: '#/definitions/SendMessageResponse'
         '400':
@@ -175,8 +176,8 @@ paths:
     get:
       tags:
         - iam-controller
-      summary: Získání aliasů (volitelně pro zvolený realm)
-      description: Služba vrací pro MUID známé aliasy v rámci konkrétního realmu.
+      summary: Get aliases (optionally for chosen realm)
+      description: Service returns known aliases for MUID within particular realm.
       operationId: getAliasesUsingGET
       consumes:
         - '*/*'
@@ -186,17 +187,17 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
           required: true
           type: string
         - name: muid
           in: query
-          description: Unikátní identifikátor identity.Povinný parametr.
+          description: Unique identity identifier. Required parameter.
           required: true
           type: string
         - name: realm
           in: query
-          description: 'Identifikátor realmu.Pokud není specifikován, tak se vrací aliasy všech realmů.'
+          description: Realm identifier.Returns all aliases of all realms if not specified.
           required: false
           type: string
       responses:
@@ -216,8 +217,8 @@ paths:
     post:
       tags:
         - iam-controller
-      summary: Získání informací o identitě
-      description: 'Služba, která umí vrátit definovanou sadu informací o identitě.'
+      summary: Get identity information
+      description: Service returns defined set of information about identity.
       operationId: identityUsingPOST
       consumes:
         - application/json
@@ -227,7 +228,7 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
           required: true
           type: string
         - in: body
@@ -253,8 +254,8 @@ paths:
     get:
       tags:
         - ping-controller
-      summary: PING IAM služby / PING IAM služby se všemi závislostmi
-      description: Ověří dostupnost služeb IAM na konkrétním node. (Tato služba je vystavena stejně jako ostatní na zabezpečeném portu (TLS spojení - https) ale také na otevřeném portu pro http dotaz od load balanceru)
+      summary: IAM service ping (optionally with all dependencies)
+      description: Verifies IAM services availability on a particular node. (This service is exposed as others on secured port (TLS connection - https) and also it is exposed on an open port for http request from load balancer.)
       operationId: pingUsingGET
       consumes:
         - '*/*'
@@ -264,15 +265,13 @@ paths:
         - name: X-TRN-ID
           in: header
           description: |
-            Unikátní identifikátor prováděné operace. Je doporučeno, aby byl tento identifikátor zapisován do provozních logů, slouží jako korelační identifikátor.
-            Předpokládáme, že u pingu se zpravidla nebude používat.
+            Unique identifier of executed operation. It is recommended to write this identifier to operating logs, it serves as a correlation identifier.
+            It is presumed it will not be used for ping.
           required: false
           type: string
         - name: checkDependentComponents
           in: query
-          description: |-
-            True, pokud se má kontrolovat taky dostupnost závislých komponent (např. DB, SMS brána, atp.);
-            False nebo nevyplněno pokud se nemá kontrolovat dostupnost závislých komponent
+          description: 'True if is is required to also check availability of dependant components (e.g. DB, SMS gateway, etc.).False / not filled - do not check availability of dependant components.'
           required: false
           type: boolean
       responses:
@@ -291,6 +290,10 @@ paths:
 definitions:
   ActivityContext:
     type: object
+    required:
+      - geoLocation
+      - ipAddress
+      - threatFlags
     properties:
       ipAddress:
         type: string
@@ -298,45 +301,125 @@ definitions:
         type: string
       geoLocation:
         $ref: '#/definitions/GeoLocation'
-  Alias:
+  Locale:
     type: object
     properties:
-      alias:
+      country:
         type: string
-      realm:
+      displayCountry:
         type: string
+      displayLanguage:
+        type: string
+      displayName:
+        type: string
+      displayScript:
+        type: string
+      displayVariant:
+        type: string
+      extensionKeys:
+        type: array
+        items:
+          $ref: '#/definitions/Character'
+      iso3Country:
+        type: string
+      iso3Language:
+        type: string
+      language:
+        type: string
+      script:
+        type: string
+      unicodeLocaleAttributes:
+        type: array
+        items:
+          type: string
+      unicodeLocaleKeys:
+        type: array
+        items:
+          type: string
+      variant:
+        type: string
+  SuccessResponse:
+    type: object
+    required:
+      - status
+    properties:
+      status:
+        type: string
+        example: success
+        description: Required attribute of JSend envelope
         enum:
-          - INTERNAL
-          - OP_GOOGLE
-          - OP_FACEBOOK
-          - OP_LINKEDIN
-          - OP_MOJEID
-          - EIDAS_NIA
+          - success
+  MessageDestination:
+    type: object
+    required:
+      - type
+    properties:
       type:
         type: string
         enum:
-          - MUID
-          - USERNAME
           - EMAIL
-          - X509_SUBJ
-          - SAM_ACCOUNT_NAME
-          - USER_PRINCIPAL_NAME
-          - TELEPHONE_NUMBER
-          - GUID
-          - OPC_SUBJ
-          - X509_CERT
-          - KERBEROS_PRINCIPAL_NAME
-  AliasData:
+          - PHONE_NUMBER
+          - MUID
+          - ADDRESS
+      value:
+        type: string
+        example: demo@monetplus.cz
+  Message:
     type: object
     required:
-      - aliases
+      - locale
+      - template
+      - text
     properties:
-      aliases:
-        type: array
-        description: Struktura Alias nese typ aliasu identity a jeho hodnotu.
-        items:
-          $ref: '#/definitions/Alias'
+      locale:
+        example: cs
+        description: Required message localization.
+        $ref: '#/definitions/Locale'
+      template:
+        type: string
+        description: Template identifier. Defines template used for message formatting. Another templates could be defined when needed (especially when using FS FTA).
+        enum:
+          - DIRECT
+          - AUTHENTICATION_OTP
+          - ACTIVATION_CODE
+          - ACTIVATION_CHECK_CODE
+      text:
+        type: string
+        example: Zpráva k odeslání
+        description: Code value itself.
+  Character:
+    type: object
+  SendMessageData:
+    type: object
+    required:
+      - channel
+      - destination
+    properties:
+      channel:
+        type: string
+        description: |
+          Channel required for sending message. Defines required channel for sending message.
+        enum:
+          - SMS
+          - EMAIL
+          - LETTER
+          - ANY
+      destination:
+        $ref: '#/definitions/MessageDestination'
     description: Required attribute of JSend envelope for 'success' and 'fail' status.
+  GetAliasesResponse:
+    type: object
+    required:
+      - status
+    properties:
+      data:
+        $ref: '#/definitions/AliasData'
+      status:
+        type: string
+        example: success
+        description: Required attribute of JSend envelope
+        enum:
+          - success
   Attribute:
     type: object
     properties:
@@ -367,6 +450,70 @@ definitions:
           - ACTIVATION_CHANNEL
       value:
         type: string
+  NotifyTransactionStateChangedRequest:
+    type: object
+    required:
+      - caseId
+      - transactionState
+    properties:
+      caseId:
+        type: string
+        example: xBrvtpAW+slBUmhIBg8t9tM3WHQ2u0Z3eFQY88uHoYnfB0YcsvgLEPTvO2WB2WMRGeRoXmUEIeTcQnApAEZsDNAz/SAwKGm8meMMbvFpHfHkuJJu+YjUI/+AHh/uaMav
+        description: Transaction identifier
+      muid:
+        type: string
+        example: demo
+        description: 'Identity''s MUID.<br>This parameter do not have to be passed always. If IAM needs to know user''s context, it should map it to caseId at transaction initiation.'
+      notificationDestination:
+        type: string
+        example: ntf-rcv-1
+        description: Target for sending notification
+      transactionState:
+        type: string
+        description: Transaction states
+        enum:
+          - INITIATED
+          - LOADED
+          - EXPIRED
+          - AUTHORIZED
+          - FAILED
+          - CANCELED
+  InstanceInfo:
+    type: object
+    required:
+      - instanceId
+      - instanceState
+      - methodType
+    properties:
+      activityContext:
+        $ref: '#/definitions/ActivityContext'
+      blockedUntil:
+        type: string
+        format: date-time
+        example: '2017-01-01T12:00:00Z'
+        description: 'format: ISO 8601 (Java 8, JSR 310)'
+      expireTime:
+        type: string
+        format: date-time
+        example: '2018-01-01T12:00:00Z'
+        description: 'format: ISO 8601 (Java 8, JSR 310)'
+      methodType:
+        type: string
+        enum:
+          - PASSWORD
+          - ACTIVATION_CODE
+          - SMS
+          - CM
+      instanceId:
+        type: string
+      instanceState:
+        type: string
+        enum:
+          - ACTIVE
+          - BLOCKED_MAN
+          - DEACTIVATED
+          - EXPIRED
+          - INITIATED
   ErrorResponse:
     type: object
     required:
@@ -382,13 +529,147 @@ definitions:
         type: integer
         format: int32
         example: 1001
-        description: Číselný kód chyby podle EA.
+        description: Numerical error code by EA.
       message:
         type: string
-        example: Chyba dle specifikace
-        description: Popis chyby (př. nedostupná služba pro odesílání SMS).
+        example: Error by specification
+        description: Error description (e.g. SMS sending service not available).
+  NotifyInstanceStateChangedRequest:
+    type: object
+    required:
+      - instanceInfo
+      - muid
+    properties:
+      instanceInfo:
+        $ref: '#/definitions/InstanceInfo'
+      muid:
+        type: string
+        example: demo
+        description: Identity's MUID.
+  SendMessageRequest:
+    type: object
+    required:
+      - channel
+      - destination
+      - message
+    properties:
+      channel:
+        type: string
+        description: |
+          Channel required for sending message. Defines required channel for sending message.
+        enum:
+          - SMS
+          - EMAIL
+          - LETTER
+          - ANY
+      destination:
+        $ref: '#/definitions/MessageDestination'
+      message:
+        $ref: '#/definitions/Message'
+  SendMessageResponse:
+    type: object
+    required:
+      - status
+    properties:
+      data:
+        $ref: '#/definitions/SendMessageData'
+      status:
+        type: string
+        example: success
+        description: Required attribute of JSend envelope
+        enum:
+          - success
+  AliasData:
+    type: object
+    required:
+      - aliases
+    properties:
+      aliases:
+        type: array
+        description: Alias structure conatins alias type and its value.
+        items:
+          $ref: '#/definitions/Alias'
+    description: Required attribute of JSend envelope for 'success' and 'fail' status.
+  GetIdentityResponse:
+    type: object
+    required:
+      - status
+    properties:
+      data:
+        $ref: '#/definitions/IdentityData'
+      status:
+        type: string
+        example: success
+        description: Required attribute of JSend envelope
+        enum:
+          - success
+  Alias:
+    type: object
+    properties:
+      alias:
+        type: string
+      realm:
+        type: string
+        enum:
+          - INTERNAL
+          - OP_GOOGLE
+          - OP_FACEBOOK
+          - OP_LINKEDIN
+          - OP_MOJEID
+          - EIDAS_NIA
+      type:
+        type: string
+        enum:
+          - MUID
+          - USERNAME
+          - EMAIL
+          - X509_SUBJ
+          - SAM_ACCOUNT_NAME
+          - USER_PRINCIPAL_NAME
+          - TELEPHONE_NUMBER
+          - GUID
+          - OPC_SUBJ
+          - X509_CERT
+          - KERBEROS_PRINCIPAL_NAME
+  IdentityData:
+    type: object
+    properties:
+      identity:
+        $ref: '#/definitions/Identity'
+    description: Required attribute of JSend envelope for 'success' and 'fail' status.
+  MethodInfo:
+    type: object
+    properties:
+      blockedUntil:
+        type: string
+        format: date-time
+        example: '2017-01-01T12:00:00Z'
+        description: 'format: ISO 8601 (Java 8, JSR 310)'
+      expireTime:
+        type: string
+        format: date-time
+        example: '2018-01-01T12:00:00Z'
+        description: 'format: ISO 8601 (Java 8, JSR 310)'
+      methodState:
+        type: string
+        enum:
+          - ACTIVE
+          - BLOCKED_MAN
+          - BLOCKED_USAGE_TEMP
+          - BLOCKED_USAGE_PERM
+          - DEACTIVATED
+      methodType:
+        type: string
+        enum:
+          - PASSWORD
+          - ACTIVATION_CODE
+          - SMS
+          - CM
   GeoLocation:
     type: object
+    required:
+      - latitude
+      - longitude
     properties:
       latitude:
         type: number
@@ -396,19 +677,47 @@ definitions:
       longitude:
         type: number
         format: double
-  GetAliasesResponse:
+  NotifyMethodStateChangedRequest:
     type: object
     required:
-      - status
+      - methodInfo
+      - muid
     properties:
-      data:
-        $ref: '#/definitions/AliasData'
-      status:
+      methodInfo:
+        $ref: '#/definitions/MethodInfo'
+      muid:
         type: string
-        example: success
-        description: Required attribute of JSend envelope
+        example: demo
+        description: Identity's MUID.
+  Identity:
+    type: object
+    properties:
+      attributes:
+        type: array
+        description: Identity attributes. Returned only if it was requested. Empty array is returned in case that none of requested attributes are not known.
+        items:
+          $ref: '#/definitions/Attribute'
+      grantedScopes:
+        type: array
+        description: 'Scopes/roles list available in request context for given identity. If input set of requiredScopes was passed, then set of grantedScopes should not contain roles/scopes, which was not requested in input set.Empty array is returned in case that none of requested scopes/roles are available.'
+        items:
+          type: string
+      identityState:
+        type: string
+        description: Identity state.Returned only if it was requested.
         enum:
-          - success
+          - ACTIVE
+          - BLOCKED
+          - DISABLED
+          - EXPIRED
+      methodInfoArray:
+        type: array
+        description: Information about requested methods of identity. Returned only if it was requested. Empty array is returned in case that none of requested methods are not known.
+        items:
+          $ref: '#/definitions/MethodInfo'
+      muid:
+        type: string
+        description: Identity's MUID.
   GetIdentityRequest:
     type: object
     required:
@@ -419,14 +728,14 @@ definitions:
       applicationIdHint:
         type: string
         example: APP_ID_HINT
-        description: 'Identifikátor aplikace, v jejímž kontextu je dotaz volán.Parametr je předáván pouze pokud je znám kontext aplikace. IAM může procesování založit na znalosti kontextu aplikace.Parametr je typicky předáván z federativních procesů, CASE tento parametr nepředává.'
+        description: 'Application identifier in which context is request called. Parameter is passed only when it is known in application context. IAM can process request based on knowledge of application context. Parameter is typically passed from federation processes, CASE do not pass this parameter.'
       identityStatusRequired:
         type: boolean
         example: false
-        description: 'Na výstupu je požadována informace o stavu identity.Volitelný parametr - pokud není předán, informace o stavu identity není požadována.'
+        description: 'It is required that output contains information of identity state.Optional parameter - if not passed, identity state information is not required.'
       requiredAttributes:
         type: array
-        description: 'Na výstupu jsou požadovány atributy, které jsou uvedeny v poli.IAM předává jen ty hodnoty, které zná.Volitelný parametr - pokud není předán, nejsou požadovány žádné atributy.'
+        description: 'It is required that output contains attributes stated in array. IAM passes only known values. Optional parameter - if not passed, no attributes are required.'
         items:
           type: string
           enum:
@@ -454,333 +763,17 @@ definitions:
             - ACTIVATION_CHANNEL
       requiredMethods:
         type: array
-        description: 'Na výstupu jsou požadovány informace o stavu metod, které jsou uvedeny v poli.IAM předává jen ty hodnoty, které zná.Volitelný parametr - pokud není předán, nejsou požadovány žádné informace o metodách.'
+        description: 'It is required that output contains information of method states given in array. IAM passes only known values. Optional parameter - if not passed, no method information are required.'
         items:
           type: string
           enum:
             - PASSWORD
             - ACTIVATION_CODE
-            - OT_PASS
-            - CM
             - SMS
-            - CC_CODE
-            - DOMAIN_PASSWORD
-            - SPNEGO
-            - TLS_CLIENT
-            - OP_GOOGLE
-            - OP_FACEBOOK
-            - OP_LINKEDIN
-            - OP_MOJEID
-            - EIDAS_NIA
-            - FIDO
-            - EMAIL_CODE
-            - PKI
-            - EMPIDCSPIN
-            - CSPIN
-            - EMERGENCY_SMS
-            - CS_PIN_SUPERORDINATE
+            - CM
       requiredScopes:
         type: array
-        description: 'Seznam scopes/rolí, které mají být pro danou identitu zkoumány.Parametr je volitelný a pokud není předán, pak je očekáváno vrácení všech rolí, které jsou v kontextu volání pro danou identitu dostupné.'
+        description: 'Scopes/roles list which have to be checked for given identity. Optional parameter - if not passed, it is expected returning of all roles available in call context for given identity.'
         items:
           type: string
-  GetIdentityResponse:
-    type: object
-    required:
-      - status
-    properties:
-      data:
-        $ref: '#/definitions/IdentityData'
-      status:
-        type: string
-        example: success
-        description: Required attribute of JSend envelope
-        enum:
-          - success
-  IdentityData:
-    type: object
-    properties:
-      attributes:
-        type: array
-        description: 'Atributy identity. Jsou vráceny pouze pokud byly požadovány. Pokud není žádný z požadovaných atributů známý, je vráceno prázdné pole.'
-        items:
-          $ref: '#/definitions/Attribute'
-      grantedScopes:
-        type: array
-        description: 'Seznam scopes/rolí, který je v kontextu požadavku pro danou identitu dostupný. Pokud byla předána vstupní množina requiredScopes, pak by grantedScopes neměly obsahovat scopes/role, které ve vstupní množině nebyly požadovány.Pokud není dostupný ani jeden scope/role, je vráceno prázdné pole.'
-        items:
-          type: string
-      identityState:
-        type: string
-        description: Stav identity.Je vrácen pouze pokud byl požadován.
-        enum:
-          - ACTIVE
-          - BLOCKED
-          - DISABLED
-          - EXPIRED
-      methodInfoArray:
-        type: array
-        description: 'Informace o požadovaných metodách identity.Jsou vráceny pouze pokud byly požadovány. Pokud není znám stav žádné z požadovaných metod, je vráceno prázdné pole.'
-        items:
-          $ref: '#/definitions/MethodInfo'
-      muid:
-        type: string
-        description: MUID identity.
-    description: Required attribute of JSend envelope for 'success' and 'fail' status.
-  InstanceInfo:
-    type: object
-    properties:
-      activityContext:
-        $ref: '#/definitions/ActivityContext'
-      blockedUntil:
-        type: string
-        format: date-time
-        example: '2017-01-01T12:00:00Z'
-        description: 'format: ISO 8601 (Java 8, JSR 310)'
-      expireTime:
-        type: string
-        format: date-time
-        example: '2018-01-01T12:00:00Z'
-        description: 'format: ISO 8601 (Java 8, JSR 310)'
-      methodType:
-        type: string
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - OT_PASS
-          - CM
-          - SMS
-          - CC_CODE
-          - DOMAIN_PASSWORD
-          - SPNEGO
-          - TLS_CLIENT
-          - OP_GOOGLE
-          - OP_FACEBOOK
-          - OP_LINKEDIN
-          - OP_MOJEID
-          - EIDAS_NIA
-          - FIDO
-          - EMAIL_CODE
-          - PKI
-          - EMPIDCSPIN
-          - CSPIN
-          - EMERGENCY_SMS
-          - CS_PIN_SUPERORDINATE
-      instanceId:
-        type: string
-      instanceState:
-        type: string
-        enum:
-          - ACTIVE
-          - BLOCKED_TEMP
-          - BLOCKED_MAN
-          - EXPIRED
-          - DEACTIVATED
-          - INITIATED
-          - AK_PART
-          - AK_COMPLETE
-          - AK_USED
-          - BLOCKED_USAGE
-  Locale:
-    type: object
-  Message:
-    type: object
-    required:
-      - locale
-      - template
-      - text
-    properties:
-      locale:
-        example: cs
-        description: Požadovaná lokalizace zprávy. (PojČS používá vždy cs)
-        $ref: '#/definitions/Locale'
-      template:
-        type: string
-        description: 'Identifikátor šablony. Definuje šablonu, podle které má být zpráva formátována. Další šablony mohou být definovány dle potřeby (především při použití FS FTA).'
-        enum:
-          - DIRECT
-          - AUTHENTICATION_OTP
-          - ACTIVATION_CODE
-          - ACTIVATION_CHECK_CODE
-      text:
-        type: string
-        example: Zpráva k odeslání
-        description: Vlastní hodnota kódu.
-  MessageDestination:
-    type: object
-    properties:
-      type:
-        type: string
-        enum:
-          - EMAIL
-          - PHONE_NUMBER
-          - MUID
-          - ADDRESS
-      value:
-        type: string
-        example: demo@monetplus.cz
-  MethodInfo:
-    type: object
-    properties:
-      blockedUntil:
-        type: string
-        format: date-time
-        example: '2017-01-01T12:00:00Z'
-        description: 'format: ISO 8601 (Java 8, JSR 310)'
-      expireTime:
-        type: string
-        format: date-time
-        example: '2018-01-01T12:00:00Z'
-        description: 'format: ISO 8601 (Java 8, JSR 310)'
-      methodState:
-        type: string
-        enum:
-          - CREATED
-          - ACTIVE
-          - BLOCKED_MAN
-          - DEACTIVATED
-          - NO_INSTANCE
-          - EXPIRED
-          - BLOCKED_USAGE_TEMP
-          - BLOCKED_USAGE_PERM
-      methodType:
-        type: string
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - OT_PASS
-          - CM
-          - SMS
-          - CC_CODE
-          - DOMAIN_PASSWORD
-          - SPNEGO
-          - TLS_CLIENT
-          - OP_GOOGLE
-          - OP_FACEBOOK
-          - OP_LINKEDIN
-          - OP_MOJEID
-          - EIDAS_NIA
-          - FIDO
-          - EMAIL_CODE
-          - PKI
-          - EMPIDCSPIN
-          - CSPIN
-          - EMERGENCY_SMS
-          - CS_PIN_SUPERORDINATE
-  NotifyInstanceStateChangedRequest:
-    type: object
-    required:
-      - instanceInfo
-      - muid
-    properties:
-      instanceInfo:
-        $ref: '#/definitions/InstanceInfo'
-      muid:
-        type: string
-        example: demo
-        description: MUID identity.
-  NotifyMethodStateChangedRequest:
-    type: object
-    required:
-      - methodInfo
-      - muid
-    properties:
-      methodInfo:
-        $ref: '#/definitions/MethodInfo'
-      muid:
-        type: string
-        example: demo
-        description: MUID identity.
-  NotifyTransactionStateChangedRequest:
-    type: object
-    required:
-      - caseId
-      - transactionState
-    properties:
-      caseId:
-        type: string
-        example: xBrvtpAW+slBUmhIBg8t9tM3WHQ2u0Z3eFQY88uHoYnfB0YcsvgLEPTvO2WB2WMRGeRoXmUEIeTcQnApAEZsDNAz/SAwKGm8meMMbvFpHfHkuJJu+YjUI/+AHh/uaMav
-        description: Identifikátor transakce
-      muid:
-        type: string
-        example: demo
-        description: 'MUID identity.<br>Tento parametr nemusí být předán vždy. Pokud IAM potřebuje znát kontext uživatele, měl by si jej mapovat na caseId při založení transakce.'
-      notificationDestination:
-        type: string
-        example: ntf-rcv-1
-        description: Cíl pro odeslání notifikace
-      transactionState:
-        type: string
-        description: Stavy transakcí
-        enum:
-          - AUTHORIZED
-          - REJECTED
-          - INITIATED
-          - EXPIRED
-          - LOADED
-          - CANCELED
-          - BLOCKED_TEMP
-          - BLOCKED_USAGE
-  SendMessageData:
-    type: object
-    required:
-      - channel
-      - destination
-    properties:
-      channel:
-        type: string
-        description: |
-          Kanál požadovaný pro odeslání zprávy. Definuje požadovaný kanál pro odeslání zprávy.
-        enum:
-          - SMS
-          - EMAIL
-          - LETTER
-          - ANY
-      destination:
-        $ref: '#/definitions/MessageDestination'
-    description: Required attribute of JSend envelope for 'success' and 'fail' status.
-  SendMessageRequest:
-    type: object
-    required:
-      - channel
-      - destination
-      - message
-    properties:
-      channel:
-        type: string
-        description: |
-          Kanál požadovaný pro odeslání zprávy. Definuje požadovaný kanál pro odeslání zprávy.
-        enum:
-          - SMS
-          - EMAIL
-          - LETTER
-          - ANY
-      destination:
-        $ref: '#/definitions/MessageDestination'
-      message:
-        $ref: '#/definitions/Message'
-  SendMessageResponse:
-    type: object
-    required:
-      - status
-    properties:
-      data:
-        $ref: '#/definitions/SendMessageData'
-      status:
-        type: string
-        example: success
-        description: Required attribute of JSend envelope
-        enum:
-          - success
-  SuccessResponse:
-    type: object
-    required:
-      - status
-    properties:
-      status:
-        type: string
-        example: success
-        description: Required attribute of JSend envelope
-        enum:
-          - success
 ```
