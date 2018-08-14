@@ -60,7 +60,7 @@ $ sudo chmod +x /usr/local/bin/docker-compose
 $ docker-compose -version
 ```
 
-### Docker installation on Linux distro
+### Docker installation on Debian/Ubuntu distro
 
 * Used commands:
 ```
