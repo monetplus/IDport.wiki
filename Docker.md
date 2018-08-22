@@ -26,7 +26,8 @@ docker-engine
 ### Install required tools
 $ sudo yum install -y yum-utils \
 device-mapper-persistent-data \
-lvm2
+lvm2 \
+http://mirror.centos.org/centos/7/extras/x86_64/Packages/container-selinux-2.66-1.el7.noarch.rpm
 
 ### Add official repository
 $ sudo yum-config-manager \
