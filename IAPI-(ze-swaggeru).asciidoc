@@ -79,6 +79,44 @@ __required__|req|<<_activateinstancerequest,ActivateInstanceRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/activateInstance
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "instanceInfo" : ""
+}
+----
+
+
 [[_activatemethodusingpost]]
 === activateMethod
 ....
@@ -122,6 +160,46 @@ __required__|req|<<_activatemethodrequest,ActivateMethodRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/activateMethod
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodSpecific" : {
+    "algType" : 2
+  },
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "methodSpecific" : ""
+}
+----
 
 
 [[_getactivationcodeusingpost]]
@@ -169,6 +247,45 @@ __required__|req|<<_getactivationcoderequest,GetActivationCodeRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/activationCode
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "activationType" : "FULL",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "code" : "240537",
+  "qrData" : "UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==",
+  "userId" : "cg2t1@monetplus.cz"
+}
+----
+
+
 [[_blockinstanceusingpost]]
 === blockInstance
 ....
@@ -212,6 +329,42 @@ __required__|req|<<_blockinstancerequest,BlockInstanceRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/blockInstance
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
 
 
 [[_blockmethodusingpost]]
@@ -259,6 +412,41 @@ __required__|req|<<_blockmethodrequest,BlockMethodRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/blockMethod
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
+
+
 [[_canceltransactionusingpost]]
 === cancelTransaction
 ....
@@ -302,6 +490,41 @@ __required__|req|<<_canceltransactionrequest,CancelTransactionRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/cancelTransaction
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "muid" : "cg2t1",
+  "reason" : "SWAGGER test"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
 
 
 [[_deactivateinstanceusingpost]]
@@ -349,6 +572,42 @@ __required__|req|<<_deactivateinstancerequest,DeactivateInstanceRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/deactivateInstance
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
+
+
 [[_deactivatemethodusingpost]]
 === deactivateMethod
 ....
@@ -392,6 +651,41 @@ __required__|req|<<_deactivatemethodrequest,DeactivateMethodRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/deactivateMethod
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
 
 
 [[_initiateinstanceusingpost]]
@@ -439,6 +733,48 @@ __required__|req|<<_initiateinstancerequest,InitiateInstanceRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/initiateInstance
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodSpecific" : {
+    "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="
+  },
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "name" : "Swagger instance test name",
+  "tenant" : "Monet+",
+  "validTo" : "2018-07-13T09:28:01Z"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "instanceInfo" : ""
+}
+----
+
+
 [[_initiatetransactionusingpost]]
 === initiateTransaction
 ....
@@ -482,6 +818,62 @@ __required__|req|<<_initiatetransactionrequest,InitiateTransactionRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/initiateTransaction
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "notificationDestination" : "test destination",
+  "operationType" : "AUTHENTICATION",
+  "processingOptions" : {
+    "authorizationFlow" : "ONLINE_OFFLINE",
+    "offlineChallenge" : "QR"
+  },
+  "tenant" : "Monet+",
+  "transactionData" : {
+    "data" : "PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4=",
+    "locale" : "cs",
+    "template" : "AUTHENTICATION"
+  },
+  "type" : "PIN",
+  "validity" : "2020-10-10T05:05:05.235Z"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "methodSpecific" : {
+    "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",
+    "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
+    "algType" : 2,
+    "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
+  }
+}
+----
 
 
 [[_getmethodinfousingpost]]
@@ -529,6 +921,58 @@ __required__|req|<<_getmethodinforequest,GetMethodInfoRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/methodInfo
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodTypes" : [ "PASSWORD" ],
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "methodInfo" : [ {
+    "methodType" : "PASSWORD",
+    "state" : "ACTIVE",
+    "activeInstances" : 1,
+    "instances" : [ {
+      "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+      "state" : "ACTIVE",
+      "instanceName" : "Swagger instance test name"
+    }, {
+      "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",
+      "state" : "INITIATED",
+      "instanceName" : "Swagger instance test name 2"
+    } ],
+    "failedAttempts" : 0,
+    "remainingAttempts" : 3
+  } ]
+}
+----
+
+
 [[_getmethodparamsusingpost]]
 === getMethodParams
 ....
@@ -574,6 +1018,46 @@ __required__|req|<<_getmethodparamsrequest,GetMethodParamsRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/methodParams
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "methodSpecific" : {
+    "algType" : 2,
+    "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="
+  }
+}
+----
+
+
 [[_pingusingget]]
 === ping
 ....
@@ -598,6 +1082,28 @@ GET /v1/ping
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/ping
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "result" : {
+    "code" : 0,
+    "message" : "string"
+  }
+}
+----
 
 
 [[_setinstancepropertyusingpost]]
@@ -645,6 +1151,44 @@ __required__|req|<<_setinstancepropertyrequest,SetInstancePropertyRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/setInstanceProperty
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "name" : "Swagger instance test name",
+  "tenant" : "Monet+",
+  "validTo" : "2018-07-13T09:28:01Z"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
+
+
 [[_gettransactionstateusingpost]]
 === getTransactionState
 ....
@@ -688,6 +1232,43 @@ __required__|req|<<_gettransactionstaterequest,GetTransactionStateRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/transactionState
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "muid" : "cg2t1"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "muid" : "string",
+  "state" : "INITIATED"
+}
+----
 
 
 [[_unblockinstanceusingpost]]
@@ -735,6 +1316,42 @@ __required__|req|<<_unblockinstancerequest,UnblockInstanceRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/unblockInstance
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
+
+
 [[_unblockmethodusingpost]]
 === unblockMethod
 ....
@@ -780,6 +1397,41 @@ __required__|req|<<_unblockmethodrequest,UnblockMethodRequest>>|
 * case-iapi-rest-controller
 
 
+==== Example HTTP request
+
+===== Request path
+----
+/v1/unblockMethod
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{ }
+----
+
+
 [[_verifytransactionusingpost]]
 === verifyTransaction
 ....
@@ -823,6 +1475,51 @@ __required__|req|<<_verifytransactionrequest,VerifyTransactionRequest>>|
 ==== Tags
 
 * case-iapi-rest-controller
+
+
+==== Example HTTP request
+
+===== Request path
+----
+/v1/verifyTransaction
+----
+
+
+===== Request header
+[source,json]
+----
+"string"
+----
+
+
+===== Request body
+[source,json]
+----
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "chap" : {
+    "authProtocol" : 1,
+    "challenge" : "MzM5MjA1",
+    "response" : "MzM5MjA1",
+    "username" : "cg2t1"
+  },
+  "code" : "kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+----
+
+
+==== Example HTTP response
+
+===== Response 200
+[source,json]
+----
+{
+  "instanceInfo" : ""
+}
+----
 
 
 
@@ -1136,7 +1833,7 @@ __optional__|it is empty for the case of an anonymous transaction +
 |===
 |Name|Description|Schema
 |**muid** +
-__optional__||string
+__optional__|**Example** : `"string"`|string
 |**state** +
 __optional__|**Example** : `"INITIATED"`|enum (INITIATED, LOADED, EXPIRED, AUTHORIZED, FAILED, CANCELED)
 |===
@@ -1145,11 +1842,11 @@ __optional__|**Example** : `"INITIATED"`|enum (INITIATED, LOADED, EXPIRED, AUTHO
 [[_idportcaseresponse]]
 === IdPortCaseResponse
 
-[options="header", cols=".^3a,.^4a"]
+[options="header", cols=".^3a,.^11a,.^4a"]
 |===
-|Name|Schema
+|Name|Description|Schema
 |**result** +
-__optional__|<<_result,Result>>
+__optional__|**Example** : <<_result>>|<<_result,Result>>
 |===
 
 
@@ -1204,11 +1901,11 @@ __optional__|**Example** : `"test destination"`|string
 |**operationType** +
 __optional__|**Example** : `"AUTHENTICATION"`|enum (AUTHENTICATION, AUTHORIZATION)
 |**processingOptions** +
-__optional__||<<_processingoptions,ProcessingOptions>>
+__optional__|**Example** : <<_processingoptions>>|<<_processingoptions,ProcessingOptions>>
 |**tenant** +
 __optional__|**Example** : `"Monet+"`|string
 |**transactionData** +
-__optional__||<<_transactiondata,TransactionData>>
+__optional__|**Example** : <<_transactiondata>>|<<_transactiondata,TransactionData>>
 |**type** +
 __optional__|for CM only +
 **Example** : `"PIN"`|enum (PIN, NO_PIN, ALT_SECRET)
@@ -1239,23 +1936,23 @@ __optional__|**Example** : `{
 [[_methodinfo]]
 === MethodInfo
 
-[options="header", cols=".^3a,.^4a"]
+[options="header", cols=".^3a,.^11a,.^4a"]
 |===
-|Name|Schema
+|Name|Description|Schema
 |**activeInstances** +
-__optional__|integer (int32)
+__optional__|**Example** : `0`|integer (int32)
 |**blockedUntil** +
-__optional__|string (date-time)
+__optional__|**Example** : `"string"`|string (date-time)
 |**failedAttempts** +
-__optional__|integer (int32)
+__optional__|**Example** : `0`|integer (int32)
 |**instances** +
-__optional__|< object > array
+__optional__|**Example** : `[ "object" ]`|< object > array
 |**methodType** +
-__optional__|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)
+__optional__|**Example** : `"string"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)
 |**remainingAttempts** +
-__optional__|integer (int32)
+__optional__|**Example** : `0`|integer (int32)
 |**state** +
-__optional__|enum (ACTIVE, BLOCKED_MAN, BLOCKED_USAGE_TEMP, BLOCKED_USAGE_PERM, DEACTIVATED)
+__optional__|**Example** : `"string"`|enum (ACTIVE, BLOCKED_MAN, BLOCKED_USAGE_TEMP, BLOCKED_USAGE_PERM, DEACTIVATED)
 |===
 
 
@@ -1275,13 +1972,13 @@ __optional__|**Example** : `"QR"`|enum (QR, NONE, QR_NONE)
 [[_result]]
 === Result
 
-[options="header", cols=".^3a,.^4a"]
+[options="header", cols=".^3a,.^11a,.^4a"]
 |===
-|Name|Schema
+|Name|Description|Schema
 |**code** +
-__optional__|integer (int32)
+__optional__|**Example** : `0`|integer (int32)
 |**message** +
-__optional__|string
+__optional__|**Example** : `"string"`|string
 |===
 
 
@@ -1383,7 +2080,7 @@ __required__|it is get from /initiateTransaction response +
 **Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"` +
 **Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)
 |**chap** +
-__optional__||<<_chap,Chap>>
+__optional__|**Example** : <<_chap>>|<<_chap,Chap>>
 |**code** +
 __optional__|it is computed from /initiateTransaction response +
 **Example** : `"kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq"`|string
@@ -1405,7 +2102,5 @@ __optional__|**Example** : `"Monet+"`|string
 |**instanceInfo** +
 __optional__|**Example** : `""`|string
 |===
-
-
 
 
