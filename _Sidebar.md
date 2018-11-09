@@ -4,6 +4,7 @@
   * [Wildfly](Wildfly)
 * REST API
   * [IAPI](iapi)
+  * [IAPI2](iapi-ze-swaggeru)
   * [IAM](iam)
 * [Scenarios](flow)
   * PASSWORD
