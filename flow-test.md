@@ -20,6 +20,7 @@
 XXX TODO XXX endpoint description
 
 * used parameters:
+
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
