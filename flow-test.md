@@ -1,12 +1,12 @@
-1. [activateMethod](#activatemethod) **`IAPI/activateMethod`**
-2. [passwordCode](#passwordcode) **`CRYPTO/passwordCode`**
-3. [initiateInstance](#initiateinstance) **`IAPI/initiateInstance`**
-4. [activateInstance](#activateinstance) **`IAPI/activateInstance`**
-5. [initiateTransaction](#initiatetransaction) **`IAPI/initiateTransaction`**
-6. [verifyTransactionPwdCode](#verifytransactionpwdcode) **`CRYPTO/verifyTransactionPwdCode`**
-7. [verifyTransaction](#verifytransaction) **`IAPI/verifyTransaction`**
+1. [IAPI - activateMethod (PWD)](#iapi---activatemethod-(pwd)) **`IAPI/activateMethod`**
+2. [CRYPTO - passwordCode (PWD)](#crypto---passwordcode-(pwd)) **`CRYPTO/passwordCode`**
+3. [IAPI - initiateInstance (PWD)](#iapi---initiateinstance-(pwd)) **`IAPI/initiateInstance`**
+4. [IAPI - activateInstance (PWD)](#iapi---activateinstance-(pwd)) **`IAPI/activateInstance`**
+5. [IAPI - initiateTransaction (PWD)](#iapi---initiatetransaction-(pwd)) **`IAPI/initiateTransaction`**
+6. [CRYPTO - verifyTransactionPwdCode (PWD)](#crypto---verifytransactionpwdcode-(pwd)) **`CRYPTO/verifyTransactionPwdCode`**
+7. [IAPI - verifyTransaction (PWD)](#iapi---verifytransaction-(pwd)) **`IAPI/verifyTransaction`**
 
-### activateMethod
+### IAPI - activateMethod (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
@@ -43,7 +43,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   }
 }
 ```
-### passwordCode
+### CRYPTO - passwordCode (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
@@ -63,7 +63,7 @@ POST http://${BASE_URL}/crypto-case/passwordCode
   "code": "+FXBc3pzHhppA2vrFxo8egSyOZr0iiAnpge38M84ASU="
 }
 ```
-### initiateInstance
+### IAPI - initiateInstance (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
@@ -101,7 +101,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
   }
 }
 ```
-### activateInstance
+### IAPI - activateInstance (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
@@ -138,7 +138,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateInstance
   }
 }
 ```
-### initiateTransaction
+### IAPI - initiateTransaction (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
@@ -190,7 +190,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
   }
 }
 ```
-### verifyTransactionPwdCode
+### CRYPTO - verifyTransactionPwdCode (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
@@ -211,7 +211,7 @@ POST http://${BASE_URL}/crypto-case/verifyTransactionPwdCode
   "code": "PG3Lt1mbbuv82rHEwfiAsmofVCAVMcJC83FtthWXF+1MuNoOFMJ8omRmabvfVDtk2IQcVX7wsfiav60ZYTrameBu2JSuJ5c5ZTILmAxGEfrAiUfC/pEVqbqgTKNKVn10XI7h2ibqvWbE3tkoVsXjSx0qFHSy81ccT7wtol+2/p+wvFhMi0kAhopALIJmGSvacWsBZ73xr1w0yWnQY4MNWKPD3rmGyCyCWXSQwtmYWrfyM4R/rd2zVdeLel5/XoKr"
 }
 ```
-### verifyTransaction
+### IAPI - verifyTransaction (PWD)
 XXX TODO XXX endpoint description
 
 * used parameters:
