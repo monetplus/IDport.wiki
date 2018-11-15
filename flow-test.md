@@ -14,12 +14,12 @@ XXX TODO XXX endpoint description
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  false |  null |
-| ` tenant` | XXX TODO XXX |  true |  null |
+| ` muid` | XXX TODO XXX |  false |  cg2t1 |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  false |  null |
-| ` tenant` | XXX TODO XXX |  true |  null |
-| ` methodSpecific.algType` | XXX TODO XXX |  false |  null |
+| ` muid` | XXX TODO XXX |  false |  cg2t1 |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
+| ` methodSpecific.algType` | XXX TODO XXX |  false |  2 |
 
 * REST API callback:
 **`IAPI/activateMethod`**
@@ -71,11 +71,11 @@ XXX TODO XXX endpoint description
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  false |  null |
-| ` name` | XXX TODO XXX |  true |  null |
-| ` tenant` | XXX TODO XXX |  true |  null |
-| ` validTo` | XXX TODO XXX |  true |  null |
-| ` methodSpecific.value` | XXX TODO XXX |  true |  null |
+| ` muid` | XXX TODO XXX |  false |  cg2t1 |
+| ` name` | XXX TODO XXX |  true |  Swagger instance test name |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
+| ` validTo` | XXX TODO XXX |  true |  2018-07-13T09:28:01Z |
+| ` methodSpecific.value` | XXX TODO XXX |  true |  BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM= |
 
 * REST API callback:
 **`IAPI/initiateInstance`**
@@ -108,14 +108,14 @@ XXX TODO XXX endpoint description
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| ` instanceId` | XXX TODO XXX |  false |  null |
+| ` instanceId` | XXX TODO XXX |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  false |  null |
-| ` tenant` | XXX TODO XXX |  true |  null |
-| ` instanceId` | XXX TODO XXX |  false |  null |
+| ` muid` | XXX TODO XXX |  false |  cg2t1 |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
+| ` instanceId` | XXX TODO XXX |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  false |  null |
-| ` tenant` | XXX TODO XXX |  true |  null |
+| ` muid` | XXX TODO XXX |  false |  cg2t1 |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
 
 * REST API callback:
 **`IAPI/activateInstance`**
@@ -146,17 +146,17 @@ XXX TODO XXX endpoint description
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  true |  null |
-| ` notificationDestination` | XXX TODO XXX |  true |  null |
+| ` muid` | XXX TODO XXX |  true |  cg2t1 |
+| ` notificationDestination` | XXX TODO XXX |  true |  test destination |
 | ` operationType` | XXX TODO XXX |  true |  ["AUTHENTICATION","AUTHORIZATION"] |
-| ` tenant` | XXX TODO XXX |  true |  null |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
 | ` type` | XXX TODO XXX |  true |  ["PIN","NO_PIN","ALT_SECRET"] |
-| ` validity` | XXX TODO XXX |  true |  null |
+| ` validity` | XXX TODO XXX |  true |  2020-10-10T05:05:05.235Z |
 | ` processingOptions.authorizationFlow` | XXX TODO XXX |  true |  ["ONLINE","OFFLINE","ONLINE_OFFLINE"] |
 | ` processingOptions.offlineChallenge` | XXX TODO XXX |  true |  ["QR","NONE","QR_NONE"] |
-| ` transactionData.data` | XXX TODO XXX |  false |  null |
-| ` transactionData.locale` | XXX TODO XXX |  false |  null |
-| ` transactionData.template` | XXX TODO XXX |  false |  null |
+| ` transactionData.data` | XXX TODO XXX |  false |  PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4= |
+| ` transactionData.locale` | XXX TODO XXX |  false |  cs |
+| ` transactionData.template` | XXX TODO XXX |  false |  AUTHENTICATION |
 
 * REST API callback:
 **`IAPI/initiateTransaction`**
@@ -218,15 +218,15 @@ XXX TODO XXX endpoint description
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| ` caseId` | XXX TODO XXX |  false |  null |
-| ` code` | XXX TODO XXX |  false |  null |
+| ` caseId` | XXX TODO XXX |  false |  41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf |
+| ` code` | XXX TODO XXX |  false |  kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq |
 | ` methodType` | XXX TODO XXX |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| ` muid` | XXX TODO XXX |  false |  null |
-| ` tenant` | XXX TODO XXX |  true |  null |
-| ` chap.authProtocol` | XXX TODO XXX |  false |  null |
-| ` chap.challenge` | XXX TODO XXX |  false |  null |
-| ` chap.response` | XXX TODO XXX |  false |  null |
-| ` chap.username` | XXX TODO XXX |  false |  null |
+| ` muid` | XXX TODO XXX |  false |  cg2t1 |
+| ` tenant` | XXX TODO XXX |  true |  Monet+ |
+| ` chap.authProtocol` | XXX TODO XXX |  false |  1 |
+| ` chap.challenge` | XXX TODO XXX |  false |  MzM5MjA1 |
+| ` chap.response` | XXX TODO XXX |  false |  MzM5MjA1 |
+| ` chap.username` | XXX TODO XXX |  false |  cg2t1 |
 
 * REST API callback:
 **`IAPI/verifyTransaction`**
