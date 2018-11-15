@@ -1,10 +1,10 @@
-1. [IAPI - activateMethod (PWD)](#iapi---activatemethod-(pwd)) **`IAPI/activateMethod`**
-2. [CRYPTO - passwordCode (PWD)](#crypto---passwordcode-(pwd)) **`CRYPTO/passwordCode`**
-3. [IAPI - initiateInstance (PWD)](#iapi---initiateinstance-(pwd)) **`IAPI/initiateInstance`**
-4. [IAPI - activateInstance (PWD)](#iapi---activateinstance-(pwd)) **`IAPI/activateInstance`**
-5. [IAPI - initiateTransaction (PWD)](#iapi---initiatetransaction-(pwd)) **`IAPI/initiateTransaction`**
-6. [CRYPTO - verifyTransactionPwdCode (PWD)](#crypto---verifytransactionpwdcode-(pwd)) **`CRYPTO/verifyTransactionPwdCode`**
-7. [IAPI - verifyTransaction (PWD)](#iapi---verifytransaction-(pwd)) **`IAPI/verifyTransaction`**
+1. [IAPI - activateMethod (PWD)](#iapi---activatemethod-pwd) **`IAPI/activateMethod`**
+2. [CRYPTO - passwordCode (PWD)](#crypto---passwordcode-pwd) **`CRYPTO/passwordCode`**
+3. [IAPI - initiateInstance (PWD)](#iapi---initiateinstance-pwd) **`IAPI/initiateInstance`**
+4. [IAPI - activateInstance (PWD)](#iapi---activateinstance-pwd) **`IAPI/activateInstance`**
+5. [IAPI - initiateTransaction (PWD)](#iapi---initiatetransaction-pwd) **`IAPI/initiateTransaction`**
+6. [CRYPTO - verifyTransactionPwdCode (PWD)](#crypto---verifytransactionpwdcode-pwd) **`CRYPTO/verifyTransactionPwdCode`**
+7. [IAPI - verifyTransaction (PWD)](#iapi---verifytransaction-pwd) **`IAPI/verifyTransaction`**
 
 ### IAPI - activateMethod (PWD)
 XXX TODO XXX endpoint description
