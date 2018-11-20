@@ -12,6 +12,9 @@
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
+| `methodTypes` | array of types of used methods |  false |  ["PASSWORD"] |
+| `muid` | user identifier |  false |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
 * REST API callback:
 **`IAPI/methodInfo`**
