@@ -44,7 +44,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 }
 ```
 ### Get method parameters
-*optional step
+* optional step
 * obtaining method specific parameters
   * eg. `salt` for `algType = 2`
 * used parameters:

@@ -3,11 +3,7 @@
 This flow describes how to initiate transaction and verify it with OTP generated in offline mobile device.
 1. [Initiate offline transaction](#initiate-offline-transaction) **`IAPI/initiateTransaction`**
 2. [Get OTP from mobile app](#get-otp-from-mobile-app)
-3. [Verify CM offline transaction
-Verify PASSWORD transaction
-Verify SMS transaction](#verify-cm-offline-transaction
-verify-password-transaction
-verify-sms-transaction) **`IAPI/verifyTransaction`**
+3. [Verify CM offline transaction](#verify-cm-offline-transaction) **`IAPI/verifyTransaction`**
 
 ### Initiate offline transaction
 * initiate authorization from offline mobile instance
@@ -64,8 +60,6 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 ### Get OTP from mobile app
 * either scan QR code or enter PIN (resp. use biometrics) to get OTP from mobile application
 ### Verify CM offline transaction
-Verify PASSWORD transaction
-Verify SMS transaction
 * authorization of transaction identified by `caseId`
 * `code` is transaction verification code (OTP) obtained from mobile application (previous step)
 * `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response
