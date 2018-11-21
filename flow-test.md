@@ -1,12 +1,20 @@
-1. [IAPI - methodInfo](#iapi---methodinfo) **`IAPI/methodInfo`**
-2. [IAPI - blockInstance](#iapi---blockinstance) **`IAPI/blockInstance`**
-3. [IAPI - unblockInstance](#iapi---unblockinstance) **`IAPI/unblockInstance`**
-4. [IAPI - deactivateInstance](#iapi---deactivateinstance) **`IAPI/deactivateInstance`**
-5. [IAPI - blockMethod](#iapi---blockmethod) **`IAPI/blockMethod`**
-6. [IAPI - unblockMethod](#iapi---unblockmethod) **`IAPI/unblockMethod`**
-7. [IAPI - deactivateMethod](#iapi---deactivatemethod) **`IAPI/deactivateMethod`**
+# Method and instance management
 
-### IAPI - methodInfo
+This section documents API callbacks for management of methods and instances, i.e. manual un/blocking, deactivating.
+* SMS, ACTIVATION_CODE - auto-activated single-instance methods, i.e. instance is activated with method activation and method can only have one instance
+* PASSWORD - single-instance method, i.e. method can only have one instance, activate instance is deactivated if new one is activated
+* CM - multi-instance method, i.e. there can be more active instances of a method
+
+State of the method is prioritized over state of the instance. State change of the method does not influence state of its instance(s) and vice versa, the only exception is that with method activation all usable instances are deactivated. You must have active method and active instance to be able to authorize transactions.
+1. [Get method information](#get-method-information) **`IAPI/methodInfo`**
+2. [Block instance](#block-instance) **`IAPI/blockInstance`**
+3. [Unblock instance](#unblock-instance) **`IAPI/unblockInstance`**
+4. [Deactivate instance](#deactivate-instance) **`IAPI/deactivateInstance`**
+5. [Block method](#block-method) **`IAPI/blockMethod`**
+6. [Unblock method](#unblock-method) **`IAPI/unblockMethod`**
+7. [Deactivate method](#deactivate-method) **`IAPI/deactivateMethod`**
+
+### Get method information
 * get information about state and blocking rules of specified method types
 * used parameters:
 
@@ -43,7 +51,7 @@ POST http://${BASE_URL}/case-iapi/v1/methodInfo
   }
 }
 ```
-### IAPI - blockInstance
+### Block instance
 * manually block specified instance
 * method state remains unchanged
 * used parameters:
@@ -63,14 +71,14 @@ POST http://${BASE_URL}/case-iapi/v1/blockInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:6fd32920-f27c-4a19-ad7d-5e0458d5fab5"
+  "instanceId": "PASSWORD:cg2t1:20785b01-6d2b-4016-b2e4-a8185be3cb28"
 }
 {
   "status": "success",
   "data": {}
 }
 ```
-### IAPI - unblockInstance
+### Unblock instance
 * unblock specified instance
 * method state remains unchanged
 * used parameters:
@@ -90,14 +98,14 @@ POST http://${BASE_URL}/case-iapi/v1/unblockInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:6fd32920-f27c-4a19-ad7d-5e0458d5fab5"
+  "instanceId": "PASSWORD:cg2t1:20785b01-6d2b-4016-b2e4-a8185be3cb28"
 }
 {
   "status": "success",
   "data": {}
 }
 ```
-### IAPI - deactivateInstance
+### Deactivate instance
 * deactivate specified instance
 * deactivated instance cannot be re-activated
 * method state remains unchanged
@@ -118,14 +126,14 @@ POST http://${BASE_URL}/case-iapi/v1/deactivateInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:6fd32920-f27c-4a19-ad7d-5e0458d5fab5"
+  "instanceId": "PASSWORD:cg2t1:20785b01-6d2b-4016-b2e4-a8185be3cb28"
 }
 {
   "status": "success",
   "data": {}
 }
 ```
-### IAPI - blockMethod
+### Block method
 * manually block method
 * instances state remains unchanged but their usage is limited
 * used parameters:
@@ -150,7 +158,7 @@ POST http://${BASE_URL}/case-iapi/v1/blockMethod
   "data": {}
 }
 ```
-### IAPI - unblockMethod
+### Unblock method
 * unblock method
 * instances state remains unchanged
 * used parameters:
@@ -175,7 +183,7 @@ POST http://${BASE_URL}/case-iapi/v1/unblockMethod
   "data": {}
 }
 ```
-### IAPI - deactivateMethod
+### Deactivate method
 * deactivate method
 * all usable instances are deactivated
 * used parameters:
