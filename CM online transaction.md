@@ -1,104 +1,54 @@
-# CM activation
+# CM online transaction
 
-This flow describes steps need to be done prior activation of the first instance of mobile application.
-1. [Activate method CM](#activate-method-cm) **`IAPI/activateMethod`**
-2. [Activate method ACTIVATION_CODE](#activate-method-activation_code) **`IAPI/activateMethod`**
-3. [Get activation code](#get-activation-code) **`IAPI/activationCode`**
-4. [Activation flow in mobile app](#activation-flow-in-mobile-app)
+This flow describes how to initiate transaction and verify it in online mobile device.
+1. [Initiate online transaction](#initiate-online-transaction) **`IAPI/initiateTransaction`**
+2. [Authorize transaction in mobile app](#authorize-transaction-in-mobile-app)
 
-### Activate method CM
-* the CM method must be activated at first to be allowed to activate mobile instances
+### Initiate online transaction
+* initiate authorization with online mobile instance
+* specific parameters setting:
+  * `operationType = AUTHORIZATION`
+  * `type = PIN` for PIN only authorization, `type = ALT_SECRET` for PIN and biometric authorization, `type = NO_PIN` for confirmation only (if CM used as second factor)
+  * `.processingOptions.authorizationFlow = ONLINE`
 * used parameters:
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| `muid` | user identifier |  false |  cg2t1 |
+| `methodType` | type of used method |  false |  ["PASSWORD","SMS","CM"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `operationType` | type of initiated transaction, deafault value is AUTHORIZATION |  true |  ["AUTHENTICATION","AUTHORIZATION"] |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
+| `type` | secret that can be used for transaction verification, secrets hierarchy: PIN > ALT_SECRET > NO_PIN, stronger secret can be used always, default value is PIN |  true |  ["PIN","NO_PIN","ALT_SECRET"] |
+| `processingOptions.authorizationFlow` | distinguishes how the transaction can be verified, default value is ONLINE_OFFLINE |  true |  ["ONLINE","OFFLINE","ONLINE_OFFLINE"] |
+| `transactionData.data` | WYSIWYS transaction data (base64-encoded) |  false |  PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4= |
+| `transactionData.locale` | language code according to ISO 639-1 |  false |  cs |
+| `transactionData.template` | transformation template |  false |  AUTHENTICATION |
 
 * REST API callback:
-**`IAPI/activateMethod`**
+**`IAPI/initiateTransaction`**
 ```
-POST http://${BASE_URL}/case-iapi/v1/activateMethod
+POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 {
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "CM",
-  "methodSpecific": {
-    "algType": 2
+  "operationType": "AUTHORIZATION",
+  "type": "NO_PIN",
+  "transactionData": {
+    "data": "PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4=",
+    "locale": "cs",
+    "template": "AUTHENTICATION"
+  },
+  "processingOptions": {
+    "authorizationFlow": "ONLINE"
   }
 }
 {
   "status": "success",
   "data": {
-    "methodSpecific": {
-      "salt": "1VEb7Rlsi8N8TFLBqAaDgp9uVfuWQgKDtawZK1/whVU="
-    }
+    "caseId": "4iG7Gh1JQEasmvDTDayS3GVZxbSj831e9/B/PgZmiTFs01zKKHfzGFwRl5LoJrLrK0uCIHyTfhrefjeySW0SmPhpat4JbKsEU9bDnB238BBjhJ2ZgzPHYryr4fJiNaK1"
   }
 }
 ```
-### Activate method ACTIVATION_CODE
-* the ACTIVATION_CODE method must at first to be allowed to generate activation codes
-* used parameters:
-
-| Parameter | Description | Optional | Value example |
-| --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
-
-* REST API callback:
-**`IAPI/activateMethod`**
-```
-POST http://${BASE_URL}/case-iapi/v1/activateMethod
-{
-  "tenant": "Monet+",
-  "muid": "cg2t1",
-  "methodType": "ACTIVATION_CODE",
-  "methodSpecific": {
-    "algType": 2
-  }
-}
-{
-  "status": "success",
-  "data": {
-    "instanceInfo": {
-      "instanceId": "ACTIVATION_CODE:cg2t1:06164422-0d8c-4615-946e-abe781206eea",
-      "state": "ACTIVE"
-    }
-  }
-}
-```
-### Get activation code
-* generate activation code for specified `muid` and `methodType = CM`
-* used parameters:
-
-| Parameter | Description | Optional | Value example |
-| --- | --- | --- | --- |
-| `activationType` | distinguishes whether the activation needs to be confirmed at BE or not |  true |  ["FULL","CONFIRM"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-
-* REST API callback:
-**`IAPI/activationCode`**
-```
-POST http://${BASE_URL}/case-iapi/v1/activationCode
-{
-  "tenant": "Monet+",
-  "muid": "cg2t1",
-  "methodType": "CM",
-  "activationType": "FULL"
-}
-{
-  "status": "success",
-  "data": {
-    "code": "938906",
-    "userId": "cg2t1@monetplus.cz",
-    "qrData": "UVI1fDF8NTU3RTVBMkZ8Y2cydDFAbW9uZXRwbHVzLmN6fDkzODkwNg=="
-  }
-}
-```
-### Activation flow in mobile app
-* continue through activation flow in mobile application
+### Authorize transaction in mobile app
+* authorize transaction in mobile application (push notification is sent)
