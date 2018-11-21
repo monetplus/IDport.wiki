@@ -3,6 +3,8 @@
 |:-| :-| :-|
 | ${COMPOSE_HOME} | Directory with configuration file for docker-compose | `/home/docker/compose` |
 | ${DISTRO} | Linux distribution: debian / ubuntu | debian |
+| ${IMAGE_SOURCE} | Source endpoint for docker images | localhost:8888 |
+| ${IDPORT_LOG_DIR} | Directory where to save appplication logs | `/home/idport/log` |
 
 ## Docker
 
@@ -97,76 +99,220 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
 ### IDPORT startup
-You need to create file docker-compose.yml in ${COMPOSE_HOME} directory with following content:
+You need to create file [docker-compose.yml](files/docker-compose.yml) in ${COMPOSE_HOME} directory with following content:
+<details>
+<summary>Click to expand...</summary>
+
 ```
 version: '3'
 services:
-    iapi-ms:
-        image: 172.27.185.100:8083/idport-app-iapi-ms
-        ports:
-          - "8081:8080"
-        depends_on:
-          - casedb
-          - iam
-          - hz
-        volumes:
-          - /home/docker/log:/opt/jboss/wildfly/standalone/log
-          - /home/docker/log:/home/case/log
-        environment:
-          - "IDPORT_DB_ADDRESS=casedb"
-          - "IAM_ADDRESS=iam"
-          - "HZ_ADDRESS=hz"
-          - "CORE_ADDRESS=core"
-          - "CORS_ALLOWED_ORIGINS=*"
+  iapi:
+    image: ${IMAGE_SOURCE}/idport-app-iapi
+    container_name: idport_iapi_1
+    depends_on:
+    - casedb
+    - iam
+    - hz
+    volumes:
+    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    environment:
+    - "IDPORT_DB_ADDRESS=casedb"
+    - "IDPORT_DB_SID=xe"
+    - "IAM_URL=http://iam:8080/mep-iam-mock"
+    - "HZ_ADDRESS=hz"
+    - "CORE_ADDRESS=core"
+    - "PUSHSRV_ADDRESS=pushsrv"
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-    core:
-        image: 172.27.185.100:8083/idport-app-core
-        volumes:
-          - /home/docker/log:/srv/log/deva/idport/casecore/
-        environment:
-          - "IDPORT_DB_ADDRESS=casedb"
+  casems:
+    image: ${IMAGE_SOURCE}/idport-app-casems
+    container_name: idport_casems_1
+    ports:
+    - "8081:8080"
+    depends_on:
+    - casedb
+    - iam
+    - hz
+    - fg
+    volumes:
+    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    environment:
+    - "IDPORT_DB_ADDRESS=casedb"
+    - "IDPORT_DB_SID=xe"
+    - "IAM_URL=http://iam:8080/mep-iam-mock"
+    - "HZ_ADDRESS=hz"
+    - "CORE_ADDRESS=core"
+    - "PUSHSRV_ADDRESS=pushsrv"
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-    fg:
-        image: 172.27.185.100:8083/idport-app-fg
-        ports:
-          - "443:8443"
-        volumes:
-          - /home/docker/log:/home/case/log
-        environment:
-          - "CASEMS_ADDRESS=http://iapi-ms"
+  apache:
+    image: ${IMAGE_SOURCE}/idport-apache:latest-prod
+    container_name: idport_apache_1
+    ports:
+    - "443:4443"
+    - "80:8080"
+    environment:
+    - "GID=${GID}"
 
-    iam:
-        image: 172.27.185.100:8083/idport-app-iam
+  radius:
+    image: ${IMAGE_SOURCE}/idport-radius
+    container_name: idport_radius_1
+    ports:
+    - "1812:1812"
+    - "1813:1813"
+    - "1814:1814"
+    depends_on:
+    - casedb
+    volumes:
+    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    environment:
+    - "IDPORT_DB_ADDRESS=casedb"
+    - "IDPORT_DB_SID=xe"
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-    hz:
-        image: 172.27.185.100:8083/idport-app-hz
-        environment:
-          - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521"
-        depends_on:
-          - casedb
+  core:
+    image: ${IMAGE_SOURCE}/idport-app-core
+    container_name: idport_core_1
+    volumes:
+    - ${HOST_LOG_DIR}:/srv/log/deva/idport/casecore/
+    environment:
+    - "IDPORT_DB_ADDRESS=casedb"
+    - "GID=${GID}"
 
-    pushsrv:
-        image: 172.27.185.100:8083/idport-app-pushsrv
-        environment:
-          - "IDPORT_DB_ADDRESS=casedb"
-        depends_on:
-          - casedb
+  fg:
+    image: ${IMAGE_SOURCE}/idport-app-fg
+    container_name: idport_fg_1
+    volumes:
+    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    environment:
+    - "CASEMS_ADDRESS=http://casems"
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-    casedb:
-        image: 172.27.185.100:8083/idport-db
-        healthcheck:
-          test: ["CMD", "/usr/sbin/healthcheck.sh"]
-          interval: 30s
-          retries: 16
-    fe:
-        image: 172.27.185.100:8083/idport-fe
-        ports:
-          - "8085:80"
+  iam:
+    image: ${IMAGE_SOURCE}/idport-app-iam
+    container_name: idport_iam_1
+    ports:
+    - "8082:8080"
+    volumes:
+    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    environment:
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+
+  hz:
+    image: ${IMAGE_SOURCE}/idport-app-hz
+    container_name: idport_hz_1
+    depends_on:
+    - casedb
+    environment:
+    - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+
+  pushsrv:
+    image: ${IMAGE_SOURCE}/idport-app-pushsrv
+    container_name: idport_pushsrv_1
+    ports:
+    - "8090:8080"
+    volumes:
+    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    depends_on:
+    - casedb
+    environment:
+    - "IDPORT_DB_ADDRESS=casedb"
+    - "GID=${GID}"
+    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+
+  casedb:
+    image: ${IMAGE_SOURCE}/idport-db
+    container_name: idport_casedb_1
+    ports:
+    - "1521:1521"
+    healthcheck:
+      test: ["CMD", "/usr/sbin/healthcheck.sh"]
+      interval: 30s
+      retries: 16
+    environment:
+    - "GID=${GID}"
+
+  fe:
+    image: ${IMAGE_SOURCE}/idport-fe
+```
+</details>
+
+
+Due to security reasons, Docker containers are running with non-privileged user. Prior to the start of IDPort applications you need to set appropriate filesystem permissions to allow containers to write log files to host filesystem (in ${IDPORT_LOG_DIR}). This can be done with following script [docker-host-perms.sh](files/docker-host-perms.sh). Save it and make it executable.
+
+<details>
+<summary>Click to expand...</summary>
+
+```
+#!/bin/bash
+
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+GROUP=idport_logs
+GID=23456
+echo -n "Adding group $GROUP ... "
+if [ $(getent group $GROUP) ]; then
+  echo -e "${GREEN}OK${NC} - group already exists."
+else
+  while [ $(getent group $GID) ]; do
+	GID=$[$GID+1]
+  done
+  if groupadd -g $GID $GROUP ; then
+    echo -e "${GREEN}OK${NC} - group added."
+  else
+    echo -e "${RED}FAIL${NC}"
+  fi
+fi
+LOG_DIR=${HOST_LOG_DIR}
+echo "Changing permissions on logging directory: $LOG_DIR"
+if chown -R :$GROUP $LOG_DIR && chmod g+s $LOG_DIR && setfacl -m "d:u::rwx,d:g::rwx,d:o:---,u::rwx,g::rwx,o:---" $LOG_DIR ; then
+  echo -e "${GREEN}OK${NC} - permissions set."
+else
+  echo -e "${RED}FAIL${NC}"
+fi
 ```
 
-You can start IDPORT applications with following command:
+</details>
+
+
+After that you can start IDPort applications with following script [compose-up.sh](files/compose-up.sh):
+
+<details>
+<summary>Click to expand...</summary>
+
 ```
-$ docker-compose --project-name idport -f ${COMPOSE_HOME}/docker-compose.yml up -d
+#!/bin/bash
+
+export HOST_LOG_DIR=${IDPORT_LOG_DIR}
+export CONTAINER_LOG_DIR=/home/case/log
+./docker-host-perms.sh
+
+FILE=${COMPOSE_HOME}/docker-compose.yml
+export GID=$(getent group idport_logs | cut -d: -f3)
+
+docker-compose --project-name idport -f $FILE up -d
+```
+
+</details>
+
+
+You can open logs with following command:
+```
+docker logs -f idport_casedb_1
+```
+
+Yue can restart the application containers with following command:
+```
+docker restart idport_iapi-ms_1 idport_hz_1 idport_pushsrv_1
 ```
 
 #### Docker: Known issues
@@ -179,17 +325,8 @@ The database is intialized, if there is following row in the database container 
 SQL> Disconnected from Oracle Database 11g Express Edition Release 11.2.0.2.0 - 64bit Production
 ```
 
-You can open logs with following command:
-```
-docker logs -f idport_casedb_1
-```
-
-Yue can restart the application containers with following command:
-```
-docker restart idport_iapi-ms_1 idport_hz_1 idport_pushsrv_1
-```
 
 Problem of https client communicating with http host solved with:
 ```
-$ sudo echo -e '{\n    "insecure-registries": ["172.27.185.100:8083"]\n}' > /etc/docker/daemon.json
+$ sudo echo -e '{\n    "insecure-registries": ["${IMAGE_SOURCE}"]\n}' > /etc/docker/daemon.json
 ```
