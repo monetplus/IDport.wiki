@@ -2,10 +2,12 @@
 * Installation
   * [Docker](docker)
   * [Wildfly](Wildfly)
+  * [Architecture](idport-architecture)
 * REST API
   * [IAPI](iapi)
   * [IAPI2](IAPI-(ze-swaggeru))
   * [IAM](iam)
+* [Model](model)
 * [Scenarios](flow)
   * [Method/instance management](method-and-instance-management)
   * PASSWORD

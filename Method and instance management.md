@@ -1,11 +1,6 @@
 # Method and instance management
 
 This section documents API callbacks for management of methods and instances, i.e. manual un/blocking, deactivating.
-* SMS, ACTIVATION_CODE - auto-activated single-instance methods, i.e. instance is activated with method activation and method can only have one instance
-* PASSWORD - single-instance method, i.e. method can only have one instance, activate instance is deactivated if new one is activated
-* CM - multi-instance method, i.e. there can be more active instances of a method
-
-State of the method is prioritized over state of the instance. State change of the method does not influence state of its instance(s) and vice versa, the only exception is that with method activation all usable instances are deactivated. You must have active method and active instance to be able to authorize transactions.
 1. [Get method information](#get-method-information) **`IAPI/methodInfo`**
 2. [Block instance](#block-instance) **`IAPI/blockInstance`**
 3. [Unblock instance](#unblock-instance) **`IAPI/unblockInstance`**
