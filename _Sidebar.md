@@ -10,9 +10,11 @@
 * [Scenarios](flow)
   * [Method/instance management](method-and-instance-management)
   * PASSWORD
-    * [Activation and transaction](password-activation-and-transaction)
+    * [Activation](password-activation)
+    * [Transaction](password-transaction)
   * SMS
-    * [Activation and transaction](sms-activation-and-transaction)
+    * [Activation](sms-activation)
+    * [Transaction](sms-transaction)
   * CM
     * [Activation](cm-activation)
     * [Online login](cm-online-login)

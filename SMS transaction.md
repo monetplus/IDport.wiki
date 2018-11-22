@@ -1,72 +1,12 @@
-# SMS activation and transaction
+2213
+4108
+# SMS transaction
 
-This flow describes how to activate SMS method and initiate and verify transaction.
-1. [Activate method SMS](#activate-method-sms) **`IAPI/activateMethod`**
-2. [Set instance property](#set-instance-property) **`IAPI/setInstanceProperty`**
-3. [Initiate login with SMS](#initiate-login-with-sms) **`IAPI/initiateTransaction`**
-4. [Wait for SMS](#wait-for-sms)
-5. [Verify SMS transaction](#verify-sms-transaction) **`IAPI/verifyTransaction`**
+This flow describes how to initiate and verify SMS transaction.
+1. [Initiate login with SMS](#initiate-login-with-sms) **`IAPI/initiateTransaction`**
+2. [Wait for SMS](#wait-for-sms)
+3. [Verify SMS transaction](#verify-sms-transaction) **`IAPI/verifyTransaction`**
 
-### Activate method SMS
-* the SMS method must be activated at first
-* used parameters:
-
-| Parameter | Description | Optional | Value example |
-| --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-
-* REST API callback:
-**`IAPI/activateMethod`**
-```
-POST http://${BASE_URL}/case-iapi/v1/activateMethod
-{
-  "tenant": "Monet+",
-  "muid": "cg2t1",
-  "methodType": "SMS"
-}
-{
-  "status": "success",
-  "data": {
-    "instanceInfo": {
-      "instanceId": "SMS:cg2t1:d150a72e-7bc8-47a8-8d37-e1839e267987",
-      "state": "ACTIVE"
-    }
-  }
-}
-```
-### Set instance property
-* optional step
-* setting of instance parameters:
-  * `name` - change default friendly name of instance
-  * `validTo` - change default instance expiration date and time in UTC format
-* used parameters:
-
-| Parameter | Description | Optional | Value example |
-| --- | --- | --- | --- |
-| `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `name` | instance friendly name |  true |  Swagger instance test name |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-
-* REST API callback:
-**`IAPI/setInstanceProperty`**
-```
-POST http://${BASE_URL}/case-iapi/v1/setInstanceProperty
-{
-  "tenant": "Monet+",
-  "muid": "cg2t1",
-  "methodType": "SMS",
-  "name": "JMTest - 2018/11/20 01:51:47.391",
-  "instanceId": "SMS:cg2t1:d150a72e-7bc8-47a8-8d37-e1839e267987"
-}
-{
-  "status": "success",
-  "data": {}
-}
-```
 ### Initiate login with SMS
 * initiate transaction for specified `muid` and `methodType = SMS`
 * used parameters:
