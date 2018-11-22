@@ -5,7 +5,6 @@
   * [Architecture](idport-architecture)
 * REST API
   * [IAPI](iapi)
-  * [IAPI2](IAPI-(ze-swaggeru))
   * [IAM](iam)
 * [Model](model)
 * [Scenarios](flow)
