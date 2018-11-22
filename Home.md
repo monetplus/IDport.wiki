@@ -1,6 +1,5 @@
 Welcome to the IDPort wiki!
 
-[Documentation](home)
 * Installation
   * [Docker](docker)
   * [Wildfly](Wildfly)
