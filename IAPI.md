@@ -1,1325 +1,1800 @@
-## Description of IAPI REST interface
+# Product IAPI APIs v1
 
-It is possible to open following description in http://editor.swagger.io.
+
+<a name="overview"></a>
+## Overview
+This is a specification of APIs of IDPort version IAPI.
 
 [Swagger YAML](files/iapi.yaml)
 
+### Version information
+*Version* : 1.0
+
+
+### License information
+*License* : © Monet+, a.s.  
+*License URL* : https://www.monetplus.cz/  
+
+
+### URI scheme
+*Host* : ${BASE_URL}
+*BasePath* : /case-iapi
+
+
+### Tags
+
+* case-iapi-rest-controller : IAPI Rest Controller for CASE
+
+
+
+
+<a name="paths"></a>
+## Paths
+
+<a name="activateinstanceusingpost"></a>
+<details>
+<summary>activateInstance</summary>
+
+### activateInstance
+
 ```
-swagger: '2.0'
-info:
-  description: CASE IAPI documentation
-  version: '1.0'
-  title: CASE IAPI documentation
-  contact: {}
-  license:
-    name: Apache 2.0
-    url: 'http://www.apache.org/licenses/LICENSE-2.0'
-host: 'idport.demo:8081'
-basePath: /case-iapi
-tags:
-  - name: case-iapi-rest-controller
-    description: Case Iapi Rest Controller
-paths:
-  /v1/activateInstance:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: activateInstance
-      operationId: activateInstanceUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/ActivateInstanceRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/ActivateInstanceResponse'
-  /v1/activateMethod:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: activateMethod
-      operationId: activateMethodUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/ActivateMethodRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/ActivateMethodResponse'
-  /v1/activationCode:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: getActivationCode
-      operationId: getActivationCodeUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/GetActivationCodeRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/GetActivationCodeResponse'
-  /v1/blockInstance:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: blockInstance
-      operationId: blockInstanceUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/BlockInstanceRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/BlockInstanceResponse'
-  /v1/blockMethod:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: blockMethod
-      operationId: blockMethodUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/BlockMethodRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/BlockMethodResponse'
-  /v1/cancelTransaction:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: cancelTransaction
-      operationId: cancelTransactionUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/CancelTransactionRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/CancelTransactionResponse'
-  /v1/deactivateInstance:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: deactivateInstance
-      operationId: deactivateInstanceUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/DeactivateInstanceRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/DeactivateInstanceResponse'
-  /v1/deactivateMethod:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: deactivateMethod
-      operationId: deactivateMethodUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/DeactivateMethodRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/DeactivateMethodResponse'
-  /v1/initiateInstance:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: initiateInstance
-      operationId: initiateInstanceUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/InitiateInstanceRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/InitiateInstanceResponse'
-  /v1/initiateTransaction:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: initiateTransaction
-      operationId: initiateTransactionUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/InitiateTransactionRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/InitiateTransactionResponse'
-  /v1/methodInfo:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: getMethodInfo
-      operationId: getMethodInfoUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/GetMethodInfoRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/GetMethodInfoResponse'
-  /v1/methodParams:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: getMethodParams
-      operationId: getMethodParamsUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/GetMethodParamsRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/GetMethodParamsResponse'
-  /v1/setInstanceName:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: setInstanceName
-      operationId: setInstanceNameUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/SetInstanceNameRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/SetInstanceNameResponse'
-  /v1/transactionState:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: getTransactionState
-      operationId: getTransactionStateUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/GetTransactionStateRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/GetTransactionStateResponse'
-  /v1/unblockInstance:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: unblockInstance
-      operationId: unblockInstanceUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/UnblockInstanceRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/UnblockInstanceResponse'
-  /v1/unblockMethod:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: unblockMethod
-      operationId: unblockMethodUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/UnblockMethodRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/UnblockMethodResponse'
-  /v1/verifyTransaction:
-    post:
-      tags:
-        - case-iapi-rest-controller
-      summary: verifyTransaction
-      operationId: verifyTransactionUsingPOST
-      consumes:
-        - application/json;charset=UTF-8
-      produces:
-        - application/json;charset=UTF-8
-      parameters:
-        - name: X-CHANNEL-ID
-          in: header
-          description: X-CHANNEL-ID
-          required: false
-          type: string
-          default: '1'
-        - name: X-TRN-ID
-          in: header
-          description: X-TRN-ID
-          required: true
-          type: string
-          default: '2'
-        - in: body
-          name: req
-          description: req
-          required: true
-          schema:
-            $ref: '#/definitions/VerifyTransactionRequest'
-      responses:
-        '200':
-          description: OK
-          schema:
-            $ref: '#/definitions/VerifyTransactionResponse'
-definitions:
-  ActivateInstanceRequest:
-    type: object
-    required:
-      - instanceId
-      - methodType
-      - muid
-    properties:
-      instanceId:
-        type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: ActivateInstanceRequest
-  ActivateInstanceResponse:
-    type: object
-    properties:
-      instanceInfo:
-        type: string
-        example:
-          instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-          state: ACTIVE
-          instanceName: Swagger instance test name
-        allowEmptyValue: false
-    title: ActivateInstanceResponse
-  ActivateMethodRequest:
-    type: object
-    required:
-      - methodType
-      - muid
-    properties:
-      methodSpecific:
-        type: object
-        example:
-          algType: 2
-        allowEmptyValue: true
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: ActivateMethodRequest
-  ActivateMethodResponse:
-    type: object
-    properties:
-      methodSpecific:
-        type: string
-        example:
-          algType: 2
-          salt: 5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=
-        allowEmptyValue: false
-    title: ActivateMethodResponse
-  BlockInstanceRequest:
-    type: object
-    required:
-      - instanceId
-      - methodType
-      - muid
-    properties:
-      instanceId:
-        type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: BlockInstanceRequest
-  BlockInstanceResponse:
-    type: object
-    title: BlockInstanceResponse
-  BlockMethodRequest:
-    type: object
-    required:
-      - methodType
-      - muid
-    properties:
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: BlockMethodRequest
-  BlockMethodResponse:
-    type: object
-    title: BlockMethodResponse
-  CancelTransactionRequest:
-    type: object
-    required:
-      - caseId
-    properties:
-      caseId:
-        type: string
-        format: byte
-        example: >-
-          41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        allowEmptyValue: false
-      muid:
-        type: string
-        example: cg2t1
-        description: nezadává se jen pro anonymní transakce
-        allowEmptyValue: true
-      reason:
-        type: string
-        example: SWAGGER test
-        allowEmptyValue: true
-    title: CancelTransactionRequest
-  CancelTransactionResponse:
-    type: object
-    title: CancelTransactionResponse
-  DeactivateInstanceRequest:
-    type: object
-    required:
-      - instanceId
-      - methodType
-      - muid
-    properties:
-      instanceId:
-        type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: DeactivateInstanceRequest
-  DeactivateInstanceResponse:
-    type: object
-    title: DeactivateInstanceResponse
-  DeactivateMethodRequest:
-    type: object
-    required:
-      - methodType
-      - muid
-    properties:
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: DeactivateMethodRequest
-  DeactivateMethodResponse:
-    type: object
-    title: DeactivateMethodResponse
-  GetActivationCodeRequest:
-    type: object
-    required:
-      - muid
-    properties:
-      activationType:
-        type: string
-        example: FULL
-        allowEmptyValue: true
-        enum:
-          - FULL
-          - CONFIRM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: GetActivationCodeRequest
-  GetActivationCodeResponse:
-    type: object
-    properties:
-      code:
-        type: string
-        example: 240537
-        allowEmptyValue: false
-      qrData:
-        type: string
-        format: byte
-        example: UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==
-        allowEmptyValue: false
-      userId:
-        type: string
-        example: cg2t1@monetplus.cz
-        allowEmptyValue: false
-    title: GetActivationCodeResponse
-  GetMethodInfoRequest:
-    type: object
-    required:
-      - methodTypes
-      - muid
-    properties:
-      methodTypes:
-        type: array
-        example:
-          - PASSWORD
-        allowEmptyValue: false
-        items:
-          type: string
-          enum:
-            - PASSWORD
-            - ACTIVATION_CODE
-            - SMS
-            - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: GetMethodInfoRequest
-  GetMethodInfoResponse:
-    type: object
-    properties:
-      methodInfo:
-        type: array
-        example:
-          - methodType: PASSWORD
-            state: ACTIVE
-            activeInstances: 1
-            instances:
-              - instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-                state: ACTIVE
-                instanceName: Swagger instance test name
-              - instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb'
-                state: INITIATED
-                instanceName: Swagger instance test name 2
-            failedAttempts: 0
-            remainingAttempts: 3
-        allowEmptyValue: false
-        items:
-          $ref: '#/definitions/MethodInfo'
-    title: GetMethodInfoResponse
-  GetMethodParamsRequest:
-    type: object
-    required:
-      - methodType
-      - muid
-    properties:
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: GetMethodParamsRequest
-  GetMethodParamsResponse:
-    type: object
-    properties:
-      methodSpecific:
-        type: object
-        example:
-          algType: 2
-          salt: 5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=
-        allowEmptyValue: false
-    title: GetMethodParamsResponse
-  GetTransactionStateRequest:
-    type: object
-    required:
-      - caseId
-    properties:
-      caseId:
-        type: string
-        format: byte
-        example: >-
-          41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        allowEmptyValue: false
-      muid:
-        type: string
-        example: cg2t1
-        description: nezadává se jen pro anonymní transakce
-        allowEmptyValue: true
-    title: GetTransactionStateRequest
-  GetTransactionStateResponse:
-    type: object
-    properties:
-      state:
-        type: string
-        example: INITIATED
-        allowEmptyValue: false
-        enum:
-          - INITIATED
-          - LOADED
-          - EXPIRED
-          - AUTHORIZED
-          - FAILED
-          - CANCELED
-    title: GetTransactionStateResponse
-  IdPortCaseResponse:
-    type: object
-    properties:
-      result:
-        $ref: '#/definitions/Result'
-    title: IdPortCaseResponse
-  InitiateInstanceRequest:
-    type: object
-    required:
-      - methodType
-      - muid
-    properties:
-      methodSpecific:
-        type: object
-        example:
-          value: BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM=
-        description: závisí na MethodType
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      name:
-        type: string
-        example: Swagger instance test name
-        allowEmptyValue: true
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: InitiateInstanceRequest
-  InitiateInstanceResponse:
-    type: object
-    properties:
-      instanceInfo:
-        type: string
-        example:
-          instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-          state: INITIATED
-          instanceName: Swagger instance test name
-        allowEmptyValue: false
-    title: InitiateInstanceResponse
-  InitiateTransactionRequest:
-    type: object
-    required:
-      - methodType
-    properties:
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        description: 'pokud MUID chybí, zakládá se anonymní transakce'
-        allowEmptyValue: true
-      operationType:
-        type: string
-        example: AUTHENTICATION
-        allowEmptyValue: true
-        enum:
-          - AUTHENTICATION
-          - AUTHORIZATION
-      processingOptions:
-        $ref: '#/definitions/ProcessingOptions'
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-      transactionData:
-        $ref: '#/definitions/TransactionData'
-      type:
-        type: string
-        example: ACTIVATION
-        description: určeno jen pro CM
-        allowEmptyValue: true
-        enum:
-          - PIN
-          - NO_PIN
-          - ALT_SECRET
-      validity:
-        type: string
-        format: date-time
-        example: '2020-10-10T05:05:05.235Z'
-        allowEmptyValue: true
-    title: InitiateTransactionRequest
-  InitiateTransactionResponse:
-    type: object
-    properties:
-      caseId:
-        type: string
-        format: byte
-        example: >-
-          41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        allowEmptyValue: false
-      methodSpecific:
-        type: object
-        example:
-          salt: 5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=
-          cipherPublicKey: >-
-            MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==
-          algType: 2
-          nonce: l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o
-        allowEmptyValue: false
-    title: InitiateTransactionResponse
-  MethodInfo:
-    type: object
-    properties:
-      activeInstances:
-        type: integer
-        format: int32
-      blockedUntil:
-        type: string
-        format: date-time
-      failedAttempts:
-        type: integer
-        format: int32
-      instances:
-        type: array
-        items:
-          type: object
-      methodType:
-        type: string
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      remainingAttempts:
-        type: integer
-        format: int32
-      state:
-        type: string
-        enum:
-          - ACTIVE
-          - BLOCKED_MAN
-          - BLOCKED_USAGE_TEMP
-          - BLOCKED_USAGE_PERM
-          - DEACTIVATED
-    title: MethodInfo
-  ProcessingOptions:
-    type: object
-    properties:
-      authorizationFlow:
-        type: string
-        example: ONLINE_OFFLINE
-        allowEmptyValue: true
-        enum:
-          - ONLINE
-          - OFFLINE
-          - ONLINE_OFFLINE
-      noData:
-        type: boolean
-        example: false
-        allowEmptyValue: true
-    title: ProcessingOptions
-  Result:
-    type: object
-    properties:
-      code:
-        type: integer
-        format: int32
-      message:
-        type: string
-    title: Result
-  SetInstanceNameRequest:
-    type: object
-    required:
-      - instanceId
-      - methodType
-      - muid
-      - name
-    properties:
-      instanceId:
-        type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      name:
-        type: string
-        example: Swagger instance test name
-        allowEmptyValue: true
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: SetInstanceNameRequest
-  SetInstanceNameResponse:
-    type: object
-    title: SetInstanceNameResponse
-  TransactionData:
-    type: object
-    required:
-      - data
-      - locale
-      - template
-    properties:
-      data:
-        type: string
-        format: byte
-        example: >-
-          PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4=
-        allowEmptyValue: false
-      locale:
-        type: string
-        example: cs
-        description: ISO 639-1
-        allowEmptyValue: false
-      template:
-        type: string
-        example: AUTHENTICATION
-        allowEmptyValue: false
-    title: TransactionData
-    description: 'závisí na metodě, pro SMS a CM povinně, pro PWD nepovinně'
-  UnblockInstanceRequest:
-    type: object
-    required:
-      - instanceId
-      - methodType
-      - muid
-    properties:
-      instanceId:
-        type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: UnblockInstanceRequest
-  UnblockInstanceResponse:
-    type: object
-    title: UnblockInstanceResponse
-  UnblockMethodRequest:
-    type: object
-    required:
-      - methodType
-      - muid
-    properties:
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: UnblockMethodRequest
-  UnblockMethodResponse:
-    type: object
-    title: UnblockMethodResponse
-  VerifyTransactionRequest:
-    type: object
-    required:
-      - caseId
-      - code
-      - methodType
-      - muid
-    properties:
-      caseId:
-        type: string
-        format: byte
-        example: >-
-          41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        description: získává se z response /initiateTransaction
-        allowEmptyValue: false
-      code:
-        type: string
-        example: >-
-          kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq
-        description: vypočítá se z response /initiateTransaction
-        allowEmptyValue: false
-      methodType:
-        type: string
-        example: PASSWORD
-        allowEmptyValue: false
-        enum:
-          - PASSWORD
-          - ACTIVATION_CODE
-          - SMS
-          - CM
-      muid:
-        type: string
-        example: cg2t1
-        allowEmptyValue: false
-      tenant:
-        type: string
-        example: Monet+
-        allowEmptyValue: true
-    title: VerifyTransactionRequest
-  VerifyTransactionResponse:
-    type: object
-    properties:
-      instanceInfo:
-        type: string
-        example:
-          instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-          state: ACTIVE
-          instanceName: Swagger instance test name
-          lastAccess: '2018-07-13T09:28:01Z'
-        allowEmptyValue: false
-    title: VerifyTransactionResponse
+POST /v1/activateInstance
 ```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[ActivateInstanceRequest](#activateinstancerequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[ActivateInstanceResponse](#activateinstanceresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/activateInstance
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "instanceInfo" : ""
+}
+```
+</details>
+
+<a name="activatemethodusingpost"></a>
+<details>
+<summary>activateMethod</summary>
+
+### activateMethod
+```
+POST /v1/activateMethod
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[ActivateMethodRequest](#activatemethodrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[ActivateMethodResponse](#activatemethodresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/activateMethod
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodSpecific" : {
+    "algType" : 2
+  },
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "methodSpecific" : ""
+}
+```
+</details>
+
+<a name="getactivationcodeusingpost"></a>
+
+<details>
+<summary>activationCode</summary>
+
+### getActivationCode
+```
+POST /v1/activationCode
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[GetActivationCodeRequest](#getactivationcoderequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[GetActivationCodeResponse](#getactivationcoderesponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/activationCode
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "activationType" : "FULL",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "code" : "240537",
+  "qrData" : "UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==",
+  "userId" : "cg2t1@monetplus.cz"
+}
+```
+</details>
+
+<a name="blockinstanceusingpost"></a>
+
+<details>
+<summary>blockInstance</summary>
+
+### blockInstance
+```
+POST /v1/blockInstance
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[BlockInstanceRequest](#blockinstancerequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[BlockInstanceResponse](#blockinstanceresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/blockInstance
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="blockmethodusingpost"></a>
+
+<details>
+<summary>blockMethod</summary>
+
+### blockMethod
+```
+POST /v1/blockMethod
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[BlockMethodRequest](#blockmethodrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[BlockMethodResponse](#blockmethodresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/blockMethod
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="canceltransactionusingpost"></a>
+
+<details>
+<summary>cancelTransaction</summary>
+
+### cancelTransaction
+```
+POST /v1/cancelTransaction
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[CancelTransactionRequest](#canceltransactionrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[CancelTransactionResponse](#canceltransactionresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/cancelTransaction
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "muid" : "cg2t1",
+  "reason" : "SWAGGER test"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="deactivateinstanceusingpost"></a>
+
+<details>
+<summary>deactivateInstance</summary>
+
+### deactivateInstance
+```
+POST /v1/deactivateInstance
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[DeactivateInstanceRequest](#deactivateinstancerequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[DeactivateInstanceResponse](#deactivateinstanceresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/deactivateInstance
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="deactivatemethodusingpost"></a>
+<details>
+<summary>deactivateMethod</summary>
+
+### deactivateMethod
+```
+POST /v1/deactivateMethod
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[DeactivateMethodRequest](#deactivatemethodrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[DeactivateMethodResponse](#deactivatemethodresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/deactivateMethod
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="initiateinstanceusingpost"></a>
+
+<details>
+<summary>initiateInstance</summary>
+
+### initiateInstance
+```
+POST /v1/initiateInstance
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[InitiateInstanceRequest](#initiateinstancerequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[InitiateInstanceResponse](#initiateinstanceresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/initiateInstance
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodSpecific" : {
+    "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="
+  },
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "name" : "Swagger instance test name",
+  "tenant" : "Monet+",
+  "validTo" : "2018-07-13T09:28:01Z"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "instanceInfo" : ""
+}
+```
+</details>
+
+<a name="initiatetransactionusingpost"></a>
+
+<details>
+<summary>initiateTransaction</summary>
+
+### initiateTransaction
+```
+POST /v1/initiateTransaction
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[InitiateTransactionRequest](#initiatetransactionrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[InitiateTransactionResponse](#initiatetransactionresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/initiateTransaction
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "notificationDestination" : "test destination",
+  "operationType" : "AUTHENTICATION",
+  "processingOptions" : {
+    "authorizationFlow" : "ONLINE_OFFLINE",
+    "offlineChallenge" : "QR"
+  },
+  "tenant" : "Monet+",
+  "transactionData" : {
+    "data" : "PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4=",
+    "locale" : "cs",
+    "template" : "AUTHENTICATION"
+  },
+  "type" : "PIN",
+  "validity" : "2020-10-10T05:05:05.235Z"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "methodSpecific" : {
+    "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",
+    "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
+    "algType" : 2,
+    "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
+  }
+}
+```
+</details>
+
+<a name="getmethodinfousingpost"></a>
+
+<details>
+<summary>methodInfo</summary>
+
+### getMethodInfo
+```
+POST /v1/methodInfo
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[GetMethodInfoRequest](#getmethodinforequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[GetMethodInfoResponse](#getmethodinforesponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/methodInfo
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodTypes" : [ "PASSWORD" ],
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "methodInfo" : [ {
+    "methodType" : "PASSWORD",
+    "state" : "ACTIVE",
+    "activeInstances" : 1,
+    "instances" : [ {
+      "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+      "state" : "ACTIVE",
+      "instanceName" : "Swagger instance test name"
+    }, {
+      "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",
+      "state" : "INITIATED",
+      "instanceName" : "Swagger instance test name 2"
+    } ],
+    "failedAttempts" : 0,
+    "remainingAttempts" : 3
+  } ]
+}
+```
+</details>
+
+<a name="getmethodparamsusingpost"></a>
+
+<details>
+<summary>methodParams</summary>
+
+### getMethodParams
+```
+POST /v1/methodParams
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[GetMethodParamsRequest](#getmethodparamsrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[GetMethodParamsResponse](#getmethodparamsresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/methodParams
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "methodSpecific" : {
+    "algType" : 2,
+    "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="
+  }
+}
+```
+</details>
+
+<a name="pingusingget"></a>
+
+<details>
+<summary>ping</summary>
+
+### ping
+```
+GET /v1/ping
+```
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[IdPortCaseResponse](#idportcaseresponse)|
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/ping
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "result" : {
+    "code" : 0,
+    "message" : "string"
+  }
+}
+```
+</details>
+
+<a name="setinstancepropertyusingpost"></a>
+
+<details>
+<summary>setInstanceProperty</summary>
+
+### setInstanceProperty
+```
+POST /v1/setInstanceProperty
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[SetInstancePropertyRequest](#setinstancepropertyrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[SetInstancePropertyResponse](#setinstancepropertyresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/setInstanceProperty
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "name" : "Swagger instance test name",
+  "tenant" : "Monet+",
+  "validTo" : "2018-07-13T09:28:01Z"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="gettransactionstateusingpost"></a>
+
+<details>
+<summary>transactionState</summary>
+
+### getTransactionState
+```
+POST /v1/transactionState
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[GetTransactionStateRequest](#gettransactionstaterequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[GetTransactionStateResponse](#gettransactionstateresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/transactionState
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "muid" : "cg2t1"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "muid" : "string",
+  "state" : "INITIATED"
+}
+```
+</details>
+
+<a name="unblockinstanceusingpost"></a>
+
+<details>
+<summary>unblockInstance</summary>
+
+### unblockInstance
+```
+POST /v1/unblockInstance
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[UnblockInstanceRequest](#unblockinstancerequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[UnblockInstanceResponse](#unblockinstanceresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/unblockInstance
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="unblockmethodusingpost"></a>
+
+<details>
+<summary>unblockMethod</summary>
+
+### unblockMethod
+```
+POST /v1/unblockMethod
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[UnblockMethodRequest](#unblockmethodrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[UnblockMethodResponse](#unblockmethodresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/unblockMethod
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{ }
+```
+</details>
+
+<a name="verifytransactionusingpost"></a>
+
+<details>
+<summary>verifyTransaction</summary>
+
+### verifyTransaction
+```
+POST /v1/verifyTransaction
+```
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
+|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
+|**Body**|**req**  <br>*required*|req|[VerifyTransactionRequest](#verifytransactionrequest)||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[VerifyTransactionResponse](#verifytransactionresponse)|
+
+
+#### Consumes
+
+* `application/json;charset=UTF-8`
+
+
+#### Produces
+
+* `application/json;charset=UTF-8`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/verifyTransaction
+```
+
+
+##### Request header
+```json
+"string"
+```
+
+
+##### Request body
+```json
+{
+  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+  "chap" : {
+    "authProtocol" : 1,
+    "challenge" : "MzM5MjA1",
+    "response" : "MzM5MjA1",
+    "username" : "cg2t1"
+  },
+  "code" : "kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq",
+  "methodType" : "PASSWORD",
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
+}
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "instanceInfo" : ""
+}
+```
+
+</details>
+
+
+<a name="definitions"></a>
+## Definitions
+
+<a name="activateinstancerequest"></a>
+
+
+### ActivateInstanceRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="activateinstanceresponse"></a>
+
+### ActivateInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*optional*|**Example** : `""`|string|
+
+
+<a name="activatemethodrequest"></a>
+
+### ActivateMethodRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "algType" : 2<br>}`|object|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="activatemethodresponse"></a>
+
+
+### ActivateMethodResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodSpecific**  <br>*optional*|**Example** : `""`|string|
+
+
+<a name="blockinstancerequest"></a>
+### BlockInstanceRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="blockinstanceresponse"></a>
+### BlockInstanceResponse
+*Type* : object
+
+
+<a name="blockmethodrequest"></a>
+### BlockMethodRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="blockmethodresponse"></a>
+### BlockMethodResponse
+*Type* : object
+
+
+<a name="canceltransactionrequest"></a>
+### CancelTransactionRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**caseId**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
+|**muid**  <br>*optional*|it is empty for the case of an anonymous transaction  <br>**Example** : `"cg2t1"`|string|
+|**reason**  <br>*optional*|**Example** : `"SWAGGER test"`|string|
+
+
+<a name="canceltransactionresponse"></a>
+### CancelTransactionResponse
+*Type* : object
+
+
+<a name="chap"></a>
+### Chap
+
+|Name|Description|Schema|
+|---|---|---|
+|**authProtocol**  <br>*required*|**Example** : `1`|integer (int64)|
+|**challenge**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"MzM5MjA1"`|string (byte)|
+|**response**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"MzM5MjA1"`|string (byte)|
+|**username**  <br>*required*|**Example** : `"cg2t1"`|string|
+
+
+<a name="deactivateinstancerequest"></a>
+### DeactivateInstanceRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="deactivateinstanceresponse"></a>
+### DeactivateInstanceResponse
+*Type* : object
+
+
+<a name="deactivatemethodrequest"></a>
+### DeactivateMethodRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="deactivatemethodresponse"></a>
+### DeactivateMethodResponse
+*Type* : object
+
+
+<a name="getactivationcoderequest"></a>
+### GetActivationCodeRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**activationType**  <br>*optional*|**Example** : `"FULL"`|enum (FULL, CONFIRM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="getactivationcoderesponse"></a>
+### GetActivationCodeResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `"240537"`|string|
+|**qrData**  <br>*optional*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ=="`|string (byte)|
+|**userId**  <br>*optional*|**Example** : `"cg2t1@monetplus.cz"`|string|
+
+
+<a name="getmethodinforequest"></a>
+### GetMethodInfoRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodTypes**  <br>*required*|**Example** : `[ "PASSWORD" ]`|< enum (PASSWORD, ACTIVATION_CODE, SMS, CM) > array|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="getmethodinforesponse"></a>
+### GetMethodInfoResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodInfo**  <br>*optional*|**Example** : `[ {<br>  "methodType" : "PASSWORD",<br>  "state" : "ACTIVE",<br>  "activeInstances" : 1,<br>  "instances" : [ {<br>    "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",<br>    "state" : "ACTIVE",<br>    "instanceName" : "Swagger instance test name"<br>  }, {<br>    "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",<br>    "state" : "INITIATED",<br>    "instanceName" : "Swagger instance test name 2"<br>  } ],<br>  "failedAttempts" : 0,<br>  "remainingAttempts" : 3<br>} ]`|< [MethodInfo](#methodinfo) > array|
+
+
+<a name="getmethodparamsrequest"></a>
+### GetMethodParamsRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="getmethodparamsresponse"></a>
+### GetMethodParamsResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "algType" : 2,<br>  "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="<br>}`|object|
+
+
+<a name="gettransactionstaterequest"></a>
+### GetTransactionStateRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**caseId**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
+|**muid**  <br>*optional*|it is empty for the case of an anonymous transaction  <br>**Example** : `"cg2t1"`|string|
+
+
+<a name="gettransactionstateresponse"></a>
+### GetTransactionStateResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**muid**  <br>*optional*|**Example** : `"string"`|string|
+|**state**  <br>*optional*|**Example** : `"INITIATED"`|enum (INITIATED, LOADED, EXPIRED, AUTHORIZED, FAILED, CANCELED)|
+
+
+<a name="idportcaseresponse"></a>
+### IdPortCaseResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**result**  <br>*optional*|**Example** : `"[result](#result)"`|[Result](#result)|
+
+
+<a name="initiateinstancerequest"></a>
+### InitiateInstanceRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodSpecific**  <br>*optional*|závisí na MethodType  <br>**Example** : `{<br>  "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="<br>}`|object|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**name**  <br>*optional*|**Example** : `"Swagger instance test name"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+|**validTo**  <br>*optional*|**Example** : `"2018-07-13T09:28:01Z"`|string (date-time)|
+
+
+<a name="initiateinstanceresponse"></a>
+### InitiateInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*optional*|**Example** : `""`|string|
+
+
+<a name="initiatetransactionrequest"></a>
+### InitiateTransactionRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, SMS, CM)|
+|**muid**  <br>*optional*|the anonymous transaction is established if MUID is missing  <br>**Example** : `"cg2t1"`|string|
+|**notificationDestination**  <br>*optional*|**Example** : `"test destination"`|string|
+|**operationType**  <br>*optional*|**Example** : `"AUTHENTICATION"`|enum (AUTHENTICATION, AUTHORIZATION)|
+|**processingOptions**  <br>*optional*|**Example** : `"[processingoptions](#processingoptions)"`|[ProcessingOptions](#processingoptions)|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+|**transactionData**  <br>*optional*|**Example** : `"[transactiondata](#transactiondata)"`|[TransactionData](#transactiondata)|
+|**type**  <br>*optional*|for CM only  <br>**Example** : `"PIN"`|enum (PIN, NO_PIN, ALT_SECRET)|
+|**validity**  <br>*optional*|**Example** : `"2020-10-10T05:05:05.235Z"`|string (date-time)|
+
+
+<a name="initiatetransactionresponse"></a>
+### InitiateTransactionResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**caseId**  <br>*optional*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
+|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",<br>  "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",<br>  "algType" : 2,<br>  "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"<br>}`|object|
+
+
+<a name="methodinfo"></a>
+### MethodInfo
+
+|Name|Description|Schema|
+|---|---|---|
+|**activeInstances**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**blockedUntil**  <br>*optional*|**Example** : `"string"`|string (date-time)|
+|**failedAttempts**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**instances**  <br>*optional*|**Example** : `[ "object" ]`|< object > array|
+|**methodType**  <br>*optional*|**Example** : `"string"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**remainingAttempts**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**state**  <br>*optional*|**Example** : `"string"`|enum (ACTIVE, BLOCKED_MAN, BLOCKED_USAGE_TEMP, BLOCKED_USAGE_PERM, DEACTIVATED)|
+
+
+<a name="processingoptions"></a>
+### ProcessingOptions
+
+|Name|Description|Schema|
+|---|---|---|
+|**authorizationFlow**  <br>*optional*|**Example** : `"ONLINE_OFFLINE"`|enum (ONLINE, OFFLINE, ONLINE_OFFLINE)|
+|**offlineChallenge**  <br>*optional*|**Example** : `"QR"`|enum (QR, NONE, QR_NONE)|
+
+
+<a name="result"></a>
+### Result
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+
+
+<a name="setinstancepropertyrequest"></a>
+### SetInstancePropertyRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**name**  <br>*required*|**Example** : `"Swagger instance test name"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+|**validTo**  <br>*optional*|**Example** : `"2018-07-13T09:28:01Z"`|string (date-time)|
+
+
+<a name="setinstancepropertyresponse"></a>
+### SetInstancePropertyResponse
+*Type* : object
+
+
+<a name="transactiondata"></a>
+### TransactionData
+it depends on methodType (for SMS and CM is required, for PWD isn't
+
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4="`|string (byte)|
+|**locale**  <br>*required*|ISO 639-1  <br>**Example** : `"cs"`|string|
+|**template**  <br>*required*|**Example** : `"AUTHENTICATION"`|string|
+
+
+<a name="unblockinstancerequest"></a>
+### UnblockInstanceRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="unblockinstanceresponse"></a>
+### UnblockInstanceResponse
+*Type* : object
+
+
+<a name="unblockmethodrequest"></a>
+### UnblockMethodRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="unblockmethodresponse"></a>
+### UnblockMethodResponse
+*Type* : object
+
+
+<a name="verifytransactionrequest"></a>
+### VerifyTransactionRequest
+
+|Name|Description|Schema|
+|---|---|---|
+|**caseId**  <br>*required*|it is get from /initiateTransaction response  <br>**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
+|**chap**  <br>*optional*|**Example** : `"[chap](#chap)"`|[Chap](#chap)|
+|**code**  <br>*optional*|it is computed from /initiateTransaction response  <br>**Example** : `"kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq"`|string|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
+
+
+<a name="verifytransactionresponse"></a>
+### VerifyTransactionResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*optional*|**Example** : `""`|string|
+
+
+
+
+

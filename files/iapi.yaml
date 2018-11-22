@@ -5,8 +5,8 @@ info:
   title: CASE IAPI documentation
   contact: {}
   license:
-    name: Apache 2.0
-    url: 'http://www.apache.org/licenses/LICENSE-2.0'
+    name: '© Monet+, a.s.'
+    url: 'https://www.monetplus.cz/'
 host: 'idport.demo:8081'
 basePath: /case-iapi
 tags:
@@ -1315,3 +1315,4 @@ definitions:
           lastAccess: '2018-07-13T09:28:01Z'
         allowEmptyValue: false
     title: VerifyTransactionResponse
+
