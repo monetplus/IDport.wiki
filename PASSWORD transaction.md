@@ -1,5 +1,3 @@
-5273
-5350
 # PASSWORD transaction
 
 This flow describes how to initiate and verify PASSWORD transaction.
@@ -60,6 +58,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
   * calculation of `transaction verification code = sha256(sha256(salt||password)||nonce)` where `password` is password supplied by user, `salt` is parameter `.data.methodSpecific.salt` from **`IAPI/activateMethod`** response and `nonce` is parameter `.data.methodSpecific.nonce` from **`IAPI/intiateTransaction`** response.
 ### Verify PASSWORD transaction
 * transaction verification with `code` = transaction verification code calculated with cryptography in previous step
+* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
 * used parameters:
 
 | Parameter | Description | Optional | Value example |

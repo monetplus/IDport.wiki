@@ -63,7 +63,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 ### Verify CM offline transaction
 * authorization of transaction identified by `caseId`
 * `code` is transaction verification code (OTP) obtained from mobile application (previous step)
-* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response
+* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
 * used parameters:
 
 | Parameter | Description | Optional | Value example |

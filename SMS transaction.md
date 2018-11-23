@@ -1,5 +1,3 @@
-2213
-4108
 # SMS transaction
 
 This flow describes how to initiate and verify SMS transaction.
@@ -53,6 +51,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 * wait for SMS with verification code sent by IAM
 ### Verify SMS transaction
 * transaction verification with `code` = SMS code from previous step
+* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
 * used parameters:
 
 | Parameter | Description | Optional | Value example |
