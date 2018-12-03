@@ -326,7 +326,7 @@ SQL> Disconnected from Oracle Database 11g Express Edition Release 11.2.0.2.0 - 
 ```
 
 
-Problem of https client communicating with http host solved with:
+Problem of https client communicating with http host solved with <insecure-registries entry> and problems with building database image is solved with <storage-driver entry>:
 ```
-$ sudo echo -e '{\n    "insecure-registries": ["${IMAGE_SOURCE}"]\n}' > /etc/docker/daemon.json
+$ sudo echo -e '{\n    "insecure-registries": ["${IMAGE_SOURCE}"],\n    "storage-driver": "devicemapper"}' > /etc/docker/daemon.json
 ```
