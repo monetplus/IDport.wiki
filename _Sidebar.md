@@ -12,6 +12,7 @@
   * PASSWORD
     * [Activation](password-activation)
     * [Transaction](password-transaction)
+    * [Password change](password-change)
   * SMS
     * [Activation](sms-activation)
     * [Transaction](sms-transaction)

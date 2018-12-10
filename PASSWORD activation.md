@@ -2,10 +2,9 @@
 
 This flow describes how to activate PASSWORD method.
 1. [Activate method PASSWORD](#activate-method-password) **`IAPI/activateMethod`**
-2. [Get method parameters](#get-method-parameters) **`IAPI/methodParams`**
-3. [Calculate password hash](#calculate-password-hash)
-4. [Initiate instance of PASSWORD method](#initiate-instance-of-password-method) **`IAPI/initiateInstance`**
-5. [Activate instance of PASSWORD method](#activate-instance-of-password-method) **`IAPI/activateInstance`**
+2. [Calculate password hash](#calculate-password-hash)
+3. [Initiate instance of PASSWORD method](#initiate-instance-of-password-method) **`IAPI/initiateInstance`**
+4. [Activate instance of PASSWORD method](#activate-instance-of-password-method) **`IAPI/activateInstance`**
 
 ### Activate method PASSWORD
 * the PASSWORD method must be activated at first
@@ -35,38 +34,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "data": {
     "methodSpecific": {
       "algType": 2,
-      "salt": "i8dRMzSTe4mZOqxnLn0yXbmLNd5WXibN0SPJ8FowTns="
-    }
-  }
-}
-```
-### Get method parameters
-* optional step
-* obtaining method specific parameters
-  * eg. `salt` for `algType = 2`
-* used parameters:
-
-| Parameter | Description | Optional | Value example |
-| --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-
-* REST API callback:
-**`IAPI/methodParams`**
-```
-POST http://${BASE_URL}/case-iapi/v1/methodParams
-{
-  "tenant": "Monet+",
-  "muid": "cg2t1",
-  "methodType": "PASSWORD"
-}
-{
-  "status": "success",
-  "data": {
-    "methodSpecific": {
-      "algType": 2,
-      "salt": "i8dRMzSTe4mZOqxnLn0yXbmLNd5WXibN0SPJ8FowTns="
+      "salt": "8A8+J6yWXZj8kWFuMvibzbkVNUiLUg/Rj/89sXgRddA="
     }
   }
 }
@@ -95,17 +63,17 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
   "muid": "cg2t1",
   "methodType": "PASSWORD",
   "methodSpecific": {
-    "value": "kFP+K5R4aNn6CSneNUOn2UQX5nYn+IN8/eu/ZlPP3hw="
+    "value": "OAz7DMQ4mhg2Dupj0U05DzXBOe1sTqLcKb4Z0yHafZc="
   },
-  "name": "JMTest - 2018/11/20 01:51:46.968"
+  "name": "JMTest - 2018/12/04 12:01:06.926"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "PASSWORD:cg2t1:d169bf7b-d51a-48db-ad59-9bb85bd233a0",
+      "instanceId": "PASSWORD:cg2t1:d1fbd855-0099-4761-9b0e-c918de5bf70b",
       "state": "INITIATED",
-      "instanceName": "JMTest - 2018/11/20 01:51:46.968"
+      "instanceName": "JMTest - 2018/12/04 12:01:06.926"
     }
   }
 }
@@ -129,15 +97,15 @@ POST http://${BASE_URL}/case-iapi/v1/activateInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:d169bf7b-d51a-48db-ad59-9bb85bd233a0"
+  "instanceId": "PASSWORD:cg2t1:d1fbd855-0099-4761-9b0e-c918de5bf70b"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "PASSWORD:cg2t1:d169bf7b-d51a-48db-ad59-9bb85bd233a0",
+      "instanceId": "PASSWORD:cg2t1:d1fbd855-0099-4761-9b0e-c918de5bf70b",
       "state": "ACTIVE",
-      "instanceName": "JMTest - 2018/11/20 01:51:46.968"
+      "instanceName": "JMTest - 2018/12/04 12:01:06.926"
     }
   }
 }
