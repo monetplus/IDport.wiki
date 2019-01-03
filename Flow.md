@@ -6,6 +6,7 @@ These are basic scenarios:
 * [CM online login](cm-online-login)
 * [CM offline transaction](cm-offline-transaction)
 * [CM online transaction](cm-online-transaction)
+* [CM anonymous QR code](cm-anonymous-qr-code)
 * [CM activation](cm-activation)
 * [PASSWORD transaction](password-transaction)
 * [SMS transaction](sms-transaction)

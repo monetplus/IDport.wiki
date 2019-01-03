@@ -22,3 +22,4 @@
     * [Offline login](cm-login-with-otp)
     * [Online transaction](cm-online-transaction)
     * [Offline transaction](cm-offline-transaction)
+    * [CM anonymous QR code](cm-anonymous-qr-code)
