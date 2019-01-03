@@ -5,7 +5,7 @@ This flow describes how to initiate transaction and obtain data for anonymous QR
 2. [Scan and authorize transaction in mobile app](#scan-and-authorize-transaction-in-mobile-app)
 
 ### Initiate transaction for anonymous QR code
-* initiate anonymous transaction (aka anonymous QR code) for authorization online mobile instance
+* initiate anonymous transaction (aka anonymous QR code) for authorization with online mobile instance
 * specific parameters setting:
   * `operationType = AUTHORIZATION`
   * `type = PIN` for PIN only authorization, `type = ALT_SECRET` for PIN and biometric authorization
