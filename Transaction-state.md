@@ -5,7 +5,7 @@ There two procedures how to determine transaction state.
 2. [Notification](#notification)
 
 ### Polling
-* get actuall state of the transaction
+* get current state of the transaction
 * `muid` is optional only in case of anonymous transaction
 * used parameters:
 
@@ -39,7 +39,7 @@ POST https://${BASE_URL}/case-iapi/v1/transactionState
 | --- | --- | --- | --- |
 | `methodType` | type of used method |  false |  ["PASSWORD","SMS","CM"] |
 | `muid` | user identifier |  true |  cg2t1 |
-| `notificationDestination` | destination where the notification of transaction state change is sent | true | ${dest_key} ]
+| `notificationDestination` | destination where the notification of transaction state change is sent | true | ${dest_key} |
 | `operationType` | type of initiated transaction, deafault value is AUTHORIZATION |  true |  ["AUTHENTICATION","AUTHORIZATION"] |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 | `type` | secret that can be used for transaction verification, secrets hierarchy: PIN > ALT_SECRET > NO_PIN, stronger secret can be used always, default value is PIN |  true |  ["PIN","NO_PIN","ALT_SECRET"] |
