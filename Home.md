@@ -10,6 +10,7 @@ Welcome to the IDPort wiki!
 * [Model](model)
 * [Scenarios](flow)
   * [Method/instance management](method-and-instance-management)
+  * [Transaction state](transaction-state)
   * PASSWORD
     * [Activation](password-activation)
     * [Transaction](password-transaction)
