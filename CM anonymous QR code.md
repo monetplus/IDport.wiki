@@ -4,6 +4,8 @@ This flow describes how to initiate transaction and obtain data for anonymous QR
 1. [Initiate transaction for anonymous QR code](#initiate-transaction-for-anonymous-qr-code) **`IAPI/initiateTransaction`**
 2. [Scan and authorize transaction in mobile app](#scan-and-authorize-transaction-in-mobile-app)
 
+There are more ways how to determine [transaction state](#transaction-state).
+
 ### Initiate transaction for anonymous QR code
 * initiate anonymous transaction (aka anonymous QR code) for authorization online mobile instance
 * specific parameters setting:
@@ -28,7 +30,7 @@ This flow describes how to initiate transaction and obtain data for anonymous QR
 * REST API callback:
 **`IAPI/initiateTransaction`**
 ```
-POST https://icap.monetplus.cz/case-iapi/v1/initiateTransaction
+POST https://${BASE_URL}/case-iapi/v1/initiateTransaction
 {
   "tenant": "Monet+",
   "methodType": "CM",
