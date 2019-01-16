@@ -106,141 +106,110 @@ You need to create file [docker-compose.yml](files/docker-compose.yml) in ${COMP
 ```
 version: '3'
 services:
-  iapi:
-    image: ${IMAGE_SOURCE}/idport-app-iapi
-    container_name: idport_iapi_1
-    depends_on:
-    - casedb
-    - iam
-    - hz
-    volumes:
-    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
-    environment:
-    - "IDPORT_DB_ADDRESS=casedb"
-    - "IDPORT_DB_SID=xe"
-    - "IAM_URL=http://iam:8080/mep-iam-mock"
-    - "HZ_ADDRESS=hz"
-    - "CORE_ADDRESS=core"
-    - "PUSHSRV_ADDRESS=pushsrv"
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    iapi:
+        image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.0
+        depends_on:
+        - iam
+        - hz
+        - casedb
+        volumes:
+        - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+        environment:
+        - "IDPORT_DB_ADDRESS=casedb"
+        - "IDPORT_DB_SID=xe"
+        - "IAM_URL=http://iam:8080/mep-iam-mock"
+        - "HZ_ADDRESS=hz"
+        - "CORE_ADDRESS=core"
+        - "PUSHSRV_ADDRESS=pushsrv"
+        - "CORS_ALLOWED_ORIGINS=*"
+        - "GID=${GID}"
+        - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-  casems:
-    image: ${IMAGE_SOURCE}/idport-app-casems
-    container_name: idport_casems_1
-    ports:
-    - "8081:8080"
-    depends_on:
-    - casedb
-    - iam
-    - hz
-    - fg
-    volumes:
-    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
-    environment:
-    - "IDPORT_DB_ADDRESS=casedb"
-    - "IDPORT_DB_SID=xe"
-    - "IAM_URL=http://iam:8080/mep-iam-mock"
-    - "HZ_ADDRESS=hz"
-    - "CORE_ADDRESS=core"
-    - "PUSHSRV_ADDRESS=pushsrv"
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    casems:
+        image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.0
+        depends_on:
+        - iam
+        - hz
+        - casedb
+        - fg
+        volumes:
+        - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+        environment:
+        - "IDPORT_DB_ADDRESS=casedb"
+        - "IDPORT_DB_SID=xe"
+        - "IAM_URL=http://iam:8080/mep-iam-mock"
+        - "HZ_ADDRESS=hz"
+        - "CORE_ADDRESS=core"
+        - "PUSHSRV_ADDRESS=pushsrv"
+        - "GID=${GID}"
+        - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-  apache:
-    image: ${IMAGE_SOURCE}/idport-apache:latest-prod
-    container_name: idport_apache_1
-    ports:
-    - "443:4443"
-    - "80:8080"
-    environment:
-    - "GID=${GID}"
+    apache:
+        image: docker.monetplus.cz:5000/idport/idport-apache:latest-idport-1.0.0
+        ports:
+        - "443:4443"
+        - "80:8080"
+        - "8443:8443"
+        environment:
+        - "GID=${GID}"
 
-  radius:
-    image: ${IMAGE_SOURCE}/idport-radius
-    container_name: idport_radius_1
-    ports:
-    - "1812:1812"
-    - "1813:1813"
-    - "1814:1814"
-    depends_on:
-    - casedb
-    volumes:
-    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
-    environment:
-    - "IDPORT_DB_ADDRESS=casedb"
-    - "IDPORT_DB_SID=xe"
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    core:
+        image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.0
+        volumes:
+        - ${HOST_LOG_DIR}:/srv/log/deva/idport/casecore/
+        environment:
+        - "IDPORT_DB_ADDRESS=casedb"
+        - "GID=${GID}"
 
-  core:
-    image: ${IMAGE_SOURCE}/idport-app-core
-    container_name: idport_core_1
-    volumes:
-    - ${HOST_LOG_DIR}:/srv/log/deva/idport/casecore/
-    environment:
-    - "IDPORT_DB_ADDRESS=casedb"
-    - "GID=${GID}"
+    fg:
+        image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.0
+        volumes:
+        - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+        environment:
+        - "CASEMS_ADDRESS=http://casems"
+        - "GID=${GID}"
+        - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-  fg:
-    image: ${IMAGE_SOURCE}/idport-app-fg
-    container_name: idport_fg_1
-    volumes:
-    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
-    environment:
-    - "CASEMS_ADDRESS=http://casems"
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    iam:
+        image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.0
+        volumes:
+        - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+        environment:
+        - "GID=${GID}"
+        - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-  iam:
-    image: ${IMAGE_SOURCE}/idport-app-iam
-    container_name: idport_iam_1
-    ports:
-    - "8082:8080"
-    volumes:
-    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
-    environment:
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    hz:
+        image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.0
+        environment:
+        - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
+        - "GID=${GID}"
+        - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-  hz:
-    image: ${IMAGE_SOURCE}/idport-app-hz
-    container_name: idport_hz_1
-    depends_on:
-    - casedb
-    environment:
-    - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    pushsrv:
+        image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.0
+        volumes:
+        - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+        depends_on:
+        - casedb
+        environment:
+        - "IDPORT_DB_ADDRESS=casedb"
+        - "GID=${GID}"
+        - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
-  pushsrv:
-    image: ${IMAGE_SOURCE}/idport-app-pushsrv
-    container_name: idport_pushsrv_1
-    ports:
-    - "8090:8080"
-    volumes:
-    - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
-    depends_on:
-    - casedb
-    environment:
-    - "IDPORT_DB_ADDRESS=casedb"
-    - "GID=${GID}"
-    - "LOG_DIR=${CONTAINER_LOG_DIR}"
+    casedb:
+        image: docker.monetplus.cz:5000/idport/idport-db:1.0.0
+        healthcheck:
+            test: ["CMD", "/usr/sbin/healthcheck.sh"]
+            interval: 30s
+            retries: 16
+        volumes:
+        - ${HOST_DB_DATA}:/u01/app/oracle
+        environment:
+        - "GID=${GID}"
+        - "HEALTHCHECK_USERS=IDPORT_CASE_APP,IDPORT_CASE_CONFIG_APP,IDPORT_CASE_AUDIT_APP,IDPORT_PUSH,IDPORT_PUSH_APP"
 
-  casedb:
-    image: ${IMAGE_SOURCE}/idport-db
-    container_name: idport_casedb_1
-    ports:
-    - "1521:1521"
-    healthcheck:
-      test: ["CMD", "/usr/sbin/healthcheck.sh"]
-      interval: 30s
-      retries: 16
-    environment:
-    - "GID=${GID}"
-
-  fe:
-    image: ${IMAGE_SOURCE}/idport-fe
+    fe:
+        image: docker.monetplus.cz:5000/idport/idport-fe:1.0.0
 ```
 </details>
 
