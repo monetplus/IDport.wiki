@@ -39,7 +39,7 @@ services:
       - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
   apache:
-    image: docker.monetplus.cz:5000/idport/idport-apache:latest-idport-1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-apache:latest-prod-1.0.1
     ports:
       - "443:4443"
       - "80:8080"
