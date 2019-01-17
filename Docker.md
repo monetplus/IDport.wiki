@@ -107,7 +107,7 @@ You need to create file [docker-compose.yml](files/docker-compose.yml) in ${COMP
 version: '3'
 services:
     iapi:
-        image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.1
         depends_on:
         - iam
         - hz
@@ -126,7 +126,7 @@ services:
         - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
     casems:
-        image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.1
         depends_on:
         - iam
         - hz
@@ -145,7 +145,7 @@ services:
         - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
     apache:
-        image: docker.monetplus.cz:5000/idport/idport-apache:latest-idport-1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-apache:latest-idport-1.0.1
         ports:
         - "443:4443"
         - "80:8080"
@@ -154,7 +154,7 @@ services:
         - "GID=${GID}"
 
     core:
-        image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.1
         volumes:
         - ${HOST_LOG_DIR}:/srv/log/deva/idport/casecore/
         environment:
@@ -162,7 +162,7 @@ services:
         - "GID=${GID}"
 
     fg:
-        image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.1
         volumes:
         - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
         environment:
@@ -171,7 +171,7 @@ services:
         - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
     iam:
-        image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.1
         volumes:
         - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
         environment:
@@ -179,14 +179,14 @@ services:
         - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
     hz:
-        image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.1
         environment:
         - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
         - "GID=${GID}"
         - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
     pushsrv:
-        image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.1
         volumes:
         - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
         depends_on:
@@ -197,7 +197,7 @@ services:
         - "LOG_DIR=${CONTAINER_LOG_DIR}"
 
     casedb:
-        image: docker.monetplus.cz:5000/idport/idport-db:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-db:1.0.1
         healthcheck:
             test: ["CMD", "/usr/sbin/healthcheck.sh"]
             interval: 30s
@@ -209,7 +209,7 @@ services:
         - "HEALTHCHECK_USERS=IDPORT_CASE_APP,IDPORT_CASE_CONFIG_APP,IDPORT_CASE_AUDIT_APP,IDPORT_PUSH,IDPORT_PUSH_APP"
 
     fe:
-        image: docker.monetplus.cz:5000/idport/idport-fe:1.0.0
+        image: docker.monetplus.cz:5000/idport/idport-fe:1.0.1
 ```
 </details>
 
