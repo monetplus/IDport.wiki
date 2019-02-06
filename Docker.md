@@ -5,6 +5,7 @@
 | ${DISTRO} | Linux distribution: debian / ubuntu | debian |
 | ${IMAGE_SOURCE} | Source endpoint for docker images | localhost:8888 |
 | ${IDPORT_LOG_DIR} | Directory where to save appplication logs | `/home/idport/log` |
+| ${HOST_DB_DATA} | Directory where to save DB data| `/home/idport/dbdata` |
 
 ## Docker
 
