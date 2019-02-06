@@ -219,7 +219,7 @@ services:
       interval: 30s
       retries: 16
     volumes:
-      - ${HOST_DB_DATA}:/u01/app/oracle
+      - ${HOST_DB_DATA}:/u01/app/oracle/oradata
     environment:
       - "GID=${GID}"
       - "HEALTHCHECK_USERS=IDPORT_CASE_APP,IDPORT_CASE_CONFIG_APP,IDPORT_CASE_AUDIT_APP,IDPORT_PUSH,IDPORT_PUSH_APP"
