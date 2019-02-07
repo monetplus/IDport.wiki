@@ -6,6 +6,7 @@
 | ${IMAGE_SOURCE} | Source endpoint for docker images | localhost:8888 |
 | ${IDPORT_LOG_DIR} | Directory where to save appplication logs | `/home/idport/log` |
 | ${HOST_DB_DATA} | Directory where to save DB data| `/home/idport/dbdata` |
+| ${IDPORT_CONF_DIR} | Directory where to put configuration | `/home/idport/conf` |
 
 ## Docker
 
@@ -156,7 +157,9 @@ services:
     ports:
       - "443:4443"
       - "80:8080"
-      - "8443:8443"
+    volumes:
+      - ${IDPORT_CONF_DIR}/cert:/usr/local/apache2/conf/cert
+      - ${IDPORT_CONF_DIR}/ext:/usr/local/apache2/conf/ext
     environment:
       - "GID=${GID}"
     networks:
@@ -313,6 +316,15 @@ docker-compose --project-name idport -f $FILE up -d
 
 There is IDPort instance running on your Docker host after successful startup. You can connect to web applications AdminFE (https://localhost/adminfe) and DemoFE (https://localhost/demofe) and start enjoying IDPort.
 
+### IDPort custom configuration
+
+You would need to change the access configuration of the IDPort application. This can be done with modifying the Apache configuration.
+You can change the TLS server certificate by putting `cert.pem` (public server certificate in PEM format) and `cert.key` (private server certificate key in PEM format) in directory ${IDPORT_CONF_DIR}/cert.
+Any additional tweaks of Apache configuration can be done by putting relevant config files in directory ${IDPORT_CONF_DIR}/ext.
+Changes are applied after Apache container restart.
+
+### Docker maintenance
+
 You can open logs with following command:
 ```
 docker logs -f idport_casedb_1
@@ -320,7 +332,7 @@ docker logs -f idport_casedb_1
 
 You can restart the application containers with following command:
 ```
-docker restart idport_iapi_1 idport_casems_1 idport_hz_1 idport_pushsrv_1
+docker restart idport_iapi_1 idport_casems_1 idport_hz_1 idport_pushsrv_1 idport_apache_1
 ```
 
 #### Docker: Known issues
