@@ -6,6 +6,7 @@
 | ${IMAGE_SOURCE} | Source endpoint for docker images | localhost:8888 |
 | ${IDPORT_LOG_DIR} | Directory where to save appplication logs | `/home/idport/log` |
 | ${HOST_DB_DATA} | Directory where to save DB data| `/home/idport/dbdata` |
+| ${IDPORT_CONF_DIR} | Directory where to put configuration | `/home/idport/conf` |
 
 ## Docker
 
@@ -99,10 +100,10 @@ $ chmod +x /usr/local/bin/docker-compose
 $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
-### IDPORT startup
+### IDPort startup
 All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository.
 
-You need to create file [docker-compose.yml](files/docker-compose.yml) in ${COMPOSE_HOME} directory with following content:
+You need to create file [docker-compose.yml](files/docker-compose.yml) in `${COMPOSE_HOME}` directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
@@ -156,7 +157,9 @@ services:
     ports:
       - "443:4443"
       - "80:8080"
-      - "8443:8443"
+    volumes:
+      - ${IDPORT_CONF_DIR}/cert:/usr/local/apache2/conf/cert
+      - ${IDPORT_CONF_DIR}/ext:/usr/local/apache2/conf/ext
     environment:
       - "GID=${GID}"
     networks:
@@ -246,9 +249,11 @@ networks:
 
 &nbsp;
 
-There is IAM Mock for demo purposes only with demo01@idport.cz, demo02@idport.cz, ..., demo20@idport.cz as active demo identities. You would need to substitute this IAM Mock application with real IAM system. The description of used IAM REST interface is part of this [documentation](iam). The configuration of IAM connection to IDPort can be done via change of environment variable IAM_URL in docker-compose.yml file. If you connect IDPort to your IAM system you can safely remove IAM image from docker-compose.yml file as well.
+There is IAM Mock for demo purposes only with demo01@idport.cz, demo02@idport.cz, ..., demo20@idport.cz as active demo identities. You would need to substitute this IAM Mock application with real IAM system. The description of used IAM REST interface is part of this [documentation](iam). The configuration of IAM connection to IDPort can be done via change of environment variable `IAM_URL` in `docker-compose.yml` file.
 
-Due to security reasons, Docker containers are running with non-privileged user. Prior to the start of IDPort applications you need to set appropriate filesystem permissions to allow containers to write log files to host filesystem (in ${IDPORT_LOG_DIR}). This can be done with following script [docker-host-perms.sh](files/docker-host-perms.sh). Save it and make it executable.
+If you connect IDPort to your IAM system you can safely remove IAM image from `docker-compose.yml` file as well.
+
+Due to security reasons, Docker containers are running with non-privileged user. Prior to the start of IDPort applications you need to set appropriate filesystem permissions to allow containers to write log files to host filesystem (in `${IDPORT_LOG_DIR}`). This can be done with following script [docker-host-perms.sh](files/docker-host-perms.sh). Save it and make it executable.
 
 <details>
 <summary>Click to expand...</summary>
@@ -313,6 +318,18 @@ docker-compose --project-name idport -f $FILE up -d
 
 There is IDPort instance running on your Docker host after successful startup. You can connect to web applications AdminFE (https://localhost/adminfe) and DemoFE (https://localhost/demofe) and start enjoying IDPort.
 
+### IDPort custom configuration
+
+You would need to change the access configuration of the IDPort application. This can be done with modifying the Apache configuration.
+
+You can change the TLS server certificate by putting `cert.pem` (public server certificate in PEM format) and `cert.key` (private server certificate key in PEM format) in directory `${IDPORT_CONF_DIR}/cert`.
+
+Any additional tweaks of Apache configuration can be done by putting relevant config files in directory `${IDPORT_CONF_DIR}/ext`.
+
+Changes are applied after Apache container restart.
+
+### Docker maintenance
+
 You can open logs with following command:
 ```
 docker logs -f idport_casedb_1
@@ -320,7 +337,7 @@ docker logs -f idport_casedb_1
 
 You can restart the application containers with following command:
 ```
-docker restart idport_iapi_1 idport_casems_1 idport_hz_1 idport_pushsrv_1
+docker restart idport_iapi_1 idport_casems_1 idport_hz_1 idport_pushsrv_1 idport_apache_1
 ```
 
 #### Docker: Known issues
