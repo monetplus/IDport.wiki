@@ -100,6 +100,8 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
 ### IDPORT startup
+All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository.
+
 You need to create file [docker-compose.yml](files/docker-compose.yml) in ${COMPOSE_HOME} directory with following content:
 <details>
 <summary>Click to expand...</summary>
@@ -241,6 +243,7 @@ networks:
 ```
 </details>
 
+There is IAM Mock for demo purposes only with demo01@idport.cz, demo02@idport.cz, ..., demo20@idport.cz as active demo identities. You would need to substitute this IAM Mock application with real IAM system. The description of used IAM REST interface is part of this [documentation](iam). The configuration of IAM connection to IDPort can be done via change of environment variable IAM_URL in docker-compose.yml file. If you connect IDPort to your IAM system you can safely remove IAM image from docker-compose.yml file as well.
 
 Due to security reasons, Docker containers are running with non-privileged user. Prior to the start of IDPort applications you need to set appropriate filesystem permissions to allow containers to write log files to host filesystem (in ${IDPORT_LOG_DIR}). This can be done with following script [docker-host-perms.sh](files/docker-host-perms.sh). Save it and make it executable.
 
@@ -302,15 +305,16 @@ docker-compose --project-name idport -f $FILE up -d
 
 </details>
 
+There is IDPort instance running on your Docker host after successful startup. You can connect to web applications AdminFE (https://localhost/adminfe) and DemoFE (https://localhost/demofe) and start enjoying IDPort.
 
 You can open logs with following command:
 ```
 docker logs -f idport_casedb_1
 ```
 
-Yue can restart the application containers with following command:
+You can restart the application containers with following command:
 ```
-docker restart idport_iapi-ms_1 idport_hz_1 idport_pushsrv_1
+docker restart idport_iapi_1 idport_casems_1 idport_hz_1 idport_pushsrv_1
 ```
 
 #### Docker: Known issues
