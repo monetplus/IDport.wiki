@@ -108,6 +108,7 @@ services:
 
   casedb:
     image: docker.monetplus.cz:5000/idport/idport-db:1.0.1
+    shm_size: 1g
     healthcheck:
       test: ["CMD", "/usr/sbin/healthcheck.sh"]
       interval: 30s

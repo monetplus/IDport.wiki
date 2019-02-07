@@ -104,7 +104,10 @@ All components that need to be run for successful startup of IDPort are automati
 
 You need to create file [docker-compose.yml](files/docker-compose.yml) in ${COMPOSE_HOME} directory with following content:
 <details>
-<summary>Click to expand...</summary>
+<summary>
+Click to expand...
+
+</summary>
 
 ```
 version: '3'
@@ -217,6 +220,7 @@ services:
 
   casedb:
     image: docker.monetplus.cz:5000/idport/idport-db:1.0.1
+    shm_size: 1g
     healthcheck:
       test: ["CMD", "/usr/sbin/healthcheck.sh"]
       interval: 30s
