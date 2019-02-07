@@ -6,7 +6,7 @@ There is following system architecture running after complete installation of ID
 
 All HTTP communication must be encrypted with TLSv1.2 and goes through port 443/TCP. The requests are distributed to appropriate applications according to URL.
 
-The second entrypoint to the system is port 1812/UDP for communication with radius server.
+The second entrypoint to the system could be port 1812/UDP for communication with radius server. The radius server is not a part of the default installation, but it can be easy added. The configuration of the radius server is out of the bound of this documentation.
 
 Outbound connections are made by push server to following endpoints:
 
