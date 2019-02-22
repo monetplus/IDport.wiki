@@ -103,7 +103,7 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ### IDPort startup
 All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository.
 
-You need to create file [docker-compose.yml](files/docker-compose.yml) and [passwords.env](files/passwords.env) in `${COMPOSE_HOME}` directory with following content:
+You need to create file [docker-compose.yml](files/docker-compose.yml) in `${COMPOSE_HOME}` directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
@@ -259,6 +259,15 @@ networks:
 
 &nbsp;
 
+docker-compose.yml makes use of [passwords.env](files/passwords.env) file sotred also in `${COMPOSE_HOME}` directory with following content:
+<details>
+<summary>Click to expand...</summary>
+
+```
+CERTPWD=certificate password
+IDPORT_DB_PWD=database password for sysdba
+```
+</details>
 There is IAM Mock for demo purposes only with demo01@idport.cz, demo02@idport.cz, ..., demo20@idport.cz as active demo identities. You would need to substitute this IAM Mock application with real IAM system. The description of used IAM REST interface is part of this [documentation](iam). The configuration of IAM connection to IDPort can be done via change of environment variable `IAM_URL` in `docker-compose.yml` file.
 
 If you connect IDPort to your IAM system you can safely remove IAM image from `docker-compose.yml` file as well.
