@@ -268,6 +268,9 @@ CERTPWD=certificate password
 IDPORT_DB_PWD=database password for sysdba
 ```
 </details>
+
+&nbsp;
+
 There is IAM Mock for demo purposes only with demo01@idport.cz, demo02@idport.cz, ..., demo20@idport.cz as active demo identities. You would need to substitute this IAM Mock application with real IAM system. The description of used IAM REST interface is part of this [documentation](iam). The configuration of IAM connection to IDPort can be done via change of environment variable `IAM_URL` in `docker-compose.yml` file.
 
 If you connect IDPort to your IAM system you can safely remove IAM image from `docker-compose.yml` file as well.
