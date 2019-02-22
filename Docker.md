@@ -103,7 +103,7 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ### IDPort startup
 All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository.
 
-You need to create file [docker-compose.yml](files/docker-compose.yml) in `${COMPOSE_HOME}` directory with following content:
+You need to create file [docker-compose.yml](files/docker-compose.yml) and [passwords.env](files/passwords.env) in `${COMPOSE_HOME}` directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
@@ -111,13 +111,15 @@ You need to create file [docker-compose.yml](files/docker-compose.yml) in `${COM
 version: '3'
 services:
   iapi:
-    image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.3
     depends_on:
       - iam
       - hz
       - casedb
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    env_file:
+      - passwords.env
     environment:
       - "IDPORT_DB_ADDRESS=casedb"
       - "IDPORT_DB_SID=xe"
@@ -132,7 +134,7 @@ services:
       - idport
 
   casems:
-    image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.3
     depends_on:
       - iam
       - hz
@@ -140,6 +142,8 @@ services:
       - fg
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
+    env_file:
+      - passwords.env
     environment:
       - "IDPORT_DB_ADDRESS=casedb"
       - "IDPORT_DB_SID=xe"
@@ -153,20 +157,22 @@ services:
       - idport
 
   apache:
-    image: docker.monetplus.cz:5000/idport/idport-apache:latest-prod-1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-apache:latest-prod-1.0.3
     ports:
       - "443:4443"
       - "80:8080"
     volumes:
       - ${IDPORT_CONF_DIR}/cert:/usr/local/apache2/conf/cert
       - ${IDPORT_CONF_DIR}/ext:/usr/local/apache2/conf/ext
+    env_file:
+      - passwords.env
     environment:
       - "GID=${GID}"
     networks:
       - idport
 
   core:
-    image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.3
     volumes:
       - ${HOST_LOG_DIR}:/srv/log/deva/idport/casecore/
     environment:
@@ -176,7 +182,7 @@ services:
       - idport
 
   fg:
-    image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.3
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
     environment:
@@ -187,7 +193,7 @@ services:
       - idport
 
   iam:
-    image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.3
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
     environment:
@@ -197,7 +203,7 @@ services:
       - idport
 
   hz:
-    image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.3
     environment:
       - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
       - "GID=${GID}"
@@ -206,11 +212,13 @@ services:
       - idport
 
   pushsrv:
-    image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.3
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
     depends_on:
       - casedb
+    env_file:
+      - passwords.env
     environment:
       - "IDPORT_DB_ADDRESS=casedb"
       - "GID=${GID}"
@@ -219,7 +227,7 @@ services:
       - idport
 
   casedb:
-    image: docker.monetplus.cz:5000/idport/idport-db:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-db:1.0.3
     shm_size: 1g
     healthcheck:
       test: ["CMD", "/usr/sbin/healthcheck.sh"]
@@ -227,6 +235,8 @@ services:
       retries: 16
     volumes:
       - ${HOST_DB_DATA}:/u01/app/oracle/oradata
+    env_file:
+      - passwords.env
     environment:
       - "GID=${GID}"
       - "HEALTHCHECK_USERS=IDPORT_CASE_APP,IDPORT_CASE_CONFIG_APP,IDPORT_CASE_AUDIT_APP,IDPORT_PUSH,IDPORT_PUSH_APP"
@@ -234,7 +244,7 @@ services:
       - idport
 
   fe:
-    image: docker.monetplus.cz:5000/idport/idport-fe:1.0.1
+    image: docker.monetplus.cz:5000/idport/idport-fe:1.0.3
     networks:
       - idport
 
