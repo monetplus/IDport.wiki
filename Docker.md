@@ -259,7 +259,7 @@ networks:
 
 &nbsp;
 
-docker-compose.yml makes use of [passwords.env](files/passwords.env) file sotred also in `${COMPOSE_HOME}` directory with following content:
+docker-compose.yml makes use of [passwords.env](files/passwords.env) file stored also in `${COMPOSE_HOME}` directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
