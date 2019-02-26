@@ -80,7 +80,7 @@ $ sudo apt-get install \
      curl \
      gnupg2 \
      software-properties-common
-$ curl -fsSL https://download.docker.com/linux/{distro}/gpg | sudo apt-key add -
+$ curl -fsSL https://download.docker.com/linux/${distro}/gpg | sudo apt-key add -
 $ sudo add-apt-repository \
    "deb [arch=amd64] https://download.docker.com/linux/distro \
    $(lsb_release -cs) \
@@ -101,9 +101,22 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
 ### IDPort startup
-All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository.
 
-You need to create file [docker-compose.yml](files/docker-compose.yml) in `${COMPOSE_HOME}` directory with following content:
+You need to **download** few files first:
+* [docker-compose.yml](files/docker-compose.yml)
+* [passwords.env](files/passwords.env)
+* [docker-host-perms.sh](files/docker-host-perms.sh)
+* [compose-up.sh](files/compose-up.sh)
+
+After that you **start** the application with running: ```./compose-up.sh```
+
+All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository and deployed.
+
+See [next subsection](#idport-startup---details) for more detailed description.
+
+#### IDPort startup - details
+
+You need to create file [docker-compose.yml](files/docker-compose.yml) in [`${COMPOSE_HOME}`](#variables-used-in-the-text) directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
@@ -259,7 +272,7 @@ networks:
 
 &nbsp;
 
-docker-compose.yml makes use of [passwords.env](files/passwords.env) file stored also in `${COMPOSE_HOME}` directory with following content:
+docker-compose.yml makes use of [passwords.env](files/passwords.env) file stored also in [`${COMPOSE_HOME}`](#variables-used-in-the-text) directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
@@ -275,7 +288,7 @@ There is IAM Mock for demo purposes only with demo01@idport.cz, demo02@idport.cz
 
 If you connect IDPort to your IAM system you can safely remove IAM image from `docker-compose.yml` file as well.
 
-Due to security reasons, Docker containers are running with non-privileged user. Prior to the start of IDPort applications you need to set appropriate filesystem permissions to allow containers to write log files to host filesystem (in `${IDPORT_LOG_DIR}`). This can be done with following script [docker-host-perms.sh](files/docker-host-perms.sh). Save it and make it executable.
+Due to security reasons, Docker containers are running with non-privileged user. Prior to the start of IDPort applications you need to set appropriate filesystem permissions to allow containers to write log files to host filesystem (in [`${IDPORT_LOG_DIR}`](#variables-used-in-the-text)). This can be done with following script [docker-host-perms.sh](files/docker-host-perms.sh). Save it and make it executable.
 
 <details>
 <summary>Click to expand...</summary>
@@ -344,9 +357,10 @@ There is IDPort instance running on your Docker host after successful startup. Y
 
 You would need to change the access configuration of the IDPort application. This can be done with modifying the Apache configuration.
 
-You can change the TLS server certificate by putting `cert.pem` (public server certificate in PEM format) and `cert.key` (private server certificate key in PEM format) in directory `${IDPORT_CONF_DIR}/cert`.
+You can change the TLS server certificate by putting `cert.pem` (public server certificate in PEM format) and `cert.key` (private server certificate key in PEM format) in directory [`${IDPORT_CONF_DIR}`](#variables-used-in-the-text)`/cert`. It is highly recommended to issue server certificate at trusted Certification Authority due to security reasons. For testing purposes in development environment only you can issue **untrusted self-signed** certificate with following command:
+```openssl req -x509 -newkey rsa:4096 -keyout cert.key -out cert.pem -days 365```
 
-Any additional tweaks of Apache configuration can be done by putting relevant config files in directory `${IDPORT_CONF_DIR}/ext`.
+Any additional tweaks of Apache configuration can be done by putting relevant config files in directory [`${IDPORT_CONF_DIR}`](#variables-used-in-the-text)`/ext`.
 
 Changes are applied after Apache container restart.
 
