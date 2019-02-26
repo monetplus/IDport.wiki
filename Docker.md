@@ -157,7 +157,7 @@ services:
       - idport
 
   apache:
-    image: docker.monetplus.cz:5000/idport/idport-apache:latest-prod-1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-apache:1.0.3
     ports:
       - "443:4443"
       - "80:8080"
