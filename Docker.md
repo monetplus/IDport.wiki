@@ -103,7 +103,7 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ### IDPort startup
 All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository.
 
-You need to create file [docker-compose.yml](files/docker-compose.yml) and [passwords.env](files/passwords.env) in `${COMPOSE_HOME}` directory with following content:
+You need to create file [docker-compose.yml](files/docker-compose.yml) in `${COMPOSE_HOME}` directory with following content:
 <details>
 <summary>Click to expand...</summary>
 
@@ -157,7 +157,7 @@ services:
       - idport
 
   apache:
-    image: docker.monetplus.cz:5000/idport/idport-apache:latest-prod-1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-apache:1.0.3
     ports:
       - "443:4443"
       - "80:8080"
@@ -254,6 +254,18 @@ networks:
       driver: default
       config:
         - subnet: 172.248.0.0/16
+```
+</details>
+
+&nbsp;
+
+docker-compose.yml makes use of [passwords.env](files/passwords.env) file stored also in `${COMPOSE_HOME}` directory with following content:
+<details>
+<summary>Click to expand...</summary>
+
+```
+CERTPWD=certificate password
+IDPORT_DB_PWD=database password for sysdba
 ```
 </details>
 
