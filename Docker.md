@@ -277,8 +277,9 @@ docker-compose.yml makes use of [passwords.env](files/passwords.env) file stored
 <summary>Click to expand...</summary>
 
 ```
-CERTPWD=certificate password
-IDPORT_DB_PWD=database password for sysdba
+CERTPWD=certpwd
+IDPORT_DB_PWD=dbuserspwd
+ORACLE_PWD=syspwd
 ```
 </details>
 
