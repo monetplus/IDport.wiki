@@ -341,8 +341,7 @@ After that you can start IDPort applications with following script [compose-up.s
 
 export HOST_LOG_DIR=${IDPORT_LOG_DIR}
 export CONTAINER_LOG_DIR=/home/case/log
-export HOST_DB_DATA=/home/case/db-data
-./docker-host-perms.sh
+${COMPOSE_HOME}/docker-host-perms.sh
 
 FILE=${COMPOSE_HOME}/docker-compose.yml
 export GID=$(getent group idport_logs | cut -d: -f3)
