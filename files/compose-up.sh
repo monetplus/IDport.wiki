@@ -1,8 +1,9 @@
 #!/bin/bash
 
 export HOST_LOG_DIR=${IDPORT_LOG_DIR}
-export CONTAINER_LOG_DIR=/opt/docker/log
 export DOCKER_HOME=/opt/docker
+export COMPOSE_HOME=${DOCKER_HOME}/compose
+export CONTAINER_LOG_DIR=${DOCKER_HOME}/log
 ${DOCKER_HOME}/docker-host-perms.sh
 
 FILE=${COMPOSE_HOME}/docker-compose.yml
