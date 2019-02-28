@@ -217,6 +217,8 @@ services:
 
   hz:
     image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.3
+    env_file:
+      - passwords.env
     environment:
       - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
       - "GID=${GID}"
@@ -277,9 +279,9 @@ docker-compose.yml makes use of [passwords.env](files/passwords.env) file stored
 <summary>Click to expand...</summary>
 
 ```
-CERTPWD=certpwd
-IDPORT_DB_PWD=dbuserspwd
-ORACLE_PWD=syspwd
+CERTPWD=cert_pwd
+IDPORT_DB_PWD=idport_db_pwd
+ORACLE_PWD=oracle_pwd
 ```
 </details>
 
@@ -392,3 +394,48 @@ Problem of https client communicating with http host solved with <insecure-regis
 ```
 $ sudo echo -e '{\n    "insecure-registries": ["${IMAGE_SOURCE}"],\n    "storage-driver": "devicemapper"}' > /etc/docker/daemon.json
 ```
+
+#### Docker: Basics
+
+##### docker ps
+
+List all running Docker processes:
+
+```docker ps```
+
+##### docker logs
+
+Show logs of Docker container:
+
+```docker logs [OPTIONS] CONTAINER```
+
+OPTIONS
+
+ * `-f` - follow
+
+CONTAINER
+
+ * ID or NAME value from `docker ps`
+
+##### docker restart
+
+Restart containers:
+
+```docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1```
+
+#### docker exec
+
+Execute provided command on Docker container:
+
+```docker exec -it idport_iapi_1 bash```
+
+Start `bash` interactivelly with own TTY.
+
+And as admin:
+```docker exec -it -u 0 idport_iapi_1 bash```
+
+##### docker-compose down
+
+Stop and remove containers, networks created by docker-compose.yml. Run within the folder with docker compose file.
+
+```docker-compose down```
