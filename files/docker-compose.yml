@@ -94,6 +94,8 @@ services:
 
   hz:
     image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.3
+    env_file:
+      - passwords.env
     environment:
       - "JAVA_OPTS=-DIDPORT_DB_ADDRESS=casedb -DIDPORT_DB_PORT=1521 -DIDPORT_DB_SID=xe"
       - "GID=${GID}"
