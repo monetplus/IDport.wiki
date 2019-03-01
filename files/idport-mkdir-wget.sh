@@ -18,7 +18,7 @@ cmd="mkdir -p ${HOST_LOG_DIR}"
 echo ${cmd}
 `${cmd}`
 
-cmd="mkdir -p ${DOCKER_HOME}"
+cmd="mkdir -p ${IDPORT_HOME}"
 echo ${cmd}
 `${cmd}`
 
@@ -38,11 +38,11 @@ cmd="wget ${FILES_URL}/passwords.env -O ${COMPOSE_HOME}/passwords.env"
 echo -e "${YELLOW}${cmd}${NC}"
 `${cmd}`
 
-cmd="wget ${FILES_URL}/docker-host-perms.sh -O ${DOCKER_HOME}/docker-host-perms.sh && chmod u+x ${DOCKER_HOME}/docker-host-perms.sh"
+cmd="wget ${FILES_URL}/docker-host-perms.sh -O ${IDPORT_HOME}/docker-host-perms.sh && chmod u+x ${IDPORT_HOME}/docker-host-perms.sh"
 echo -e "${YELLOW}${cmd}${NC}"
 `${cmd}`
 
-cmd="wget ${FILES_URL}/compose-up.sh -O ${DOCKER_HOME}/compose-up.sh && chmod u+x ${DOCKER_HOME}/docker-host-perms.sh"
+cmd="wget ${FILES_URL}/compose-up.sh -O ${IDPORT_HOME}/compose-up.sh && chmod u+x ${IDPORT_HOME}/docker-host-perms.sh"
 echo -e "${YELLOW}${cmd}${NC}"
 `${cmd}`
 
