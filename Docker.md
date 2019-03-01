@@ -103,11 +103,8 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 
 ### IDPort startup
 
-You need to **download** few files first:
-* [docker-compose.yml](files/docker-compose.yml) - download dir:[`${COMPOSE_HOME}`](#variables-used-in-the-text)
-* [passwords.env](files/passwords.env) - download dir:[`${COMPOSE_HOME}`](#variables-used-in-the-text)
-* [docker-host-perms.sh](files/docker-host-perms.sh) - download dir:[`${DOCKER_HOME}`](#variables-used-in-the-text)
-* [compose-up.sh](files/compose-up.sh) - download dir:[`${DOCKER_HOME}`](#variables-used-in-the-text)
+You need to **download and run** one file first:
+* [idport-mkdir-wget.sh](files/idport-mkdir-wget.sh)
 
 After that you **start** the application with running: ```./compose-up.sh```
 
@@ -340,10 +337,11 @@ After that you can start IDPort applications with following script [compose-up.s
 ```
 #!/bin/bash
 
-export HOST_LOG_DIR=${IDPORT_LOG_DIR}
-export COMPOSE_HOME=${DOCKER_HOME}/compose
-export CONTAINER_LOG_DIR=/home/case/log
-${DOCKER_HOME}/docker-host-perms.sh
+export HOST_LOG_DIR=/var/log/idport     # change also in idport-mkdir-wget.sh
+export IDPORT_HOME=/opt/idport          # change also in idport-mkdir-wget.sh
+export COMPOSE_HOME=${IDPORT_HOME}/compose # change also in idport-mkdir-wget.sh
+
+${IDPORT_HOME}/docker-host-perms.sh
 
 FILE=${COMPOSE_HOME}/docker-compose.yml
 export GID=$(getent group idport_logs | cut -d: -f3)
