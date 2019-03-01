@@ -1,8 +1,8 @@
 #!/bin/bash
 
-export HOST_LOG_DIR=/var/log/idport     # change also in compose-up.sh
-export IDPORT_HOME=/opt/idport          # change also in compose-up.sh
-export COMPOSE_HOME=${IDPORT_HOME}/compose # change also in compose-up.sh
+export HOST_LOG_DIR=/var/log/idport     # change also in idport-mkdir-wget.sh
+export IDPORT_HOME=/opt/idport          # change also in idport-mkdir-wget.sh
+export COMPOSE_HOME=${IDPORT_HOME}/compose # change also in idport-mkdir-wget.sh
 
 ${IDPORT_HOME}/docker-host-perms.sh
 
