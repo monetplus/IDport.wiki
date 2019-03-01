@@ -103,10 +103,10 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 
 ### IDPort startup
 
-You need to **download and run** one file first:
-* [idport-mkdir-wget.sh](files/idport-mkdir-wget.sh)
+You need to **run** one command first:
+```wget https://github.com/monetplus/IDport/wiki/files/idport-mkdir-wget.sh -O - | sh```
 
-After that you **start** the application with running: ```./compose-up.sh```
+After that you **start** the application with running: ```/opt/idport/compose-up.sh```
 
 All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository and deployed.
 
