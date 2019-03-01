@@ -104,6 +104,7 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 ### IDPort startup
 
 You need to **run** one command first:
+
 ```wget https://github.com/monetplus/IDport/wiki/files/idport-mkdir-wget.sh -O - | sh```
 
 After that you **start** the application with running: ```/opt/idport/compose-up.sh```
@@ -340,6 +341,7 @@ After that you can start IDPort applications with following script [compose-up.s
 export HOST_LOG_DIR=/var/log/idport     # change also in idport-mkdir-wget.sh
 export IDPORT_HOME=/opt/idport          # change also in idport-mkdir-wget.sh
 export COMPOSE_HOME=${IDPORT_HOME}/compose # change also in idport-mkdir-wget.sh
+export IDPORT_CONF_DIR=${IDPORT_HOME}/conf
 
 ${IDPORT_HOME}/docker-host-perms.sh
 
