@@ -38,11 +38,11 @@ cmd="wget ${FILES_URL}/passwords.env -O ${COMPOSE_HOME}/passwords.env"
 echo -e "${YELLOW}${cmd}${NC}"
 `${cmd}`
 
-cmd="wget ${FILES_URL}/docker-host-perms.sh -O ${IDPORT_HOME}/docker-host-perms.sh && chmod u+x ${IDPORT_HOME}/docker-host-perms.sh"
+cmd="wget ${FILES_URL}/docker-host-perms.sh -O ${IDPORT_HOME}/docker-host-perms.sh && chmod +x ${IDPORT_HOME}/docker-host-perms.sh"
 echo -e "${YELLOW}${cmd}${NC}"
 `${cmd}`
 
-cmd="wget ${FILES_URL}/compose-up.sh -O ${IDPORT_HOME}/compose-up.sh && chmod u+x ${IDPORT_HOME}/compose-up.sh"
+cmd="wget ${FILES_URL}/compose-up.sh -O ${IDPORT_HOME}/compose-up.sh && chmod +x ${IDPORT_HOME}/compose-up.sh"
 echo -e "${YELLOW}${cmd}${NC}"
 `${cmd}`
 
