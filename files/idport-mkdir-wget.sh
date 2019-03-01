@@ -9,6 +9,7 @@ NC='\033[0m' # No Color
 export HOST_LOG_DIR=/var/log/idport     # change also in compose-up.sh
 export IDPORT_HOME=/opt/idport          # change also in compose-up.sh
 export COMPOSE_HOME=${IDPORT_HOME}/compose # change also in compose-up.sh
+export IDPORT_CONF_DIR=${IDPORT_HOME}/conf
 
 export FILES_URL=https://github.com/monetplus/IDport/wiki/files # do not change
 
@@ -23,6 +24,14 @@ echo ${cmd}
 `${cmd}`
 
 cmd="mkdir -p ${COMPOSE_HOME}"
+echo ${cmd}
+`${cmd}`
+
+cmd="mkdir -p ${IDPORT_CONF_DIR}/cert"
+echo ${cmd}
+`${cmd}`
+
+cmd="mkdir -p ${IDPORT_CONF_DIR}/ext"
 echo ${cmd}
 `${cmd}`
 
