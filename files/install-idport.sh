@@ -174,10 +174,10 @@ echo -e "Use following command to stop idport: ${YELLOW}${STOP_COMMAND}${NC}"
 echo ""
 echo -e "${YELLOW}Note:${NC} On a slow machines there is a chance that DB initialization takes too much time and other applications will give up creating datasources."
 echo -e "To verify installation, run ${YELLOW}docker logs -f idport_casedb_1${NC} and wait for following lines to appear:"
-echo << EOL
+cat << EOF
 #########################
 DATABASE IS READY TO USE!
 #########################
-EOL
+EOF
 echo "After that you can restart all applications requiring a database connection with following command:"
 echo -e "${YELLOW}docker restart docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1 idport_apache_1 idport_core_1${NC}"
