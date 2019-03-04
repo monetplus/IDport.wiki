@@ -105,9 +105,9 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 
 You need to **run** one command first:
 
-```wget https://github.com/monetplus/IDport/wiki/files/idport-mkdir-wget.sh -O - | sh```
+```wget https://github.com/monetplus/IDport/wiki/files/install-idport.sh -O - | sh```
 
-After that you **start** the application with running: ```/opt/idport/compose-up.sh```
+After that you **start** the application with running: ```start-idport```
 
 All components that need to be run for successful startup of IDPort are automatically downloaded from official Monet+ Docker Repository and deployed.
 
@@ -380,19 +380,24 @@ docker logs -f idport_casedb_1
 
 You can restart the application containers with following command:
 ```
-docker restart idport_iapi_1 idport_casems_1 idport_hz_1 idport_pushsrv_1 idport_apache_1
+docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1 idport_core_1 idport_apache_1
 ```
 
 #### Docker: Known issues
-(does not happen at the moment) The applications start faster than the the database initialisation is finished (faster than SQL scripts which are creating schemas and users, insert data etc.).
-Therefore application servers cannot create datasources for applications.
+The applications start faster than the the database initialisation is finished (faster than SQL scripts which are creating schemas and users, insert data etc.).
+Therefore applications cannot establish connections to database.
 The solution is to restart containers with application servers after the database is ready.
 
-The database is intialized, if there is following row in the database container log:
+The database is intialized, if there are following lines in the database container log (`docker logs idport_casedb_1`):
 ```
-SQL> Disconnected from Oracle Database 11g Express Edition Release 11.2.0.2.0 - 64bit Production
+#########################
+DATABASE IS READY TO USE!
+#########################
 ```
 
+When the databse is ready, restart dependent containers:
+
+```docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1 idport_core_1```
 
 Problem of https client communicating with http host solved with <insecure-registries entry> and problems with building database image is solved with <storage-driver entry>:
 ```
@@ -425,7 +430,7 @@ CONTAINER
 
 Restart containers:
 
-```docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1```
+```docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1 idport_core_1```
 
 ##### docker exec
 
@@ -442,4 +447,4 @@ And as admin:
 
 Stop and remove containers, networks created by docker-compose.yml. Run within the folder with docker compose file.
 
-```docker-compose down```
+```docker-compose --project-name idport down```
