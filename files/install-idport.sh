@@ -170,3 +170,13 @@ echo -e "${GREEN}Self-signed certficate generated. ${RED}Replace the certificate
 
 echo -e "Use following command to run idport:  ${YELLOW}${START_COMMAND}${NC}"
 echo -e "Use following command to stop idport: ${YELLOW}${STOP_COMMAND}${NC}"
+
+echo -e "${YELLOW}Note:${NC} On a slow machines there is a chance that DB initialization takes too much time and other applications will give up creating datasources."
+echo -e "To verify installation, run ${YELLOW}docker logs -f idport_casedb_1${NC} and wait for following lines to appear:"
+echo << EOL
+#########################
+DATABASE IS READY TO USE!
+#########################
+EOL
+echo "After that you can restart all applications requiring a database connection with following command:"
+echo -e "${YELLOW}docker restart docker restart idport_hz_1 idport_iapi_1 idport_casems_1 idport_pushsrv_1 idport_apache_1 idport_core_1"
