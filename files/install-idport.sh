@@ -166,7 +166,7 @@ echo -e "${GREEN}Scripts created${NC}"
 
 echo -e "${GREEN}Generating self-signed certificate...${NC}"
 openssl req -x509 -newkey rsa:4096 -keyout ${CERT_DIR}/cert.key -out ${CERT_DIR}/cert.pem -days 365 -nodes -subj "/C=CZ/CN=localhost"
-echo -e "${GREEN}Self-signed certficate generated. ${RED}Replace the certificate located at ${CERT_DIR} for production use!${NC}"
+echo -e "${GREEN}Self-signed certificate generated. ${RED}Replace the certificate located at ${CERT_DIR} for production use!${NC}"
 
 echo -e "Use following command to run idport:  ${YELLOW}${START_COMMAND}${NC} (as root)"
 echo -e "Use following command to stop idport: ${YELLOW}${STOP_COMMAND}${NC} (as root)"
