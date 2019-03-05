@@ -168,8 +168,8 @@ echo -e "${GREEN}Generating self-signed certificate...${NC}"
 openssl req -x509 -newkey rsa:4096 -keyout ${CERT_DIR}/cert.key -out ${CERT_DIR}/cert.pem -days 365 -nodes -subj "/C=CZ/CN=localhost"
 echo -e "${GREEN}Self-signed certficate generated. ${RED}Replace the certificate located at ${CERT_DIR} for production use!${NC}"
 
-echo -e "Use following command to run idport:  ${YELLOW}${START_COMMAND}${NC}"
-echo -e "Use following command to stop idport: ${YELLOW}${STOP_COMMAND}${NC}"
+echo -e "Use following command to run idport:  ${YELLOW}${START_COMMAND}${NC} (as root)"
+echo -e "Use following command to stop idport: ${YELLOW}${STOP_COMMAND}${NC} (as root)"
 
 echo ""
 echo -e "${YELLOW}Note:${NC} On a slow machines there is a chance that DB initialization takes too much time and other applications will give up creating datasources."
