@@ -103,7 +103,7 @@ $ sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
 
 ### IDPort startup
 
-You need to **run** one command first:
+You need to **run** one command first (as root):
 
 ```wget https://github.com/monetplus/IDport/wiki/files/install-idport.sh -O - | sh```
 
