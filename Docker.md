@@ -123,7 +123,7 @@ You need to create file [docker-compose.yml](files/docker-compose.yml) in [`${CO
 version: '3'
 services:
   iapi:
-    image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-iapi:1.0.3.1
     depends_on:
       - iam
       - hz
@@ -146,7 +146,7 @@ services:
       - idport
 
   casems:
-    image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-casems:1.0.3.1
     depends_on:
       - iam
       - hz
@@ -169,7 +169,7 @@ services:
       - idport
 
   apache:
-    image: docker.monetplus.cz:5000/idport/idport-apache:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-apache:1.0.3.1
     ports:
       - "443:4443"
       - "80:8080"
@@ -184,7 +184,7 @@ services:
       - idport
 
   core:
-    image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-core:1.0.3.1
     volumes:
       - ${HOST_LOG_DIR}:/srv/log/deva/idport/casecore/
     environment:
@@ -194,7 +194,7 @@ services:
       - idport
 
   fg:
-    image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-fg:1.0.3.1
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
     environment:
@@ -205,7 +205,7 @@ services:
       - idport
 
   iam:
-    image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-iam:1.0.3.1
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
     environment:
@@ -215,7 +215,7 @@ services:
       - idport
 
   hz:
-    image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-hz:1.0.3.1
     env_file:
       - passwords.env
     environment:
@@ -226,7 +226,7 @@ services:
       - idport
 
   pushsrv:
-    image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-app-pushsrv:1.0.3.1
     volumes:
       - ${HOST_LOG_DIR}:${CONTAINER_LOG_DIR}
     depends_on:
@@ -241,7 +241,7 @@ services:
       - idport
 
   casedb:
-    image: docker.monetplus.cz:5000/idport/idport-db:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-db:1.0.3.1
     shm_size: 1g
     healthcheck:
       test: ["CMD", "/usr/sbin/healthcheck.sh"]
@@ -258,7 +258,7 @@ services:
       - idport
 
   fe:
-    image: docker.monetplus.cz:5000/idport/idport-fe:1.0.3
+    image: docker.monetplus.cz:5000/idport/idport-fe:1.0.3.1
     networks:
       - idport
 
