@@ -13,11 +13,11 @@ This is a specification of APIs of IDPort version IAPI.
 
 ### License information
 *License* : © Monet+, a.s.  
-*License URL* : https://www.monetplus.cz/  
+*License URL* : https://idport.cz/  
 
 
 ### URI scheme
-*Host* : ${BASE_URL}
+*Host* : ${BASE_URL}  
 *BasePath* : /case-iapi
 
 
@@ -32,11 +32,11 @@ This is a specification of APIs of IDPort version IAPI.
 ## Paths
 
 <a name="activateinstanceusingpost"></a>
+
 <details>
 <summary>activateInstance</summary>
 
 ### activateInstance
-
 ```
 POST /v1/activateInstance
 ```
@@ -55,7 +55,7 @@ POST /v1/activateInstance
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[ActivateInstanceResponse](#activateinstanceresponse)|
+|**200**|OK|[JSendActivateInstanceResponse](#jsendactivateinstanceresponse)|
 
 
 #### Consumes
@@ -103,12 +103,17 @@ POST /v1/activateInstance
 ##### Response 200
 ```json
 {
-  "instanceInfo" : ""
+  "status" : "success",
+  "data" : {
+    "instanceInfo" : ""
+  }
 }
 ```
+
 </details>
 
 <a name="activatemethodusingpost"></a>
+
 <details>
 <summary>activateMethod</summary>
 
@@ -131,7 +136,7 @@ POST /v1/activateMethod
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[ActivateMethodResponse](#activatemethodresponse)|
+|**200**|OK|[JSendActivateMethodResponse](#jsendactivatemethodresponse)|
 
 
 #### Consumes
@@ -181,15 +186,19 @@ POST /v1/activateMethod
 ##### Response 200
 ```json
 {
-  "methodSpecific" : ""
+  "status" : "success",
+  "data" : {
+    "methodSpecific" : ""
+  }
 }
 ```
+
 </details>
 
 <a name="getactivationcodeusingpost"></a>
 
 <details>
-<summary>activationCode</summary>
+<summary>getActivationCode</summary>
 
 ### getActivationCode
 ```
@@ -210,7 +219,7 @@ POST /v1/activationCode
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[GetActivationCodeResponse](#getactivationcoderesponse)|
+|**200**|OK|[JSendGetActivationCodeResponse](#jsendgetactivationcoderesponse)|
 
 
 #### Consumes
@@ -257,11 +266,15 @@ POST /v1/activationCode
 ##### Response 200
 ```json
 {
-  "code" : "240537",
-  "qrData" : "UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==",
-  "userId" : "cg2t1@monetplus.cz"
+  "status" : "success",
+  "data" : {
+    "code" : "240537",
+    "qrData" : "UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==",
+    "userId" : "cg2t1@monetplus.cz"
+  }
 }
 ```
+
 </details>
 
 <a name="blockinstanceusingpost"></a>
@@ -288,7 +301,7 @@ POST /v1/blockInstance
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[BlockInstanceResponse](#blockinstanceresponse)|
+|**200**|OK|[JSendBlockInstanceResponse](#jsendblockinstanceresponse)|
 
 
 #### Consumes
@@ -335,8 +348,12 @@ POST /v1/blockInstance
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="blockmethodusingpost"></a>
@@ -363,7 +380,7 @@ POST /v1/blockMethod
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[BlockMethodResponse](#blockmethodresponse)|
+|**200**|OK|[JSendBlockMethodResponse](#jsendblockmethodresponse)|
 
 
 #### Consumes
@@ -409,8 +426,12 @@ POST /v1/blockMethod
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="canceltransactionusingpost"></a>
@@ -437,7 +458,7 @@ POST /v1/cancelTransaction
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[CancelTransactionResponse](#canceltransactionresponse)|
+|**200**|OK|[JSendCancelTransactionResponse](#jsendcanceltransactionresponse)|
 
 
 #### Consumes
@@ -483,8 +504,12 @@ POST /v1/cancelTransaction
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="deactivateinstanceusingpost"></a>
@@ -511,7 +536,7 @@ POST /v1/deactivateInstance
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[DeactivateInstanceResponse](#deactivateinstanceresponse)|
+|**200**|OK|[JSendDeactivateInstanceResponse](#jsenddeactivateinstanceresponse)|
 
 
 #### Consumes
@@ -558,11 +583,16 @@ POST /v1/deactivateInstance
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="deactivatemethodusingpost"></a>
+
 <details>
 <summary>deactivateMethod</summary>
 
@@ -585,7 +615,7 @@ POST /v1/deactivateMethod
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[DeactivateMethodResponse](#deactivatemethodresponse)|
+|**200**|OK|[JSendDeactivateMethodResponse](#jsenddeactivatemethodresponse)|
 
 
 #### Consumes
@@ -631,8 +661,12 @@ POST /v1/deactivateMethod
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="initiateinstanceusingpost"></a>
@@ -659,7 +693,7 @@ POST /v1/initiateInstance
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[InitiateInstanceResponse](#initiateinstanceresponse)|
+|**200**|OK|[JSendInitiateInstanceResponse](#jsendinitiateinstanceresponse)|
 
 
 #### Consumes
@@ -711,9 +745,13 @@ POST /v1/initiateInstance
 ##### Response 200
 ```json
 {
-  "instanceInfo" : ""
+  "status" : "success",
+  "data" : {
+    "instanceInfo" : ""
+  }
 }
 ```
+
 </details>
 
 <a name="initiatetransactionusingpost"></a>
@@ -740,7 +778,7 @@ POST /v1/initiateTransaction
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[InitiateTransactionResponse](#initiatetransactionresponse)|
+|**200**|OK|[JSendInitiateTransactionResponse](#jsendinitiatetransactionresponse)|
 
 
 #### Consumes
@@ -800,21 +838,25 @@ POST /v1/initiateTransaction
 ##### Response 200
 ```json
 {
-  "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
-  "methodSpecific" : {
-    "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",
-    "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
-    "algType" : 2,
-    "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
+  "status" : "success",
+  "data" : {
+    "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+    "methodSpecific" : {
+      "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",
+      "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
+      "algType" : 2,
+      "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
+    }
   }
 }
 ```
+
 </details>
 
 <a name="getmethodinfousingpost"></a>
 
 <details>
-<summary>methodInfo</summary>
+<summary>getMethodInfo</summary>
 
 ### getMethodInfo
 ```
@@ -835,7 +877,7 @@ POST /v1/methodInfo
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[GetMethodInfoResponse](#getmethodinforesponse)|
+|**200**|OK|[JSendGetMethodInfoResponse](#jsendgetmethodinforesponse)|
 
 
 #### Consumes
@@ -882,30 +924,34 @@ POST /v1/methodInfo
 ##### Response 200
 ```json
 {
-  "methodInfo" : [ {
-    "methodType" : "PASSWORD",
-    "state" : "ACTIVE",
-    "activeInstances" : 1,
-    "instances" : [ {
-      "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "status" : "success",
+  "data" : {
+    "methodInfo" : [ {
+      "methodType" : "PASSWORD",
       "state" : "ACTIVE",
-      "instanceName" : "Swagger instance test name"
-    }, {
-      "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",
-      "state" : "INITIATED",
-      "instanceName" : "Swagger instance test name 2"
-    } ],
-    "failedAttempts" : 0,
-    "remainingAttempts" : 3
-  } ]
+      "activeInstances" : 1,
+      "instances" : [ {
+        "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+        "state" : "ACTIVE",
+        "instanceName" : "Swagger instance test name"
+      }, {
+        "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",
+        "state" : "INITIATED",
+        "instanceName" : "Swagger instance test name 2"
+      } ],
+      "failedAttempts" : 0,
+      "remainingAttempts" : 3
+    } ]
+  }
 }
 ```
+
 </details>
 
 <a name="getmethodparamsusingpost"></a>
 
 <details>
-<summary>methodParams</summary>
+<summary>getMethodParams</summary>
 
 ### getMethodParams
 ```
@@ -926,7 +972,7 @@ POST /v1/methodParams
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[GetMethodParamsResponse](#getmethodparamsresponse)|
+|**200**|OK|[JSendGetMethodParamsResponse](#jsendgetmethodparamsresponse)|
 
 
 #### Consumes
@@ -973,12 +1019,16 @@ POST /v1/methodParams
 ##### Response 200
 ```json
 {
-  "methodSpecific" : {
-    "algType" : 2,
-    "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="
+  "status" : "success",
+  "data" : {
+    "methodSpecific" : {
+      "algType" : 2,
+      "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="
+    }
   }
 }
 ```
+
 </details>
 
 <a name="pingusingget"></a>
@@ -1024,10 +1074,15 @@ GET /v1/ping
 {
   "result" : {
     "code" : 0,
+    "errorSpecificData" : {
+      "data" : "object",
+      "wrapperName" : "string"
+    },
     "message" : "string"
   }
 }
 ```
+
 </details>
 
 <a name="setinstancepropertyusingpost"></a>
@@ -1054,7 +1109,7 @@ POST /v1/setInstanceProperty
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[SetInstancePropertyResponse](#setinstancepropertyresponse)|
+|**200**|OK|[JSendSetInstancePropertyResponse](#jsendsetinstancepropertyresponse)|
 
 
 #### Consumes
@@ -1103,14 +1158,18 @@ POST /v1/setInstanceProperty
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="gettransactionstateusingpost"></a>
 
 <details>
-<summary>transactionState</summary>
+<summary>getTransactionState</summary>
 
 ### getTransactionState
 ```
@@ -1131,7 +1190,7 @@ POST /v1/transactionState
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[GetTransactionStateResponse](#gettransactionstateresponse)|
+|**200**|OK|[JSendGetTransactionStateResponse](#jsendgettransactionstateresponse)|
 
 
 #### Consumes
@@ -1177,10 +1236,14 @@ POST /v1/transactionState
 ##### Response 200
 ```json
 {
-  "muid" : "string",
-  "state" : "INITIATED"
+  "status" : "success",
+  "data" : {
+    "muid" : "string",
+    "state" : "INITIATED"
+  }
 }
 ```
+
 </details>
 
 <a name="unblockinstanceusingpost"></a>
@@ -1207,7 +1270,7 @@ POST /v1/unblockInstance
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[UnblockInstanceResponse](#unblockinstanceresponse)|
+|**200**|OK|[JSendUnblockInstanceResponse](#jsendunblockinstanceresponse)|
 
 
 #### Consumes
@@ -1254,8 +1317,12 @@ POST /v1/unblockInstance
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="unblockmethodusingpost"></a>
@@ -1282,7 +1349,7 @@ POST /v1/unblockMethod
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[UnblockMethodResponse](#unblockmethodresponse)|
+|**200**|OK|[JSendUnblockMethodResponse](#jsendunblockmethodresponse)|
 
 
 #### Consumes
@@ -1328,8 +1395,12 @@ POST /v1/unblockMethod
 
 ##### Response 200
 ```json
-{ }
+{
+  "status" : "success",
+  "data" : { }
+}
 ```
+
 </details>
 
 <a name="verifytransactionusingpost"></a>
@@ -1356,7 +1427,7 @@ POST /v1/verifyTransaction
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[VerifyTransactionResponse](#verifytransactionresponse)|
+|**200**|OK|[JSendVerifyTransactionResponse](#jsendverifytransactionresponse)|
 
 
 #### Consumes
@@ -1411,9 +1482,15 @@ POST /v1/verifyTransaction
 ##### Response 200
 ```json
 {
-  "instanceInfo" : ""
+  "status" : "success",
+  "data" : {
+    "instanceInfo" : ""
+  }
 }
 ```
+
+
+
 
 </details>
 
@@ -1422,8 +1499,6 @@ POST /v1/verifyTransaction
 ## Definitions
 
 <a name="activateinstancerequest"></a>
-
-
 ### ActivateInstanceRequest
 
 |Name|Description|Schema|
@@ -1435,7 +1510,6 @@ POST /v1/verifyTransaction
 
 
 <a name="activateinstanceresponse"></a>
-
 ### ActivateInstanceResponse
 
 |Name|Description|Schema|
@@ -1444,7 +1518,6 @@ POST /v1/verifyTransaction
 
 
 <a name="activatemethodrequest"></a>
-
 ### ActivateMethodRequest
 
 |Name|Description|Schema|
@@ -1456,8 +1529,6 @@ POST /v1/verifyTransaction
 
 
 <a name="activatemethodresponse"></a>
-
-
 ### ActivateMethodResponse
 
 |Name|Description|Schema|
@@ -1553,6 +1624,15 @@ POST /v1/verifyTransaction
 *Type* : object
 
 
+<a name="errordata"></a>
+### ErrorData
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"object"`|object|
+|**wrapperName**  <br>*optional*|**Example** : `"string"`|string|
+
+
 <a name="getactivationcoderequest"></a>
 ### GetActivationCodeRequest
 
@@ -1640,7 +1720,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodSpecific**  <br>*optional*|závisí na MethodType  <br>**Example** : `{<br>  "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="<br>}`|object|
+|**methodSpecific**  <br>*optional*|depends on MethodType  <br>**Example** : `{<br>  "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="<br>}`|object|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**name**  <br>*optional*|**Example** : `"Swagger instance test name"`|string|
@@ -1669,7 +1749,7 @@ POST /v1/verifyTransaction
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 |**transactionData**  <br>*optional*|**Example** : `"[transactiondata](#transactiondata)"`|[TransactionData](#transactiondata)|
 |**type**  <br>*optional*|for CM only  <br>**Example** : `"PIN"`|enum (PIN, NO_PIN, ALT_SECRET)|
-|**validity**  <br>*optional*|**Example** : `"2020-10-10T05:05:05.235Z"`|string (date-time)|
+|**validity**  <br>*optional*|use the appropriate timestamp  <br>**Example** : `"2020-10-10T05:05:05.235Z"`|string (date-time)|
 
 
 <a name="initiatetransactionresponse"></a>
@@ -1679,6 +1759,159 @@ POST /v1/verifyTransaction
 |---|---|---|
 |**caseId**  <br>*optional*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
 |**methodSpecific**  <br>*optional*|**Example** : `{<br>  "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",<br>  "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",<br>  "algType" : 2,<br>  "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"<br>}`|object|
+
+
+<a name="jsendactivateinstanceresponse"></a>
+### JSendActivateInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[activateinstanceresponse](#activateinstanceresponse)"`|[ActivateInstanceResponse](#activateinstanceresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendactivatemethodresponse"></a>
+### JSendActivateMethodResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[activatemethodresponse](#activatemethodresponse)"`|[ActivateMethodResponse](#activatemethodresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendblockinstanceresponse"></a>
+### JSendBlockInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[blockinstanceresponse](#blockinstanceresponse)"`|[BlockInstanceResponse](#blockinstanceresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendblockmethodresponse"></a>
+### JSendBlockMethodResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[blockmethodresponse](#blockmethodresponse)"`|[BlockMethodResponse](#blockmethodresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendcanceltransactionresponse"></a>
+### JSendCancelTransactionResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[canceltransactionresponse](#canceltransactionresponse)"`|[CancelTransactionResponse](#canceltransactionresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsenddeactivateinstanceresponse"></a>
+### JSendDeactivateInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[deactivateinstanceresponse](#deactivateinstanceresponse)"`|[DeactivateInstanceResponse](#deactivateinstanceresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsenddeactivatemethodresponse"></a>
+### JSendDeactivateMethodResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[deactivatemethodresponse](#deactivatemethodresponse)"`|[DeactivateMethodResponse](#deactivatemethodresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendgetactivationcoderesponse"></a>
+### JSendGetActivationCodeResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[getactivationcoderesponse](#getactivationcoderesponse)"`|[GetActivationCodeResponse](#getactivationcoderesponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendgetmethodinforesponse"></a>
+### JSendGetMethodInfoResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[getmethodinforesponse](#getmethodinforesponse)"`|[GetMethodInfoResponse](#getmethodinforesponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendgetmethodparamsresponse"></a>
+### JSendGetMethodParamsResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[getmethodparamsresponse](#getmethodparamsresponse)"`|[GetMethodParamsResponse](#getmethodparamsresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendgettransactionstateresponse"></a>
+### JSendGetTransactionStateResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[gettransactionstateresponse](#gettransactionstateresponse)"`|[GetTransactionStateResponse](#gettransactionstateresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendinitiateinstanceresponse"></a>
+### JSendInitiateInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[initiateinstanceresponse](#initiateinstanceresponse)"`|[InitiateInstanceResponse](#initiateinstanceresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendinitiatetransactionresponse"></a>
+### JSendInitiateTransactionResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[initiatetransactionresponse](#initiatetransactionresponse)"`|[InitiateTransactionResponse](#initiatetransactionresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendsetinstancepropertyresponse"></a>
+### JSendSetInstancePropertyResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[setinstancepropertyresponse](#setinstancepropertyresponse)"`|[SetInstancePropertyResponse](#setinstancepropertyresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendunblockinstanceresponse"></a>
+### JSendUnblockInstanceResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[unblockinstanceresponse](#unblockinstanceresponse)"`|[UnblockInstanceResponse](#unblockinstanceresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendunblockmethodresponse"></a>
+### JSendUnblockMethodResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[unblockmethodresponse](#unblockmethodresponse)"`|[UnblockMethodResponse](#unblockmethodresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
+
+
+<a name="jsendverifytransactionresponse"></a>
+### JSendVerifyTransactionResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*|**Example** : `"[verifytransactionresponse](#verifytransactionresponse)"`|[VerifyTransactionResponse](#verifytransactionresponse)|
+|**status**  <br>*optional*|**Example** : `"success"`|string|
 
 
 <a name="methodinfo"></a>
@@ -1710,6 +1943,7 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**errorSpecificData**  <br>*optional*|**Example** : `"[errordata](#errordata)"`|[ErrorData](#errordata)|
 |**message**  <br>*optional*|**Example** : `"string"`|string|
 
 
