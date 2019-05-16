@@ -14,3 +14,4 @@ These are basic scenarios:
 * [SMS activation](sms-activation)
 * [SMS transaction](sms-transaction)
 * [Method and instance management](method-and-instance-management)
+* [Transaction state](transaction-state)
