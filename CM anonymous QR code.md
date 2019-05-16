@@ -1,10 +1,8 @@
 # CM anonymous QR code
 
-This flow describes how to initiate transaction and obtain data for anonymous QR code.
+This flow describes how to initiate transaction and obtain data for anonymous QR code. There are more ways how to determine [transaction state](transaction-state) to determine if the anonymous transaction is already acquired.
 1. [Initiate transaction for anonymous QR code](#initiate-transaction-for-anonymous-qr-code) **`IAPI/initiateTransaction`**
 2. [Scan and authorize transaction in mobile app](#scan-and-authorize-transaction-in-mobile-app)
-
-There are more ways how to determine [transaction state](transaction-state).
 
 ### Initiate transaction for anonymous QR code
 * initiate anonymous transaction (aka anonymous QR code) for authorization with online mobile instance
@@ -30,7 +28,7 @@ There are more ways how to determine [transaction state](transaction-state).
 * REST API callback:
 **`IAPI/initiateTransaction`**
 ```
-POST https://${BASE_URL}/case-iapi/v1/initiateTransaction
+POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 {
   "tenant": "Monet+",
   "methodType": "CM",
@@ -48,9 +46,9 @@ POST https://${BASE_URL}/case-iapi/v1/initiateTransaction
 {
   "status": "success",
   "data": {
-    "caseId": "qbmIKGIG+gZDbKDBplXmzAsS2H3UQAcjIoeL0Jp/UuT14kdU6el4QFgSkq7cww0yqppKrXUARcBI5LPXWoE0YUJpEIQ9vijS0O08J59ACKzT5/pIhA3C674F56NTtsbU",
+    "caseId": "9vQZpwYDXa0ShioR6Se9Nv0stkn32cjWooSDdvIxunbolcKNStJsap8DhxAYI6b4zYvX7SSnKndhtuR4onaVIVUGm7+h+N6mZ8WVhI25iMAF4rWqgOPuTVRUUXTZvfnT",
     "methodSpecific": {
-      "qrData": "UVIxfDJ8RUUxN0Y0QzN8MXxxYm1JS0dJRytnWkRiS0RCcGxYbXpBc1MySDNVUUFjaklvZUwwSnAvVXVUMTRrZFU2ZWw0UUZnU2txN2N3dzB5cXBwS3JYVUFSY0JJNUxQWFdvRTBZVUpwRUlROXZpalMwTzA4SjU5QUNLelQ1L3BJaEEzQzY3NEY1Nk5UdHNiVXw4SDY3UyU="
+      "qrData": "UVIxfDJ8Q0IyMEVGOEN8MXw5dlFacHdZRFhhMFNoaW9SNlNlOU52MHN0a24zMmNqV29vU0Rkdkl4dW5ib2xjS05TdEpzYXA4RGh4QVlJNmI0ell2WDdTU25LbmRodHVSNG9uYVZJVlVHbTcraCtONm1aOFdWaEkyNWlNQUY0cldxZ09QdVRWUlVVWFRadmZuVHw4Si4wRDM="
     }
   }
 }
