@@ -3,7 +3,8 @@
 This flow describes how to initiate and verify SMS transaction.
 1. [Initiate login with SMS](#initiate-login-with-sms) **`IAPI/initiateTransaction`**
 2. [Wait for SMS](#wait-for-sms)
-3. [Verify SMS transaction](#verify-sms-transaction) **`IAPI/verifyTransaction`**
+3. [Encrypt SMS code with RSA key](#encrypt-sms-code-with-rsa-key)
+4. [Verify SMS transaction](#verify-sms-transaction) **`IAPI/verifyTransaction`**
 
 ### Initiate login with SMS
 * initiate transaction for specified `muid` and `methodType = SMS`
@@ -43,15 +44,20 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 {
   "status": "success",
   "data": {
-    "caseId": "sTZixG5mPQC6JmgQUtaxbF5MjeKtZmMxi35QUqapRuM+PQJOmS3PgbOtg7zPy+ZEqnDAuEmbCi3LWFdRrU9I+Hm4TebdZMjkxR1BboaYyVhRfBAVw6HDlpyAr+tVOrqG"
+    "caseId": "7ahwJXYUZZS3ANcMndG+Jt8ZWOfFMR2FxDZSd7LqOU4iF6vDOyGqfPo/0KoGhdR5YuPVXfmS+8+FZFt3HdhiGiiN4mPNF0YWwix5qCxqkmABKZe+GaozR8yyQ/jLtWv+",
+    "methodSpecific": {
+      "cipherPublicKey": "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ=="
+    }
   }
 }
 ```
 ### Wait for SMS
 * wait for SMS with verification code sent by IAM
+### Encrypt SMS code with RSA key
+* optional step
+* encrypt code from SMS with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
 ### Verify SMS transaction
-* transaction verification with `code` = SMS code from previous step
-* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
+* transaction verification with `code` = (encrypted) SMS code from previous step
 * used parameters:
 
 | Parameter | Description | Optional | Value example |
@@ -70,17 +76,17 @@ POST http://${BASE_URL}/case-iapi/v1/verifyTransaction
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "SMS",
-  "caseId": "sTZixG5mPQC6JmgQUtaxbF5MjeKtZmMxi35QUqapRuM+PQJOmS3PgbOtg7zPy+ZEqnDAuEmbCi3LWFdRrU9I+Hm4TebdZMjkxR1BboaYyVhRfBAVw6HDlpyAr+tVOrqG",
-  "code": "68385109"
+  "caseId": "7ahwJXYUZZS3ANcMndG+Jt8ZWOfFMR2FxDZSd7LqOU4iF6vDOyGqfPo/0KoGhdR5YuPVXfmS+8+FZFt3HdhiGiiN4mPNF0YWwix5qCxqkmABKZe+GaozR8yyQ/jLtWv+",
+  "code": "idkslBkDevRRb3nGTIg1DADjxEGaX74Dqihnu54oyVdlL4v3NjLkGl/PIiq239ZsVYGXqnED86cbZUyzhwhgUULPWKzDHCbcF4jnFLpZbPLBzH3Ljc72BED1MWSD2/cKJdMl9vu+skb0vfBqZbPe5+Crc/UObpiyWXKg7SR0GtPgjKPMFHIjfsx9DWjutMq8eXHGQf00Yt+bBuLtt7rv5j3L+wUwqfT7T73e5650140HqqpSw4pc0XWqwtEBNUcw"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "SMS:cg2t1:d150a72e-7bc8-47a8-8d37-e1839e267987",
+      "instanceId": "SMS:cg2t1:6a36a8df-caad-488c-951d-ada0d7abadd4",
       "state": "ACTIVE",
-      "instanceName": "JMTest - 2018/11/20 01:51:47.391",
-      "lastAccess": "2018-11-20T00:51:47Z"
+      "instanceName": "JMTest - 2019/05/16 01:59:35.829",
+      "lastAccess": "2019-05-15T23:59:35Z"
     }
   }
 }
