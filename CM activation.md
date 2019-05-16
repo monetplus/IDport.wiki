@@ -33,7 +33,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "status": "success",
   "data": {
     "methodSpecific": {
-      "salt": "1VEb7Rlsi8N8TFLBqAaDgp9uVfuWQgKDtawZK1/whVU="
+      "salt": "XM7lUXYgsPffYxIpHRrlqyKl0mDDL84DX7Cdu8fXakM="
     }
   }
 }
@@ -65,14 +65,14 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "ACTIVATION_CODE:cg2t1:06164422-0d8c-4615-946e-abe781206eea",
+      "instanceId": "ACTIVATION_CODE:cg2t1:d6cbcc91-3ec8-4892-a2a8-361944be7105",
       "state": "ACTIVE"
     }
   }
 }
 ```
 ### Get activation code
-* generate activation code for specified `muid` and `methodType = CM`
+* generate activation code for specified `muid`
 * used parameters:
 
 | Parameter | Description | Optional | Value example |
@@ -88,15 +88,14 @@ POST http://${BASE_URL}/case-iapi/v1/activationCode
 {
   "tenant": "Monet+",
   "muid": "cg2t1",
-  "methodType": "CM",
   "activationType": "FULL"
 }
 {
   "status": "success",
   "data": {
-    "code": "938906",
+    "code": "811081",
     "userId": "cg2t1@monetplus.cz",
-    "qrData": "UVI1fDF8NTU3RTVBMkZ8Y2cydDFAbW9uZXRwbHVzLmN6fDkzODkwNg=="
+    "qrData": "UVI1fDF8RTQxMkZDMzN8Y2cydDFAbW9uZXRwbHVzLmN6fDgxMTA4MQ=="
   }
 }
 ```
