@@ -360,6 +360,8 @@ docker-compose --project-name idport -f $FILE up -d
 
 There is IDPort instance running on your Docker host after successful startup. You can connect to web applications AdminFE (https://localhost/adminfe) and DemoFE (https://localhost/demofe) and start enjoying IDPort.
 
+If something is not working properly, please see section [Known issues](#docker-known-issues).
+
 ### IDPort custom configuration
 
 You would need to change the access configuration of the IDPort application. This can be done with modifying the Apache configuration.
