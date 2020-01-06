@@ -1,6 +1,6 @@
 # Model
 
-Every user is identified by his/her `muid`, that is unique within one `tenant`.
+Every user is identified by his/her `muid`, that is supposed to be unique within the whole installation (not only within one `tenant`).
 
 There are several methods available for user - PASSWORD, SMS, CM, ACTIVATION_CODE. User can operate a method only if there is an instance of a method activated.
 
