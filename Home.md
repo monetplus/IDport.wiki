@@ -14,7 +14,7 @@ Welcome to the IDPort wiki!
   * PASSWORD
     * [Activation](password-activation)
     * [Transaction](password-transaction)
-    * [Password change](password-change)
+    * [Password set up](password-set-up)
   * SMS
     * [Activation](sms-activation)
     * [Transaction](sms-transaction)
