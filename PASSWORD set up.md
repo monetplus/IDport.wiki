@@ -35,7 +35,7 @@ POST http://${BASE_URL}/case-iapi/v1/methodParams
   "data": {
     "methodSpecific": {
       "algType": 2,
-      "salt": "PoWR1eW7AAXuGGpbwnLtVIlIEul18g4zZ5ds+hQIWRo="
+      "salt": "+v88KHs1CoLQkV02flyOYuyDBx59HXCRXMMWIgJwASk="
     }
   }
 }
@@ -64,18 +64,18 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
   "muid": "cg2t1",
   "methodType": "PASSWORD",
   "methodSpecific": {
-    "value": "j+aL23c3DUsUWjev5ejyxYF77ih0cdtQ25IU66T9/i0="
+    "value": "0vOfFXbcKR2PQ75rz6dYulSm7Vh/KiLQgKF041WbL0g="
   },
-  "name": "JMTest - 2020-01-03 03-59-54.745"
+  "name": "JMTest - 2020-01-13 11-23-05.213"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
       "@type": "cz.monetplus.idport.model.InstanceInfo",
-      "instanceId": "PASSWORD:cg2t1:d309762b-5e84-4504-a7e0-bac502cc1936",
+      "instanceId": "PASSWORD:cg2t1:1a89be86-41ff-4dba-a929-f7bd4a5bd2e5",
       "state": "INITIATED",
-      "instanceName": "JMTest - 2020-01-03 03-59-54.745"
+      "instanceName": "JMTest - 2020-01-13 11-23-05.213"
     }
   }
 }
@@ -99,16 +99,16 @@ POST http://${BASE_URL}/case-iapi/v1/activateInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:d309762b-5e84-4504-a7e0-bac502cc1936"
+  "instanceId": "PASSWORD:cg2t1:1a89be86-41ff-4dba-a929-f7bd4a5bd2e5"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
       "@type": "cz.monetplus.idport.model.InstanceInfo",
-      "instanceId": "PASSWORD:cg2t1:d309762b-5e84-4504-a7e0-bac502cc1936",
+      "instanceId": "PASSWORD:cg2t1:1a89be86-41ff-4dba-a929-f7bd4a5bd2e5",
       "state": "ACTIVE",
-      "instanceName": "JMTest - 2020-01-03 03-59-54.745"
+      "instanceName": "JMTest - 2020-01-13 11-23-05.213"
     }
   }
 }

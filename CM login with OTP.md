@@ -20,7 +20,7 @@ This flow describes how to initiate transaction for authentication and verify it
 | `muid` | user identifier |  true |  cg2t1 |
 | `operationType` | type of initiated transaction, deafault value is AUTHORIZATION |  true |  ["AUTHENTICATION","AUTHORIZATION"] |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `type` | secret that can be used for transaction verification, secrets hierarchy: PIN > ALT_SECRET > NO_PIN, stronger secret can be used always, default value is PIN |  true |  ["PIN","NO_PIN","ALT_SECRET"] |
+| `type` | secret that can be used for transaction verification, secrets hierarchy: PIN > ALT_SECRET > NO_PIN, stronger secret can be used always, default value is PIN |  true |  ["PIN","NO_PIN","ALT_SECRET","INFORMATION_MESSAGE"] |
 | `processingOptions.authorizationFlow` | distinguishes how the transaction can be verified, default value is ONLINE_OFFLINE |  true |  ["ONLINE","OFFLINE","ONLINE_OFFLINE"] |
 | `processingOptions.offlineChallenge` | type of challenge for offline authorization flow, default value is QR |  true |  ["QR","NONE","QR_NONE"] |
 | `transactionData.data` | WYSIWYS transaction data (base64-encoded) |  false |  PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4= |
@@ -50,9 +50,9 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 {
   "status": "success",
   "data": {
-    "caseId": "pMpnMxwonrDPeAW+r3XyL4DUYwjdiZN4MC5Vm+V0tGnXax0j7Sgb73hI2NooNZ4VDAiJq2q/2VxXAz8f16X4fKkyOJusf1z74VeTgkjD2IDMkb4XfXM400WSzdw7ZdBf",
+    "caseId": "51PTQiysSVf9uJpPod568IRwkj0UhqMWHsLd4CzRzoFJMEXaa4k9uFl2wJPqI8Obch8J+VeTA+Kr/tml9C6SG8lgQ9y+4hyqvFSZGJyG1X8J8hAI2FqZ1UevGzSSkoJW",
     "methodSpecific": {
-      "qrData": "UVIyfDJ8NjlDREI5NTZ8UElOfDF8MOKUjEJMVUXilIzilIx8MHw4Rzk5JTo8UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8PEJMVUU8PDF8RGF0dW0gYSDEjWFzIHRyYW5zYWtjZXwyNi4wNy4yMDE2IDE1OjI0OjIwPjF8SUQgdHJhbnNha2NlfDE2MDcyNjAwMDAwMDA1Nw==",
+      "qrData": "UVIyfDJ8NkM2QjZFQTJ8UElOfDB8MOKUjEJMVUXilIzilIx8MHw4UDEqNVc8UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8PEJMVUU8PDF8RGF0dW0gYSDEjWFzIHRyYW5zYWtjZXwyNi4wNy4yMDE2IDE1OjI0OjIwPjF8SUQgdHJhbnNha2NlfDE2MDcyNjAwMDAwMDA1Nw==",
       "cipherPublicKey": "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ=="
     }
   }
@@ -70,7 +70,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 | --- | --- | --- | --- |
 | `caseId` | transaction identifier |  false |  41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf |
 | `code` | transaction verification code |  false |  kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -82,17 +82,18 @@ POST http://${BASE_URL}/case-iapi/v1/verifyTransaction
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "CM",
-  "caseId": "pMpnMxwonrDPeAW+r3XyL4DUYwjdiZN4MC5Vm+V0tGnXax0j7Sgb73hI2NooNZ4VDAiJq2q/2VxXAz8f16X4fKkyOJusf1z74VeTgkjD2IDMkb4XfXM400WSzdw7ZdBf",
-  "code": "MokwN+A8rKm6GO6701XvdRl4DQh7PhZ6B16DvP/Z73EgH33PQLMk17ASYuGoQ8cfCN6Sgvh9XNGtSR85d89nsTw0YJVJRCwc4Jog/O31ubQb8m735jas49vJU6gHx4M3Sds99MK2cVuDEDS1HKu347O5MUKpNxEPFuR/fibTyxkBP2fodpj37yUAowicjlFg3e1qgn5kz8aZWUFBLdXHwMdopHxZSU1oG1IErS7Mrs7eAO2+Nd0HKPchIgBzN0GI"
+  "caseId": "51PTQiysSVf9uJpPod568IRwkj0UhqMWHsLd4CzRzoFJMEXaa4k9uFl2wJPqI8Obch8J+VeTA+Kr/tml9C6SG8lgQ9y+4hyqvFSZGJyG1X8J8hAI2FqZ1UevGzSSkoJW",
+  "code": "cOGhTIF5RstY6UGWwtKDVChj83l+bb6EIr7riisRvuSzTPZk0NJ3bx0cLvyyUMXYSrIYt24fitljKVpe8BvuJbJDNP/31iK+V1u0vqCI7OW7hL3EBoXh+8ZFI5MptINkbkn6XOVyIRjho+Y+oJAX+deUEfe9hSaQsq5B0QMXioEJiNC9L8NzMH/1/+wJUXz7zYOP+oODwRXR3/hxMd23eiXDpbw/KSnJxYkGXxX7JZ9OK1zxkqzTfmvrywrD3ObU"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "44a7ce2c8db952a24211bc481f26282371b0f15533e764deebcdf75b034e48e4",
+      "@type": "cz.monetplus.idport.model.mobile.InstanceInfoCM",
+      "instanceId": "38ef152698e2e415564c975313b7c8548d8e71b42309f922908ba66c754ea48b",
       "state": "ACTIVE",
       "instanceName": "LGE LG-H440n",
-      "lastAccess": "2018-11-20T00:51:44Z",
+      "lastAccess": "2020-01-13T10:23:02Z",
       "threatFlags": "AAAAAAAAAAA=",
       "hwId": "eeb0dba54e565f99-1486128428103--121527461765273515",
       "osVersion": "6.0",

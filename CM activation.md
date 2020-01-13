@@ -12,7 +12,7 @@ This flow describes steps need to be done prior activation of the first instance
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 | `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
@@ -33,7 +33,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "status": "success",
   "data": {
     "methodSpecific": {
-      "salt": "XM7lUXYgsPffYxIpHRrlqyKl0mDDL84DX7Cdu8fXakM="
+      "salt": "sHHfuUGbOCDUQwJcG0fTej8o+9oHQj6AhGQWDwwtylQ="
     }
   }
 }
@@ -44,7 +44,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 | `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
@@ -65,7 +65,8 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "ACTIVATION_CODE:cg2t1:d6cbcc91-3ec8-4892-a2a8-361944be7105",
+      "@type": "cz.monetplus.idport.model.InstanceInfo",
+      "instanceId": "ACTIVATION_CODE:cg2t1:9d4505db-2c8a-406a-98cd-7e457ea7a7ec",
       "state": "ACTIVE"
     }
   }
@@ -77,7 +78,6 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `activationType` | distinguishes whether the activation needs to be confirmed at BE or not |  true |  ["FULL","CONFIRM"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -88,14 +88,15 @@ POST http://${BASE_URL}/case-iapi/v1/activationCode
 {
   "tenant": "Monet+",
   "muid": "cg2t1",
+  "methodType": "CM",
   "activationType": "FULL"
 }
 {
   "status": "success",
   "data": {
-    "code": "811081",
+    "code": "025817",
     "userId": "cg2t1@monetplus.cz",
-    "qrData": "UVI1fDF8RTQxMkZDMzN8Y2cydDFAbW9uZXRwbHVzLmN6fDgxMTA4MQ=="
+    "qrData": "UVI1fDF8RTMzMDI4OEJ8Y2cydDFAbW9uZXRwbHVzLmN6fDAyNTgxNw=="
   }
 }
 ```

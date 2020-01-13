@@ -54,7 +54,7 @@ POST http://${BASE_URL}/case-iapi/v1/methodInfo
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -66,7 +66,7 @@ POST http://${BASE_URL}/case-iapi/v1/blockInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:20785b01-6d2b-4016-b2e4-a8185be3cb28"
+  "instanceId": "PASSWORD:cg2t1:29dc89e8-4711-4517-8fbe-2f810a9732c5"
 }
 {
   "status": "success",
@@ -81,7 +81,7 @@ POST http://${BASE_URL}/case-iapi/v1/blockInstance
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -93,7 +93,7 @@ POST http://${BASE_URL}/case-iapi/v1/unblockInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:20785b01-6d2b-4016-b2e4-a8185be3cb28"
+  "instanceId": "PASSWORD:cg2t1:29dc89e8-4711-4517-8fbe-2f810a9732c5"
 }
 {
   "status": "success",
@@ -109,7 +109,7 @@ POST http://${BASE_URL}/case-iapi/v1/unblockInstance
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -121,7 +121,7 @@ POST http://${BASE_URL}/case-iapi/v1/deactivateInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:20785b01-6d2b-4016-b2e4-a8185be3cb28"
+  "instanceId": "PASSWORD:cg2t1:29dc89e8-4711-4517-8fbe-2f810a9732c5"
 }
 {
   "status": "success",
@@ -135,7 +135,7 @@ POST http://${BASE_URL}/case-iapi/v1/deactivateInstance
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -160,7 +160,7 @@ POST http://${BASE_URL}/case-iapi/v1/blockMethod
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -185,7 +185,7 @@ POST http://${BASE_URL}/case-iapi/v1/unblockMethod
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 

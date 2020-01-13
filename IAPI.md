@@ -254,7 +254,6 @@ POST /v1/activationCode
 ##### Request body
 ```json
 {
-  "activationType" : "FULL",
   "muid" : "cg2t1",
   "tenant" : "Monet+"
 }
@@ -1504,7 +1503,7 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1523,7 +1522,7 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**methodSpecific**  <br>*optional*|**Example** : `{<br>  "algType" : 2<br>}`|object|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1542,7 +1541,7 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1557,7 +1556,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1599,7 +1598,7 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1614,7 +1613,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1638,7 +1637,6 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**activationType**  <br>*optional*|**Example** : `"FULL"`|enum (FULL, CONFIRM)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1658,7 +1656,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodTypes**  <br>*required*|**Example** : `[ "PASSWORD" ]`|< enum (PASSWORD, ACTIVATION_CODE, SMS, CM) > array|
+|**methodTypes**  <br>*required*|**Example** : `[ "PASSWORD" ]`|< enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT) > array|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1676,7 +1674,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1721,7 +1719,7 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**methodSpecific**  <br>*optional*|depends on MethodType  <br>**Example** : `{<br>  "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="<br>}`|object|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**name**  <br>*optional*|**Example** : `"Swagger instance test name"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
@@ -1748,7 +1746,7 @@ POST /v1/verifyTransaction
 |**processingOptions**  <br>*optional*|**Example** : `"[processingoptions](#processingoptions)"`|[ProcessingOptions](#processingoptions)|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 |**transactionData**  <br>*optional*|**Example** : `"[transactiondata](#transactiondata)"`|[TransactionData](#transactiondata)|
-|**type**  <br>*optional*|for CM only  <br>**Example** : `"PIN"`|enum (PIN, NO_PIN, ALT_SECRET)|
+|**type**  <br>*optional*|for CM only  <br>**Example** : `"PIN"`|enum (PIN, NO_PIN, ALT_SECRET, INFORMATION_MESSAGE)|
 |**validity**  <br>*optional*|use the appropriate timestamp  <br>**Example** : `"2020-10-10T05:05:05.235Z"`|string (date-time)|
 
 
@@ -1923,7 +1921,7 @@ POST /v1/verifyTransaction
 |**blockedUntil**  <br>*optional*|**Example** : `"string"`|string (date-time)|
 |**failedAttempts**  <br>*optional*|**Example** : `0`|integer (int32)|
 |**instances**  <br>*optional*|**Example** : `[ "object" ]`|< object > array|
-|**methodType**  <br>*optional*|**Example** : `"string"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*optional*|**Example** : `"string"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**remainingAttempts**  <br>*optional*|**Example** : `0`|integer (int32)|
 |**state**  <br>*optional*|**Example** : `"string"`|enum (ACTIVE, BLOCKED_MAN, BLOCKED_USAGE_TEMP, BLOCKED_USAGE_PERM, DEACTIVATED)|
 
@@ -1953,9 +1951,9 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
-|**name**  <br>*required*|**Example** : `"Swagger instance test name"`|string|
+|**name**  <br>*optional*|**Example** : `"Swagger instance test name"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 |**validTo**  <br>*optional*|**Example** : `"2018-07-13T09:28:01Z"`|string (date-time)|
 
@@ -1983,7 +1981,7 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 |Name|Description|Schema|
 |---|---|---|
 |**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -1998,7 +1996,7 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
@@ -2016,7 +2014,7 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 |**caseId**  <br>*required*|it is get from /initiateTransaction response  <br>**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
 |**chap**  <br>*optional*|**Example** : `"[chap](#chap)"`|[Chap](#chap)|
 |**code**  <br>*optional*|it is computed from /initiateTransaction response  <br>**Example** : `"kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq"`|string|
-|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM)|
+|**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 

@@ -1,5 +1,6 @@
 Welcome to the IDPort wiki!
 
+[Documentation](home)
 * Installation
   * [Docker](docker)
   * [Wildfly](Wildfly)
@@ -9,19 +10,19 @@ Welcome to the IDPort wiki!
   * [IAM](iam)
 * [Model](model)
 * [Scenarios](flow)
-  * [Method/instance management](method-and-instance-management)
+  * [Method and instance management](method-and-instance-management)
   * [Transaction state](transaction-state)
   * PASSWORD
     * [Activation](password-activation)
     * [Transaction](password-transaction)
-    * [Password set up](password-set-up)
+    * [Set up](password-set-up)
   * SMS
     * [Activation](sms-activation)
     * [Transaction](sms-transaction)
   * CM
     * [Activation](cm-activation)
     * [Online login](cm-online-login)
-    * [Offline login](cm-login-with-otp)
+    * [Login with OTP](cm-login-with-otp)
     * [Online transaction](cm-online-transaction)
     * [Offline transaction](cm-offline-transaction)
-    * [CM anonymous QR code](cm-anonymous-qr-code)
+    * [Anonymous QR code](cm-anonymous-qr-code)
