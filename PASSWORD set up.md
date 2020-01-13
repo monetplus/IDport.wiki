@@ -1,6 +1,10 @@
-# PASSWORD change
+# PASSWORD set up
 
-This flow describes how to change password with already active PASSWORD method.
+This flow describes how to set up new password with already active PASSWORD method.
+
+There are several use-cases that can utilize this flow, e.g.:
+* password change - [verify the old password](password-transaction) first and then set up new one
+* password recovery - set up new password and authorize it by means of other method ([CM authorization](cm-online-transaction), [SMS transaction](sms-transaction))
 1. [Get method parameters](#get-method-parameters) **`IAPI/methodParams`**
 2. [Calculate password hash](#calculate-password-hash)
 3. [Initiate instance of PASSWORD method](#initiate-instance-of-password-method) **`IAPI/initiateInstance`**
@@ -13,7 +17,7 @@ This flow describes how to change password with already active PASSWORD method.
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -31,7 +35,7 @@ POST http://${BASE_URL}/case-iapi/v1/methodParams
   "data": {
     "methodSpecific": {
       "algType": 2,
-      "salt": "8A8+J6yWXZj8kWFuMvibzbkVNUiLUg/Rj/89sXgRddA="
+      "salt": "PoWR1eW7AAXuGGpbwnLtVIlIEul18g4zZ5ds+hQIWRo="
     }
   }
 }
@@ -45,7 +49,7 @@ POST http://${BASE_URL}/case-iapi/v1/methodParams
 
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `name` | instance friendly name |  true |  Swagger instance test name |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
@@ -60,17 +64,18 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
   "muid": "cg2t1",
   "methodType": "PASSWORD",
   "methodSpecific": {
-    "value": "oO623umSfmVtTs/hfkSy6e4HezB24Uokjq26OxeH9SM="
+    "value": "j+aL23c3DUsUWjev5ejyxYF77ih0cdtQ25IU66T9/i0="
   },
-  "name": "JMTest - 2018/12/04 12:01:07.337"
+  "name": "JMTest - 2020-01-03 03-59-54.745"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "PASSWORD:cg2t1:3c8fa7a3-b2d9-4b2d-857a-73b8354ad43c",
+      "@type": "cz.monetplus.idport.model.InstanceInfo",
+      "instanceId": "PASSWORD:cg2t1:d309762b-5e84-4504-a7e0-bac502cc1936",
       "state": "INITIATED",
-      "instanceName": "JMTest - 2018/12/04 12:01:07.337"
+      "instanceName": "JMTest - 2020-01-03 03-59-54.745"
     }
   }
 }
@@ -82,7 +87,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 | Parameter | Description | Optional | Value example |
 | --- | --- | --- | --- |
 | `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM"] |
+| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
 | `muid` | user identifier |  false |  cg2t1 |
 | `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
 
@@ -94,15 +99,16 @@ POST http://${BASE_URL}/case-iapi/v1/activateInstance
   "tenant": "Monet+",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:3c8fa7a3-b2d9-4b2d-857a-73b8354ad43c"
+  "instanceId": "PASSWORD:cg2t1:d309762b-5e84-4504-a7e0-bac502cc1936"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "instanceId": "PASSWORD:cg2t1:3c8fa7a3-b2d9-4b2d-857a-73b8354ad43c",
+      "@type": "cz.monetplus.idport.model.InstanceInfo",
+      "instanceId": "PASSWORD:cg2t1:d309762b-5e84-4504-a7e0-bac502cc1936",
       "state": "ACTIVE",
-      "instanceName": "JMTest - 2018/12/04 12:01:07.337"
+      "instanceName": "JMTest - 2020-01-03 03-59-54.745"
     }
   }
 }

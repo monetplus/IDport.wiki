@@ -32,7 +32,7 @@ POST https://${BASE_URL}/case-iapi/v1/transactionState
 ```
 
 ### Notification
-* if there is specified property `idport.transaction.${dest_key}.destination: URL` in MEP CONFIG, it is possible to use `${dest_key}` as `notificationDestination` parameter during transaction initiation
+* if there is specified property `idport.transaction.${dest_key}.destination: ${notification-URL}` in IDport Config, it is possible to use `${dest_key}` as `notificationDestination` parameter during transaction initiation
 * used parameters:
 
 | Parameter | Description | Optional | Value example |
@@ -79,7 +79,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 * there must be third-party service listening at the endpoint and processing the callback
 
 ```
-POST http://URL/
+POST http://${notification-URL}/
 
 {
   "caseId": "VL30CzJy6keB56sfFCuNSits//oRS4S+QAe92rRTl9DQIMQwIobzPIjwlLOtGS//nPyd2pA/YzA5Gz+CHVdcB5aOTaFi6/5oOTOhZdxfkQkt7kaMcJ3dIZcIaKAJk2x+",
