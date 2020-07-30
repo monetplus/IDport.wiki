@@ -1,24 +1,21 @@
-# Product IAPI APIs v1
+# idport-case-iapi-docker
 
 
 <a name="overview"></a>
 ## Overview
-This is a specification of APIs of IDPort version IAPI.
-
-[Swagger YAML](files/iapi.yaml)
 
 ### Version information
-*Version* : 1.0
+[Swagger YAML](files/iapi.yaml)
+*Version* : 1.3.0-M32
 
 
-### License information
-*License* : © Monet+, a.s.  
-*License URL* : https://idport.cz/  
+### Contact information
+*Contact* : Monet+
 
 
 ### URI scheme
 *Host* : ${BASE_URL}  
-*BasePath* : /case-iapi
+*BasePath* : /
 
 
 ### Tags
@@ -30,6 +27,79 @@ This is a specification of APIs of IDPort version IAPI.
 
 <a name="paths"></a>
 ## Paths
+
+<a name="accesscaseusingget"></a>
+
+<details>
+<summary>accessCase</summary>
+
+### accessCase
+```
+GET /v1/accessCase
+```
+
+
+#### Parameters
+
+|Type|Name|Schema|
+|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*|string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*|string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*|string|
+|**Header**|**X-TRN-ID**  <br>*optional*|string|
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|[AccessCaseResponse](#accesscaseresponse)|
+
+
+#### Produces
+
+* `application/json`
+
+
+#### Tags
+
+* case-iapi-rest-controller
+
+
+#### Example HTTP request
+
+##### Request path
+```
+/v1/accessCase
+```
+
+
+##### Request header
+```json
+"13485792783"
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```json
+{
+  "code" : 0,
+  "data" : {
+    "list" : [ {
+      "id" : "string",
+      "type" : "string"
+    } ],
+    "tenant" : "Monet+"
+  },
+  "message" : "string",
+  "status" : "string"
+}
+```
+
+</details>
 
 <a name="activateinstanceusingpost"></a>
 
@@ -44,28 +114,31 @@ POST /v1/activateInstance
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[ActivateInstanceRequest](#activateinstancerequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[ActivateInstanceRequest](#activateinstancerequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendActivateInstanceResponse](#jsendactivateinstanceresponse)|
+|**200**|OK|[ActivateInstanceResponse](#activateinstanceresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -83,16 +156,16 @@ POST /v1/activateInstance
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -103,10 +176,21 @@ POST /v1/activateInstance
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
-    "instanceInfo" : ""
-  }
+    "instanceInfo" : {
+      "activated" : "string",
+      "blocked" : "string",
+      "deactivated" : "string",
+      "instanceId" : "string",
+      "instanceName" : "string",
+      "lastAccess" : "string",
+      "state" : "string",
+      "validTo" : "string"
+    }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -125,28 +209,31 @@ POST /v1/activateMethod
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[ActivateMethodRequest](#activatemethodrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[ActivateMethodRequest](#activatemethodrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendActivateMethodResponse](#jsendactivatemethodresponse)|
+|**200**|OK|[ActivateMethodResponse](#activatemethodresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -164,7 +251,7 @@ POST /v1/activateMethod
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -175,7 +262,7 @@ POST /v1/activateMethod
     "algType" : 2
   },
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -186,10 +273,24 @@ POST /v1/activateMethod
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
-    "methodSpecific" : ""
-  }
+    "instanceInfo" : {
+      "activated" : "string",
+      "blocked" : "string",
+      "deactivated" : "string",
+      "instanceId" : "string",
+      "instanceName" : "string",
+      "lastAccess" : "string",
+      "state" : "string",
+      "validTo" : "string"
+    },
+    "methodSpecific" : {
+      "id" : "string"
+    }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -208,28 +309,31 @@ POST /v1/activationCode
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[GetActivationCodeRequest](#getactivationcoderequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[GetActivationCodeRequest](#getactivationcoderequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendGetActivationCodeResponse](#jsendgetactivationcoderesponse)|
+|**200**|OK|[GetActivationCodeResponse](#getactivationcoderesponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -247,14 +351,14 @@ POST /v1/activationCode
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -265,12 +369,14 @@ POST /v1/activationCode
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
     "code" : "240537",
     "qrData" : "UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==",
     "userId" : "cg2t1@monetplus.cz"
-  }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -289,28 +395,31 @@ POST /v1/blockInstance
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[BlockInstanceRequest](#blockinstancerequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[BlockInstanceRequest](#blockinstancerequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendBlockInstanceResponse](#jsendblockinstanceresponse)|
+|**200**|OK|[BlockInstanceResponse](#blockinstanceresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -328,16 +437,16 @@ POST /v1/blockInstance
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -348,8 +457,9 @@ POST /v1/blockInstance
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -368,28 +478,31 @@ POST /v1/blockMethod
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[BlockMethodRequest](#blockmethodrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[BlockMethodRequest](#blockmethodrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendBlockMethodResponse](#jsendblockmethodresponse)|
+|**200**|OK|[BlockMethodResponse](#blockmethodresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -407,7 +520,7 @@ POST /v1/blockMethod
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -415,7 +528,7 @@ POST /v1/blockMethod
 ```json
 {
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -426,8 +539,9 @@ POST /v1/blockMethod
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -446,28 +560,31 @@ POST /v1/cancelTransaction
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[CancelTransactionRequest](#canceltransactionrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[CancelTransactionRequest](#canceltransactionrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendCancelTransactionResponse](#jsendcanceltransactionresponse)|
+|**200**|OK|[CancelTransactionResponse](#canceltransactionresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -485,7 +602,7 @@ POST /v1/cancelTransaction
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -493,8 +610,9 @@ POST /v1/cancelTransaction
 ```json
 {
   "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
-  "muid" : "cg2t1",
-  "reason" : "SWAGGER test"
+  "muid" : "64728948",
+  "reason" : "SWAGGER test",
+  "tenant" : "Monet+"
 }
 ```
 
@@ -504,8 +622,9 @@ POST /v1/cancelTransaction
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -524,28 +643,31 @@ POST /v1/deactivateInstance
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[DeactivateInstanceRequest](#deactivateinstancerequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[DeactivateInstanceRequest](#deactivateinstancerequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendDeactivateInstanceResponse](#jsenddeactivateinstanceresponse)|
+|**200**|OK|[DeactivateInstanceResponse](#deactivateinstanceresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -563,16 +685,16 @@ POST /v1/deactivateInstance
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -583,8 +705,9 @@ POST /v1/deactivateInstance
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -603,28 +726,31 @@ POST /v1/deactivateMethod
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[DeactivateMethodRequest](#deactivatemethodrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[DeactivateMethodRequest](#deactivatemethodrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendDeactivateMethodResponse](#jsenddeactivatemethodresponse)|
+|**200**|OK|[DeactivateMethodResponse](#deactivatemethodresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -642,7 +768,7 @@ POST /v1/deactivateMethod
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -650,7 +776,7 @@ POST /v1/deactivateMethod
 ```json
 {
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "tenant" : "Monet+"
 }
 ```
@@ -661,8 +787,9 @@ POST /v1/deactivateMethod
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -681,28 +808,31 @@ POST /v1/initiateInstance
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[InitiateInstanceRequest](#initiateinstancerequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[InitiateInstanceRequest](#initiateinstancerequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendInitiateInstanceResponse](#jsendinitiateinstanceresponse)|
+|**200**|OK|[InitiateInstanceResponse](#initiateinstanceresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -720,18 +850,16 @@ POST /v1/initiateInstance
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "methodSpecific" : {
-    "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="
-  },
+  "methodSpecific" : "object",
   "methodType" : "PASSWORD",
-  "muid" : "cg2t1",
+  "muid" : "64728948",
   "name" : "Swagger instance test name",
   "tenant" : "Monet+",
   "validTo" : "2018-07-13T09:28:01Z"
@@ -744,10 +872,21 @@ POST /v1/initiateInstance
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
-    "instanceInfo" : ""
-  }
+    "instanceInfo" : {
+      "activated" : "string",
+      "blocked" : "string",
+      "deactivated" : "string",
+      "instanceId" : "string",
+      "instanceName" : "string",
+      "lastAccess" : "string",
+      "state" : "string",
+      "validTo" : "string"
+    }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -766,28 +905,31 @@ POST /v1/initiateTransaction
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[InitiateTransactionRequest](#initiatetransactionrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[InitiateTransactionRequest](#initiatetransactionrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendInitiateTransactionResponse](#jsendinitiatetransactionresponse)|
+|**200**|OK|[InitiateTransactionResponse](#initiatetransactionresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -805,7 +947,7 @@ POST /v1/initiateTransaction
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -814,7 +956,7 @@ POST /v1/initiateTransaction
 {
   "methodType" : "PASSWORD",
   "muid" : "cg2t1",
-  "notificationDestination" : "test destination",
+  "notificationDestination" : "IAM",
   "operationType" : "AUTHENTICATION",
   "processingOptions" : {
     "authorizationFlow" : "ONLINE_OFFLINE",
@@ -822,12 +964,27 @@ POST /v1/initiateTransaction
   },
   "tenant" : "Monet+",
   "transactionData" : {
-    "data" : "PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4=",
-    "locale" : "cs",
+    "data" : "U1RYMCVUUk5fSUQlJVRSTl9USU1FJVMwJENBU0VNb2JpbGUgdGVjaG5pY2FsIHRyYW5zYWN0aW9uJCo=",
+    "locale" : {
+      "country" : "string",
+      "displayCountry" : "string",
+      "displayLanguage" : "string",
+      "displayName" : "string",
+      "displayScript" : "string",
+      "displayVariant" : "string",
+      "extensionKeys" : [ { } ],
+      "iso3Country" : "string",
+      "iso3Language" : "string",
+      "language" : "string",
+      "script" : "string",
+      "unicodeLocaleAttributes" : [ "string" ],
+      "unicodeLocaleKeys" : [ "string" ],
+      "variant" : "string"
+    },
     "template" : "AUTHENTICATION"
   },
   "type" : "PIN",
-  "validity" : "2020-10-10T05:05:05.235Z"
+  "validity" : "2018-07-17T12:44:10.173Z"
 }
 ```
 
@@ -837,16 +994,18 @@ POST /v1/initiateTransaction
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
     "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
     "methodSpecific" : {
-      "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",
+      "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=",
       "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
       "algType" : 2,
       "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
     }
-  }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -865,28 +1024,31 @@ POST /v1/methodInfo
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[GetMethodInfoRequest](#getmethodinforequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[GetMethodInfoRequest](#getmethodinforequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendGetMethodInfoResponse](#jsendgetmethodinforesponse)|
+|**200**|OK|[GetMethodInfoResponse](#getmethodinforesponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -904,7 +1066,7 @@ POST /v1/methodInfo
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -923,25 +1085,27 @@ POST /v1/methodInfo
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
     "methodInfo" : [ {
       "methodType" : "PASSWORD",
       "state" : "ACTIVE",
       "activeInstances" : 1,
       "instances" : [ {
-        "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+        "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
         "state" : "ACTIVE",
         "instanceName" : "Swagger instance test name"
       }, {
-        "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",
+        "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2",
         "state" : "INITIATED",
-        "instanceName" : "Swagger instance test name 2"
+        "instanceName" : "Swagger instance test name_2"
       } ],
       "failedAttempts" : 0,
       "remainingAttempts" : 3
     } ]
-  }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -960,28 +1124,31 @@ POST /v1/methodParams
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[GetMethodParamsRequest](#getmethodparamsrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[GetMethodParamsRequest](#getmethodparamsrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendGetMethodParamsResponse](#jsendgetmethodparamsresponse)|
+|**200**|OK|[GetMethodParamsResponse](#getmethodparamsresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -999,7 +1166,7 @@ POST /v1/methodParams
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -1018,13 +1185,15 @@ POST /v1/methodParams
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
     "methodSpecific" : {
       "algType" : 2,
-      "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="
+      "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U="
     }
-  }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -1041,16 +1210,27 @@ GET /v1/ping
 ```
 
 
+#### Parameters
+
+|Type|Name|Schema|
+|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*|string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*|string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*|string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*|string|
+|**Header**|**X-TRN-ID**  <br>*optional*|string|
+
+
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[IdPortCaseResponse](#idportcaseresponse)|
+|**200**|OK|[IdportCaseResponse](#idportcaseresponse)|
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -1066,20 +1246,17 @@ GET /v1/ping
 ```
 
 
+##### Request header
+```json
+"13485792783"
+```
+
+
 #### Example HTTP response
 
 ##### Response 200
 ```json
-{
-  "result" : {
-    "code" : 0,
-    "errorSpecificData" : {
-      "data" : "object",
-      "wrapperName" : "string"
-    },
-    "message" : "string"
-  }
-}
+{ }
 ```
 
 </details>
@@ -1097,28 +1274,31 @@ POST /v1/setInstanceProperty
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[SetInstancePropertyRequest](#setinstancepropertyrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[SetInstancePropertyRequest](#setinstancepropertyrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendSetInstancePropertyResponse](#jsendsetinstancepropertyresponse)|
+|**200**|OK|[SetInstancePropertyResponse](#setinstancepropertyresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -1136,14 +1316,14 @@ POST /v1/setInstanceProperty
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
   "methodType" : "PASSWORD",
   "muid" : "cg2t1",
   "name" : "Swagger instance test name",
@@ -1158,8 +1338,9 @@ POST /v1/setInstanceProperty
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -1178,28 +1359,31 @@ POST /v1/transactionState
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[GetTransactionStateRequest](#gettransactionstaterequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[GetTransactionStateRequest](#gettransactionstaterequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendGetTransactionStateResponse](#jsendgettransactionstateresponse)|
+|**200**|OK|[GetTransactionStateResponse](#gettransactionstateresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -1217,7 +1401,7 @@ POST /v1/transactionState
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -1225,7 +1409,8 @@ POST /v1/transactionState
 ```json
 {
   "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
-  "muid" : "cg2t1"
+  "muid" : "cg2t1",
+  "tenant" : "Monet+"
 }
 ```
 
@@ -1235,11 +1420,13 @@ POST /v1/transactionState
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
-    "muid" : "string",
+    "muid" : "cg2t1",
     "state" : "INITIATED"
-  }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -1258,28 +1445,31 @@ POST /v1/unblockInstance
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[UnblockInstanceRequest](#unblockinstancerequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[UnblockInstanceRequest](#unblockinstancerequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendUnblockInstanceResponse](#jsendunblockinstanceresponse)|
+|**200**|OK|[UnblockInstanceResponse](#unblockinstanceresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -1297,14 +1487,14 @@ POST /v1/unblockInstance
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
 ##### Request body
 ```json
 {
-  "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",
+  "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
   "methodType" : "PASSWORD",
   "muid" : "cg2t1",
   "tenant" : "Monet+"
@@ -1317,8 +1507,9 @@ POST /v1/unblockInstance
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -1337,28 +1528,31 @@ POST /v1/unblockMethod
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[UnblockMethodRequest](#unblockmethodrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[UnblockMethodRequest](#unblockmethodrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendUnblockMethodResponse](#jsendunblockmethodresponse)|
+|**200**|OK|[UnblockMethodResponse](#unblockmethodresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -1376,7 +1570,7 @@ POST /v1/unblockMethod
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -1395,8 +1589,9 @@ POST /v1/unblockMethod
 ##### Response 200
 ```json
 {
-  "status" : "success",
-  "data" : { }
+  "code" : 0,
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -1415,28 +1610,31 @@ POST /v1/verifyTransaction
 
 #### Parameters
 
-|Type|Name|Description|Schema|Default|
-|---|---|---|---|---|
-|**Header**|**X-CHANNEL-ID**  <br>*optional*|X-CHANNEL-ID|string|`"1"`|
-|**Header**|**X-TRN-ID**  <br>*optional*|X-TRN-ID|string|`"2"`|
-|**Body**|**req**  <br>*required*|req|[VerifyTransactionRequest](#verifytransactionrequest)||
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Header**|**X-APP-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-CHANNEL-ID**  <br>*optional*||string|
+|**Header**|**X-FORWARDED-FOR**  <br>*optional*||string|
+|**Header**|**X-SSO-SESSION-ID**  <br>*optional*||string|
+|**Header**|**X-TRN-ID**  <br>*optional*||string|
+|**Body**|**req**  <br>*required*|req|[VerifyTransactionRequest](#verifytransactionrequest)|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|OK|[JSendVerifyTransactionResponse](#jsendverifytransactionresponse)|
+|**200**|OK|[VerifyTransactionResponse](#verifytransactionresponse)|
 
 
 #### Consumes
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Produces
 
-* `application/json;charset=UTF-8`
+* `application/json`
 
 
 #### Tags
@@ -1454,7 +1652,7 @@ POST /v1/verifyTransaction
 
 ##### Request header
 ```json
-"string"
+"13485792783"
 ```
 
 
@@ -1481,10 +1679,30 @@ POST /v1/verifyTransaction
 ##### Response 200
 ```json
 {
-  "status" : "success",
+  "code" : 0,
   "data" : {
-    "instanceInfo" : ""
-  }
+    "instanceInfo" : {
+      "activated" : "string",
+      "blocked" : "string",
+      "deactivated" : "string",
+      "instanceId" : "string",
+      "instanceName" : "string",
+      "lastAccess" : "string",
+      "state" : "string",
+      "validTo" : "string"
+    },
+    "method" : {
+      "activeInstances" : 0,
+      "blockedUntil" : "string",
+      "failedAttempts" : 0,
+      "instances" : [ "object" ],
+      "methodType" : "string",
+      "remainingAttempts" : 0,
+      "state" : "string"
+    }
+  },
+  "message" : "string",
+  "status" : "string"
 }
 ```
 
@@ -1497,12 +1715,32 @@ POST /v1/verifyTransaction
 <a name="definitions"></a>
 ## Definitions
 
+<a name="accesscaseresponse"></a>
+### AccessCaseResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[accesscaseresponse-data](#accesscaseresponse-data)"`|[AccessCaseResponse.Data](#accesscaseresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="accesscaseresponse-data"></a>
+### AccessCaseResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**list**  <br>*optional*|**Example** : `[ "[componentaccess](#componentaccess)" ]`|< [ComponentAccess](#componentaccess) > array|
+|**tenant**  <br>*required*|**Example** : `"Monet+"`|string|
+
+
 <a name="activateinstancerequest"></a>
 ### ActivateInstanceRequest
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**instanceId**  <br>*required*|**Example** : `"9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3"`|string|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
@@ -1513,7 +1751,18 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceInfo**  <br>*optional*|**Example** : `""`|string|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[activateinstanceresponse-data](#activateinstanceresponse-data)"`|[ActivateInstanceResponse.Data](#activateinstanceresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="activateinstanceresponse-data"></a>
+### ActivateInstanceResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*optional*|**Example** : `"[instanceinfo](#instanceinfo)"`|[InstanceInfo](#instanceinfo)|
 
 
 <a name="activatemethodrequest"></a>
@@ -1532,7 +1781,27 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodSpecific**  <br>*optional*|**Example** : `""`|string|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[activatemethodresponse-data](#activatemethodresponse-data)"`|[ActivateMethodResponse.Data](#activatemethodresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="activatemethodresponse-data"></a>
+### ActivateMethodResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*optional*|**Example** : `"[instanceinfo](#instanceinfo)"`|[InstanceInfo](#instanceinfo)|
+|**methodSpecific**  <br>*optional*|**Example** : `"[activationproperties](#activationproperties)"`|[ActivationProperties](#activationproperties)|
+
+
+<a name="activationproperties"></a>
+### ActivationProperties
+
+|Name|Description|Schema|
+|---|---|---|
+|**id**  <br>*optional*|**Example** : `"string"`|string|
 
 
 <a name="blockinstancerequest"></a>
@@ -1540,7 +1809,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**instanceId**  <br>*required*|**Example** : `"9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3"`|string|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
@@ -1548,7 +1817,12 @@ POST /v1/verifyTransaction
 
 <a name="blockinstanceresponse"></a>
 ### BlockInstanceResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="blockmethodrequest"></a>
@@ -1563,7 +1837,12 @@ POST /v1/verifyTransaction
 
 <a name="blockmethodresponse"></a>
 ### BlockMethodResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="canceltransactionrequest"></a>
@@ -1574,11 +1853,17 @@ POST /v1/verifyTransaction
 |**caseId**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
 |**muid**  <br>*optional*|it is empty for the case of an anonymous transaction  <br>**Example** : `"cg2t1"`|string|
 |**reason**  <br>*optional*|**Example** : `"SWAGGER test"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
 
 <a name="canceltransactionresponse"></a>
 ### CancelTransactionResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="chap"></a>
@@ -1592,12 +1877,26 @@ POST /v1/verifyTransaction
 |**username**  <br>*required*|**Example** : `"cg2t1"`|string|
 
 
+<a name="character"></a>
+### Character
+*Type* : object
+
+
+<a name="componentaccess"></a>
+### ComponentAccess
+
+|Name|Description|Schema|
+|---|---|---|
+|**id**  <br>*required*|**Example** : `"string"`|string|
+|**type**  <br>*required*|**Example** : `"string"`|string|
+
+
 <a name="deactivateinstancerequest"></a>
 ### DeactivateInstanceRequest
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**instanceId**  <br>*required*|**Example** : `"9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3"`|string|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
@@ -1605,7 +1904,12 @@ POST /v1/verifyTransaction
 
 <a name="deactivateinstanceresponse"></a>
 ### DeactivateInstanceResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="deactivatemethodrequest"></a>
@@ -1620,16 +1924,12 @@ POST /v1/verifyTransaction
 
 <a name="deactivatemethodresponse"></a>
 ### DeactivateMethodResponse
-*Type* : object
-
-
-<a name="errordata"></a>
-### ErrorData
 
 |Name|Description|Schema|
 |---|---|---|
-|**data**  <br>*optional*|**Example** : `"object"`|object|
-|**wrapperName**  <br>*optional*|**Example** : `"string"`|string|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="getactivationcoderequest"></a>
@@ -1643,6 +1943,17 @@ POST /v1/verifyTransaction
 
 <a name="getactivationcoderesponse"></a>
 ### GetActivationCodeResponse
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[getactivationcoderesponse-data](#getactivationcoderesponse-data)"`|[GetActivationCodeResponse.Data](#getactivationcoderesponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="getactivationcoderesponse-data"></a>
+### GetActivationCodeResponse.Data
 
 |Name|Description|Schema|
 |---|---|---|
@@ -1666,7 +1977,18 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodInfo**  <br>*optional*|**Example** : `[ {<br>  "methodType" : "PASSWORD",<br>  "state" : "ACTIVE",<br>  "activeInstances" : 1,<br>  "instances" : [ {<br>    "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa",<br>    "state" : "ACTIVE",<br>    "instanceName" : "Swagger instance test name"<br>  }, {<br>    "instanceId" : "PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb",<br>    "state" : "INITIATED",<br>    "instanceName" : "Swagger instance test name 2"<br>  } ],<br>  "failedAttempts" : 0,<br>  "remainingAttempts" : 3<br>} ]`|< [MethodInfo](#methodinfo) > array|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[getmethodinforesponse-data](#getmethodinforesponse-data)"`|[GetMethodInfoResponse.Data](#getmethodinforesponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="getmethodinforesponse-data"></a>
+### GetMethodInfoResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodInfo**  <br>*optional*|**Example** : `[ {<br>  "methodType" : "PASSWORD",<br>  "state" : "ACTIVE",<br>  "activeInstances" : 1,<br>  "instances" : [ {<br>    "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",<br>    "state" : "ACTIVE",<br>    "instanceName" : "Swagger instance test name"<br>  }, {<br>    "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2",<br>    "state" : "INITIATED",<br>    "instanceName" : "Swagger instance test name_2"<br>  } ],<br>  "failedAttempts" : 0,<br>  "remainingAttempts" : 3<br>} ]`|< [MethodInfo](#methodinfo) > array|
 
 
 <a name="getmethodparamsrequest"></a>
@@ -1684,7 +2006,18 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "algType" : 2,<br>  "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY="<br>}`|object|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[getmethodparamsresponse-data](#getmethodparamsresponse-data)"`|[GetMethodParamsResponse.Data](#getmethodparamsresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="getmethodparamsresponse-data"></a>
+### GetMethodParamsResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "algType" : 2,<br>  "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U="<br>}`|object|
 
 
 <a name="gettransactionstaterequest"></a>
@@ -1694,6 +2027,7 @@ POST /v1/verifyTransaction
 |---|---|---|
 |**caseId**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
 |**muid**  <br>*optional*|it is empty for the case of an anonymous transaction  <br>**Example** : `"cg2t1"`|string|
+|**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 
 
 <a name="gettransactionstateresponse"></a>
@@ -1701,16 +2035,24 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**muid**  <br>*optional*|**Example** : `"string"`|string|
-|**state**  <br>*optional*|**Example** : `"INITIATED"`|enum (INITIATED, LOADED, EXPIRED, AUTHORIZED, FAILED, CANCELED)|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[gettransactionstateresponse-data](#gettransactionstateresponse-data)"`|[GetTransactionStateResponse.Data](#gettransactionstateresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
-<a name="idportcaseresponse"></a>
-### IdPortCaseResponse
+<a name="gettransactionstateresponse-data"></a>
+### GetTransactionStateResponse.Data
 
 |Name|Description|Schema|
 |---|---|---|
-|**result**  <br>*optional*|**Example** : `"[result](#result)"`|[Result](#result)|
+|**muid**  <br>*optional*|**Example** : `"cg2t1"`|string|
+|**state**  <br>*required*|**Example** : `"INITIATED"`|enum (INITIATED, LOADED, EXPIRED, AUTHORIZED, FAILED, CANCELED)|
+
+
+<a name="idportcaseresponse"></a>
+### IdportCaseResponse
+*Type* : object
 
 
 <a name="initiateinstancerequest"></a>
@@ -1718,7 +2060,7 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**methodSpecific**  <br>*optional*|depends on MethodType  <br>**Example** : `{<br>  "value" : "BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM="<br>}`|object|
+|**methodSpecific**  <br>*optional*|depends on MethodType  <br>**Example** : `"object"`|object|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**name**  <br>*optional*|**Example** : `"Swagger instance test name"`|string|
@@ -1731,7 +2073,18 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceInfo**  <br>*optional*|**Example** : `""`|string|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[initiateinstanceresponse-data](#initiateinstanceresponse-data)"`|[InitiateInstanceResponse.Data](#initiateinstanceresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="initiateinstanceresponse-data"></a>
+### InitiateInstanceResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*required*|**Example** : `"[instanceinfo](#instanceinfo)"`|[InstanceInfo](#instanceinfo)|
 
 
 <a name="initiatetransactionrequest"></a>
@@ -1740,14 +2093,14 @@ POST /v1/verifyTransaction
 |Name|Description|Schema|
 |---|---|---|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, SMS, CM)|
-|**muid**  <br>*optional*|the anonymous transaction is established if MUID is missing  <br>**Example** : `"cg2t1"`|string|
-|**notificationDestination**  <br>*optional*|**Example** : `"test destination"`|string|
+|**muid**  <br>*optional*|it is empty for the case of an anonymous transaction  <br>**Example** : `"cg2t1"`|string|
+|**notificationDestination**  <br>*optional*|**Example** : `"IAM"`|string|
 |**operationType**  <br>*optional*|**Example** : `"AUTHENTICATION"`|enum (AUTHENTICATION, AUTHORIZATION)|
 |**processingOptions**  <br>*optional*|**Example** : `"[processingoptions](#processingoptions)"`|[ProcessingOptions](#processingoptions)|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
 |**transactionData**  <br>*optional*|**Example** : `"[transactiondata](#transactiondata)"`|[TransactionData](#transactiondata)|
-|**type**  <br>*optional*|for CM only  <br>**Example** : `"PIN"`|enum (PIN, NO_PIN, ALT_SECRET, INFORMATION_MESSAGE)|
-|**validity**  <br>*optional*|use the appropriate timestamp  <br>**Example** : `"2020-10-10T05:05:05.235Z"`|string (date-time)|
+|**type**  <br>*optional*|**Example** : `"PIN"`|enum (PIN, NO_PIN, INFORMATION_MESSAGE, ALT_SECRET_ACTIVATION)|
+|**validity**  <br>*optional*|use the appropriate timestamp  <br>**Example** : `"2018-07-17T12:44:10.173Z"`|string (date-time)|
 
 
 <a name="initiatetransactionresponse"></a>
@@ -1755,161 +2108,55 @@ POST /v1/verifyTransaction
 
 |Name|Description|Schema|
 |---|---|---|
-|**caseId**  <br>*optional*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
-|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "salt" : "5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=",<br>  "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",<br>  "algType" : 2,<br>  "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"<br>}`|object|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[initiatetransactionresponse-data](#initiatetransactionresponse-data)"`|[InitiateTransactionResponse.Data](#initiatetransactionresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
-<a name="jsendactivateinstanceresponse"></a>
-### JSendActivateInstanceResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[activateinstanceresponse](#activateinstanceresponse)"`|[ActivateInstanceResponse](#activateinstanceresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendactivatemethodresponse"></a>
-### JSendActivateMethodResponse
+<a name="initiatetransactionresponse-data"></a>
+### InitiateTransactionResponse.Data
 
 |Name|Description|Schema|
 |---|---|---|
-|**data**  <br>*optional*|**Example** : `"[activatemethodresponse](#activatemethodresponse)"`|[ActivateMethodResponse](#activatemethodresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
+|**caseId**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf"`|string (byte)|
+|**methodSpecific**  <br>*optional*|**Example** : `{<br>  "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=",<br>  "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",<br>  "algType" : 2,<br>  "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"<br>}`|object|
 
 
-<a name="jsendblockinstanceresponse"></a>
-### JSendBlockInstanceResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[blockinstanceresponse](#blockinstanceresponse)"`|[BlockInstanceResponse](#blockinstanceresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendblockmethodresponse"></a>
-### JSendBlockMethodResponse
+<a name="instanceinfo"></a>
+### InstanceInfo
 
 |Name|Description|Schema|
 |---|---|---|
-|**data**  <br>*optional*|**Example** : `"[blockmethodresponse](#blockmethodresponse)"`|[BlockMethodResponse](#blockmethodresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
+|**activated**  <br>*optional*|**Example** : `"string"`|string (date-time)|
+|**blocked**  <br>*optional*|**Example** : `"string"`|string (date-time)|
+|**deactivated**  <br>*optional*|**Example** : `"string"`|string (date-time)|
+|**instanceId**  <br>*optional*|**Example** : `"string"`|string|
+|**instanceName**  <br>*optional*|**Example** : `"string"`|string|
+|**lastAccess**  <br>*optional*|**Example** : `"string"`|string (date-time)|
+|**state**  <br>*optional*|**Example** : `"string"`|enum (ACTIVE, BLOCKED_MAN, DEACTIVATED, EXPIRED, INITIATED)|
+|**validTo**  <br>*optional*|**Example** : `"string"`|string (date-time)|
 
 
-<a name="jsendcanceltransactionresponse"></a>
-### JSendCancelTransactionResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[canceltransactionresponse](#canceltransactionresponse)"`|[CancelTransactionResponse](#canceltransactionresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsenddeactivateinstanceresponse"></a>
-### JSendDeactivateInstanceResponse
+<a name="locale"></a>
+### Locale
 
 |Name|Description|Schema|
 |---|---|---|
-|**data**  <br>*optional*|**Example** : `"[deactivateinstanceresponse](#deactivateinstanceresponse)"`|[DeactivateInstanceResponse](#deactivateinstanceresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsenddeactivatemethodresponse"></a>
-### JSendDeactivateMethodResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[deactivatemethodresponse](#deactivatemethodresponse)"`|[DeactivateMethodResponse](#deactivatemethodresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendgetactivationcoderesponse"></a>
-### JSendGetActivationCodeResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[getactivationcoderesponse](#getactivationcoderesponse)"`|[GetActivationCodeResponse](#getactivationcoderesponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendgetmethodinforesponse"></a>
-### JSendGetMethodInfoResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[getmethodinforesponse](#getmethodinforesponse)"`|[GetMethodInfoResponse](#getmethodinforesponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendgetmethodparamsresponse"></a>
-### JSendGetMethodParamsResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[getmethodparamsresponse](#getmethodparamsresponse)"`|[GetMethodParamsResponse](#getmethodparamsresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendgettransactionstateresponse"></a>
-### JSendGetTransactionStateResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[gettransactionstateresponse](#gettransactionstateresponse)"`|[GetTransactionStateResponse](#gettransactionstateresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendinitiateinstanceresponse"></a>
-### JSendInitiateInstanceResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[initiateinstanceresponse](#initiateinstanceresponse)"`|[InitiateInstanceResponse](#initiateinstanceresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendinitiatetransactionresponse"></a>
-### JSendInitiateTransactionResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[initiatetransactionresponse](#initiatetransactionresponse)"`|[InitiateTransactionResponse](#initiatetransactionresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendsetinstancepropertyresponse"></a>
-### JSendSetInstancePropertyResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[setinstancepropertyresponse](#setinstancepropertyresponse)"`|[SetInstancePropertyResponse](#setinstancepropertyresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendunblockinstanceresponse"></a>
-### JSendUnblockInstanceResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[unblockinstanceresponse](#unblockinstanceresponse)"`|[UnblockInstanceResponse](#unblockinstanceresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendunblockmethodresponse"></a>
-### JSendUnblockMethodResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[unblockmethodresponse](#unblockmethodresponse)"`|[UnblockMethodResponse](#unblockmethodresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
-
-
-<a name="jsendverifytransactionresponse"></a>
-### JSendVerifyTransactionResponse
-
-|Name|Description|Schema|
-|---|---|---|
-|**data**  <br>*optional*|**Example** : `"[verifytransactionresponse](#verifytransactionresponse)"`|[VerifyTransactionResponse](#verifytransactionresponse)|
-|**status**  <br>*optional*|**Example** : `"success"`|string|
+|**country**  <br>*optional*|**Example** : `"string"`|string|
+|**displayCountry**  <br>*optional*|**Example** : `"string"`|string|
+|**displayLanguage**  <br>*optional*|**Example** : `"string"`|string|
+|**displayName**  <br>*optional*|**Example** : `"string"`|string|
+|**displayScript**  <br>*optional*|**Example** : `"string"`|string|
+|**displayVariant**  <br>*optional*|**Example** : `"string"`|string|
+|**extensionKeys**  <br>*optional*|**Example** : `[ "[character](#character)" ]`|< [Character](#character) > array|
+|**iso3Country**  <br>*optional*|**Example** : `"string"`|string|
+|**iso3Language**  <br>*optional*|**Example** : `"string"`|string|
+|**language**  <br>*optional*|**Example** : `"string"`|string|
+|**script**  <br>*optional*|**Example** : `"string"`|string|
+|**unicodeLocaleAttributes**  <br>*optional*|**Example** : `[ "string" ]`|< string > array|
+|**unicodeLocaleKeys**  <br>*optional*|**Example** : `[ "string" ]`|< string > array|
+|**variant**  <br>*optional*|**Example** : `"string"`|string|
 
 
 <a name="methodinfo"></a>
@@ -1935,22 +2182,12 @@ POST /v1/verifyTransaction
 |**offlineChallenge**  <br>*optional*|**Example** : `"QR"`|enum (QR, NONE, QR_NONE)|
 
 
-<a name="result"></a>
-### Result
-
-|Name|Description|Schema|
-|---|---|---|
-|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
-|**errorSpecificData**  <br>*optional*|**Example** : `"[errordata](#errordata)"`|[ErrorData](#errordata)|
-|**message**  <br>*optional*|**Example** : `"string"`|string|
-
-
 <a name="setinstancepropertyrequest"></a>
 ### SetInstancePropertyRequest
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**instanceId**  <br>*required*|**Example** : `"9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3"`|string|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**name**  <br>*optional*|**Example** : `"Swagger instance test name"`|string|
@@ -1960,18 +2197,21 @@ POST /v1/verifyTransaction
 
 <a name="setinstancepropertyresponse"></a>
 ### SetInstancePropertyResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="transactiondata"></a>
 ### TransactionData
-it depends on methodType (for SMS and CM is required, for PWD isn't
-
 
 |Name|Description|Schema|
 |---|---|---|
-|**data**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4="`|string (byte)|
-|**locale**  <br>*required*|ISO 639-1  <br>**Example** : `"cs"`|string|
+|**data**  <br>*required*|**Pattern** : `"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==\|[A-Za-z0-9+/]{3}=)?$"`  <br>**Example** : `"U1RYMCVUUk5fSUQlJVRSTl9USU1FJVMwJENBU0VNb2JpbGUgdGVjaG5pY2FsIHRyYW5zYWN0aW9uJCo="`|string (byte)|
+|**locale**  <br>*required*|ISO 639-1  <br>**Example** : `"[locale](#locale)"`|[Locale](#locale)|
 |**template**  <br>*required*|**Example** : `"AUTHENTICATION"`|string|
 
 
@@ -1980,7 +2220,7 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceId**  <br>*required*|**Example** : `"PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa"`|string|
+|**instanceId**  <br>*required*|**Example** : `"9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3"`|string|
 |**methodType**  <br>*required*|**Example** : `"PASSWORD"`|enum (PASSWORD, ACTIVATION_CODE, SMS, CM, SPNEGO, TLS_CLIENT)|
 |**muid**  <br>*required*|**Example** : `"cg2t1"`|string|
 |**tenant**  <br>*optional*|**Example** : `"Monet+"`|string|
@@ -1988,7 +2228,12 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 
 <a name="unblockinstanceresponse"></a>
 ### UnblockInstanceResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="unblockmethodrequest"></a>
@@ -2003,7 +2248,12 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 
 <a name="unblockmethodresponse"></a>
 ### UnblockMethodResponse
-*Type* : object
+
+|Name|Description|Schema|
+|---|---|---|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
 
 
 <a name="verifytransactionrequest"></a>
@@ -2024,7 +2274,19 @@ it depends on methodType (for SMS and CM is required, for PWD isn't
 
 |Name|Description|Schema|
 |---|---|---|
-|**instanceInfo**  <br>*optional*|**Example** : `""`|string|
+|**code**  <br>*optional*|**Example** : `0`|integer (int32)|
+|**data**  <br>*optional*|**Example** : `"[verifytransactionresponse-data](#verifytransactionresponse-data)"`|[VerifyTransactionResponse.Data](#verifytransactionresponse-data)|
+|**message**  <br>*optional*|**Example** : `"string"`|string|
+|**status**  <br>*optional*|**Example** : `"string"`|enum (success, fail, error)|
+
+
+<a name="verifytransactionresponse-data"></a>
+### VerifyTransactionResponse.Data
+
+|Name|Description|Schema|
+|---|---|---|
+|**instanceInfo**  <br>*optional*|**Example** : `"[instanceinfo](#instanceinfo)"`|[InstanceInfo](#instanceinfo)|
+|**method**  <br>*optional*|**Example** : `"[methodinfo](#methodinfo)"`|[MethodInfo](#methodinfo)|
 
 
 

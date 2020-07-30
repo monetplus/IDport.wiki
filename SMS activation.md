@@ -8,18 +8,18 @@ This flow describes how to activate SMS method.
 * the SMS method must be activated at first
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/activateMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/activateMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "SMS"
 }
@@ -27,8 +27,8 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "status": "success",
   "data": {
     "instanceInfo": {
-      "@type": "cz.monetplus.idport.model.InstanceInfo",
-      "instanceId": "SMS:cg2t1:3d67e42c-8227-4be1-b441-77a0af3d0fc9",
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "SMS:482e2ae1-b1e3-4377-a5d8-c887d4094a91:cg2t1",
       "state": "ACTIVE"
     }
   }
@@ -41,27 +41,27 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   * `validTo` - change default instance expiration date and time in UTC format
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `name` | instance friendly name |  true |  Swagger instance test name |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `instanceId` | instance identifier |  true |  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `name` | instance friendly name |  false |  Swagger instance test name |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/setInstanceProperty`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/setInstanceProperty
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "SMS",
-  "name": "JMTest - 2020-01-13 11-23-05.386",
-  "instanceId": "SMS:cg2t1:3d67e42c-8227-4be1-b441-77a0af3d0fc9"
+  "name": "JMTest - 2020-07-29 08-23-44.357",
+  "instanceId": "SMS:482e2ae1-b1e3-4377-a5d8-c887d4094a91:cg2t1"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```

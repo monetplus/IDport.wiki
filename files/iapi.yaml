@@ -1,18 +1,56 @@
 swagger: '2.0'
 info:
-  description: This is a specification of APIs of IDPort version IAPI.
-  version: '1.0'
+  version: 1.3.0-M32
   title: Product IAPI APIs v1
-  contact: {}
-  license:
-    name: '© Monet+, a.s.'
-    url: 'https://idport.cz/'
+  contact:
+    name: Monet+
+    url: 'http://www.monetplus.cz'
 host: '${BASE_URL}'
 basePath: /case-iapi
 tags:
   - name: case-iapi-rest-controller
     description: IAPI Rest Controller for CASE
 paths:
+  /v1/accessCase:
+    get:
+      tags:
+        - case-iapi-rest-controller
+      summary: accessCase
+      operationId: accessCaseUsingGET
+      produces:
+        - application/json
+      parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
+        - name: X-CHANNEL-ID
+          in: header
+          required: false
+          type: string
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
+        - name: X-TRN-ID
+          in: header
+          required: false
+          type: string
+          x-example: '13485792783'
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/AccessCaseResponse'
+      deprecated: false
   /v1/activateInstance:
     post:
       tags:
@@ -20,22 +58,35 @@ paths:
       summary: activateInstance
       operationId: activateInstanceUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -46,7 +97,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendActivateInstanceResponse'
+            $ref: '#/definitions/ActivateInstanceResponse'
+      deprecated: false
   /v1/activateMethod:
     post:
       tags:
@@ -54,22 +106,35 @@ paths:
       summary: activateMethod
       operationId: activateMethodUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -80,7 +145,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendActivateMethodResponse'
+            $ref: '#/definitions/ActivateMethodResponse'
+      deprecated: false
   /v1/activationCode:
     post:
       tags:
@@ -88,22 +154,35 @@ paths:
       summary: getActivationCode
       operationId: getActivationCodeUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -114,7 +193,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendGetActivationCodeResponse'
+            $ref: '#/definitions/GetActivationCodeResponse'
+      deprecated: false
   /v1/blockInstance:
     post:
       tags:
@@ -122,22 +202,35 @@ paths:
       summary: blockInstance
       operationId: blockInstanceUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -148,7 +241,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendBlockInstanceResponse'
+            $ref: '#/definitions/BlockInstanceResponse'
+      deprecated: false
   /v1/blockMethod:
     post:
       tags:
@@ -156,22 +250,35 @@ paths:
       summary: blockMethod
       operationId: blockMethodUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -182,7 +289,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendBlockMethodResponse'
+            $ref: '#/definitions/BlockMethodResponse'
+      deprecated: false
   /v1/cancelTransaction:
     post:
       tags:
@@ -190,22 +298,35 @@ paths:
       summary: cancelTransaction
       operationId: cancelTransactionUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -216,7 +337,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendCancelTransactionResponse'
+            $ref: '#/definitions/CancelTransactionResponse'
+      deprecated: false
   /v1/deactivateInstance:
     post:
       tags:
@@ -224,22 +346,35 @@ paths:
       summary: deactivateInstance
       operationId: deactivateInstanceUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -250,7 +385,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendDeactivateInstanceResponse'
+            $ref: '#/definitions/DeactivateInstanceResponse'
+      deprecated: false
   /v1/deactivateMethod:
     post:
       tags:
@@ -258,22 +394,35 @@ paths:
       summary: deactivateMethod
       operationId: deactivateMethodUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -284,7 +433,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendDeactivateMethodResponse'
+            $ref: '#/definitions/DeactivateMethodResponse'
+      deprecated: false
   /v1/initiateInstance:
     post:
       tags:
@@ -292,22 +442,35 @@ paths:
       summary: initiateInstance
       operationId: initiateInstanceUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -318,7 +481,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendInitiateInstanceResponse'
+            $ref: '#/definitions/InitiateInstanceResponse'
+      deprecated: false
   /v1/initiateTransaction:
     post:
       tags:
@@ -326,22 +490,35 @@ paths:
       summary: initiateTransaction
       operationId: initiateTransactionUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -352,7 +529,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendInitiateTransactionResponse'
+            $ref: '#/definitions/InitiateTransactionResponse'
+      deprecated: false
   /v1/methodInfo:
     post:
       tags:
@@ -360,22 +538,35 @@ paths:
       summary: getMethodInfo
       operationId: getMethodInfoUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -386,7 +577,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendGetMethodInfoResponse'
+            $ref: '#/definitions/GetMethodInfoResponse'
+      deprecated: false
   /v1/methodParams:
     post:
       tags:
@@ -394,22 +586,35 @@ paths:
       summary: getMethodParams
       operationId: getMethodParamsUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -420,7 +625,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendGetMethodParamsResponse'
+            $ref: '#/definitions/GetMethodParamsResponse'
+      deprecated: false
   /v1/ping:
     get:
       tags:
@@ -428,12 +634,39 @@ paths:
       summary: ping
       operationId: pingUsingGET
       produces:
-        - application/json;charset=UTF-8
+        - application/json
+      parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
+        - name: X-CHANNEL-ID
+          in: header
+          required: false
+          type: string
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
+        - name: X-TRN-ID
+          in: header
+          required: false
+          type: string
+          x-example: '13485792783'
       responses:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/IdPortCaseResponse'
+            $ref: '#/definitions/IdportCaseResponse'
+      deprecated: false
   /v1/setInstanceProperty:
     post:
       tags:
@@ -441,22 +674,35 @@ paths:
       summary: setInstanceProperty
       operationId: setInstancePropertyUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -467,7 +713,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendSetInstancePropertyResponse'
+            $ref: '#/definitions/SetInstancePropertyResponse'
+      deprecated: false
   /v1/transactionState:
     post:
       tags:
@@ -475,22 +722,35 @@ paths:
       summary: getTransactionState
       operationId: getTransactionStateUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -501,7 +761,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendGetTransactionStateResponse'
+            $ref: '#/definitions/GetTransactionStateResponse'
+      deprecated: false
   /v1/unblockInstance:
     post:
       tags:
@@ -509,22 +770,35 @@ paths:
       summary: unblockInstance
       operationId: unblockInstanceUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -535,7 +809,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendUnblockInstanceResponse'
+            $ref: '#/definitions/UnblockInstanceResponse'
+      deprecated: false
   /v1/unblockMethod:
     post:
       tags:
@@ -543,22 +818,35 @@ paths:
       summary: unblockMethod
       operationId: unblockMethodUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -569,7 +857,8 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendUnblockMethodResponse'
+            $ref: '#/definitions/UnblockMethodResponse'
+      deprecated: false
   /v1/verifyTransaction:
     post:
       tags:
@@ -577,22 +866,35 @@ paths:
       summary: verifyTransaction
       operationId: verifyTransactionUsingPOST
       consumes:
-        - application/json;charset=UTF-8
+        - application/json
       produces:
-        - application/json;charset=UTF-8
+        - application/json
       parameters:
+        - name: X-APP-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 39b7a487-72e4-4b17-a653-05efb8a4376a
         - name: X-CHANNEL-ID
           in: header
-          description: X-CHANNEL-ID
           required: false
           type: string
-          default: '1'
+          x-example: '1'
+        - name: X-FORWARDED-FOR
+          in: header
+          required: false
+          type: string
+          x-example: 127.0.0.1
+        - name: X-SSO-SESSION-ID
+          in: header
+          required: false
+          type: string
+          x-example: 3f6d441c-7e3c-4f6b-b64e-22d43518179f
         - name: X-TRN-ID
           in: header
-          description: X-TRN-ID
           required: false
           type: string
-          default: '2'
+          x-example: '13485792783'
         - in: body
           name: req
           description: req
@@ -603,8 +905,68 @@ paths:
         '200':
           description: OK
           schema:
-            $ref: '#/definitions/JSendVerifyTransactionResponse'
+            $ref: '#/definitions/VerifyTransactionResponse'
+      deprecated: false
 definitions:
+  AccessCaseResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        required:
+          - tenant
+        properties:
+          list:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - type
+              properties:
+                id:
+                  type: string
+                type:
+                  type: string
+              title: ComponentAccess
+          tenant:
+            type: string
+            example: Monet+
+        title: AccessCaseResponse.Data
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: AccessCaseResponse
+  AccessCaseResponse.Data:
+    type: object
+    required:
+      - tenant
+    properties:
+      list:
+        type: array
+        items:
+          type: object
+          required:
+            - id
+            - type
+          properties:
+            id:
+              type: string
+            type:
+              type: string
+          title: ComponentAccess
+      tenant:
+        type: string
+        example: Monet+
+    title: AccessCaseResponse.Data
   ActivateInstanceRequest:
     type: object
     required:
@@ -614,37 +976,59 @@ definitions:
     properties:
       instanceId:
         type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
+        example: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: ActivateInstanceRequest
   ActivateInstanceResponse:
     type: object
     properties:
-      instanceInfo:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        properties:
+          instanceInfo:
+            example:
+              instanceId: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+              state: ACTIVE
+              instanceName: Swagger instance test name
+            $ref: '#/definitions/InstanceInfo'
+        title: ActivateInstanceResponse.Data
+      message:
         type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: ActivateInstanceResponse
+  ActivateInstanceResponse.Data:
+    type: object
+    properties:
+      instanceInfo:
         example:
-          instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
+          instanceId: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
           state: ACTIVE
           instanceName: Swagger instance test name
-        allowEmptyValue: false
-    title: ActivateInstanceResponse
+        $ref: '#/definitions/InstanceInfo'
+    title: ActivateInstanceResponse.Data
   ActivateMethodRequest:
     type: object
     required:
@@ -655,35 +1039,124 @@ definitions:
         type: object
         example:
           algType: 2
-        allowEmptyValue: true
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: ActivateMethodRequest
   ActivateMethodResponse:
     type: object
     properties:
-      methodSpecific:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        properties:
+          instanceInfo:
+            type: object
+            properties:
+              activated:
+                type: string
+                format: date-time
+              blocked:
+                type: string
+                format: date-time
+              deactivated:
+                type: string
+                format: date-time
+              instanceId:
+                type: string
+              instanceName:
+                type: string
+              lastAccess:
+                type: string
+                format: date-time
+              state:
+                type: string
+                enum:
+                  - ACTIVE
+                  - BLOCKED_MAN
+                  - DEACTIVATED
+                  - EXPIRED
+                  - INITIATED
+              validTo:
+                type: string
+                format: date-time
+            title: InstanceInfo
+          methodSpecific:
+            example:
+              algType: 2
+              salt: ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=
+            $ref: '#/definitions/ActivationProperties'
+        title: ActivateMethodResponse.Data
+      message:
         type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: ActivateMethodResponse
+  ActivateMethodResponse.Data:
+    type: object
+    properties:
+      instanceInfo:
+        type: object
+        properties:
+          activated:
+            type: string
+            format: date-time
+          blocked:
+            type: string
+            format: date-time
+          deactivated:
+            type: string
+            format: date-time
+          instanceId:
+            type: string
+          instanceName:
+            type: string
+          lastAccess:
+            type: string
+            format: date-time
+          state:
+            type: string
+            enum:
+              - ACTIVE
+              - BLOCKED_MAN
+              - DEACTIVATED
+              - EXPIRED
+              - INITIATED
+          validTo:
+            type: string
+            format: date-time
+        title: InstanceInfo
+      methodSpecific:
         example:
           algType: 2
-          salt: 5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=
-        allowEmptyValue: false
-    title: ActivateMethodResponse
+          salt: ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=
+        $ref: '#/definitions/ActivationProperties'
+    title: ActivateMethodResponse.Data
+  ActivationProperties:
+    type: object
+    properties:
+      id:
+        type: string
+    title: ActivationProperties
   BlockInstanceRequest:
     type: object
     required:
@@ -693,28 +1166,38 @@ definitions:
     properties:
       instanceId:
         type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
+        example: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: BlockInstanceRequest
   BlockInstanceResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: BlockInstanceResponse
   BlockMethodRequest:
     type: object
@@ -725,23 +1208,34 @@ definitions:
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: BlockMethodRequest
   BlockMethodResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: BlockMethodResponse
   CancelTransactionRequest:
     type: object
@@ -753,19 +1247,31 @@ definitions:
         format: byte
         example: >-
           41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        allowEmptyValue: false
       muid:
         type: string
         example: cg2t1
         description: it is empty for the case of an anonymous transaction
-        allowEmptyValue: true
       reason:
         type: string
         example: SWAGGER test
-        allowEmptyValue: true
+      tenant:
+        type: string
+        example: Monet+
     title: CancelTransactionRequest
   CancelTransactionResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: CancelTransactionResponse
   Chap:
     type: object
@@ -779,22 +1285,32 @@ definitions:
         type: integer
         format: int64
         example: 1
-        allowEmptyValue: false
       challenge:
         type: string
         format: byte
         example: MzM5MjA1
-        allowEmptyValue: false
       response:
         type: string
         format: byte
         example: MzM5MjA1
-        allowEmptyValue: false
       username:
         type: string
         example: cg2t1
-        allowEmptyValue: false
     title: Chap
+  Character:
+    type: object
+    title: Character
+  ComponentAccess:
+    type: object
+    required:
+      - id
+      - type
+    properties:
+      id:
+        type: string
+      type:
+        type: string
+    title: ComponentAccess
   DeactivateInstanceRequest:
     type: object
     required:
@@ -804,28 +1320,38 @@ definitions:
     properties:
       instanceId:
         type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
+        example: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: DeactivateInstanceRequest
   DeactivateInstanceResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: DeactivateInstanceResponse
   DeactivateMethodRequest:
     type: object
@@ -836,70 +1362,90 @@ definitions:
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: DeactivateMethodRequest
   DeactivateMethodResponse:
     type: object
-    title: DeactivateMethodResponse
-  ErrorData:
-    type: object
     properties:
-      data:
-        type: object
-      wrapperName:
+      code:
+        type: integer
+        format: int32
+      message:
         type: string
-    title: ErrorData
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: DeactivateMethodResponse
   GetActivationCodeRequest:
     type: object
     required:
       - muid
     properties:
-      activationType:
-        type: string
-        example: FULL
-        allowEmptyValue: true
-        enum:
-          - FULL
-          - CONFIRM
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: GetActivationCodeRequest
   GetActivationCodeResponse:
     type: object
     properties:
       code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        properties:
+          code:
+            type: string
+            example: 240537
+          qrData:
+            type: string
+            format: byte
+            example: UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==
+          userId:
+            type: string
+            example: cg2t1@monetplus.cz
+        title: GetActivationCodeResponse.Data
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: GetActivationCodeResponse
+  GetActivationCodeResponse.Data:
+    type: object
+    properties:
+      code:
         type: string
         example: 240537
-        allowEmptyValue: false
       qrData:
         type: string
         format: byte
         example: UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==
-        allowEmptyValue: false
       userId:
         type: string
         example: cg2t1@monetplus.cz
-        allowEmptyValue: false
-    title: GetActivationCodeResponse
+    title: GetActivationCodeResponse.Data
   GetMethodInfoRequest:
     type: object
     required:
@@ -910,7 +1456,6 @@ definitions:
         type: array
         example:
           - PASSWORD
-        allowEmptyValue: false
         items:
           type: string
           enum:
@@ -918,16 +1463,89 @@ definitions:
             - ACTIVATION_CODE
             - SMS
             - CM
+            - SPNEGO
+            - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: GetMethodInfoRequest
   GetMethodInfoResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        properties:
+          methodInfo:
+            type: array
+            example:
+              - methodType: PASSWORD
+                state: ACTIVE
+                activeInstances: 1
+                instances:
+                  - instanceId: >-
+                      9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+                    state: ACTIVE
+                    instanceName: Swagger instance test name
+                  - instanceId: >-
+                      9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2
+                    state: INITIATED
+                    instanceName: Swagger instance test name_2
+                failedAttempts: 0
+                remainingAttempts: 3
+            items:
+              type: object
+              properties:
+                activeInstances:
+                  type: integer
+                  format: int32
+                blockedUntil:
+                  type: string
+                  format: date-time
+                failedAttempts:
+                  type: integer
+                  format: int32
+                instances:
+                  type: array
+                  items:
+                    type: object
+                methodType:
+                  type: string
+                  enum:
+                    - PASSWORD
+                    - ACTIVATION_CODE
+                    - SMS
+                    - CM
+                    - SPNEGO
+                    - TLS_CLIENT
+                remainingAttempts:
+                  type: integer
+                  format: int32
+                state:
+                  type: string
+                  enum:
+                    - ACTIVE
+                    - BLOCKED_MAN
+                    - BLOCKED_USAGE_TEMP
+                    - BLOCKED_USAGE_PERM
+                    - DEACTIVATED
+              title: MethodInfo
+        title: GetMethodInfoResponse.Data
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: GetMethodInfoResponse
+  GetMethodInfoResponse.Data:
     type: object
     properties:
       methodInfo:
@@ -937,18 +1555,54 @@ definitions:
             state: ACTIVE
             activeInstances: 1
             instances:
-              - instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
+              - instanceId: >-
+                  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
                 state: ACTIVE
                 instanceName: Swagger instance test name
-              - instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwb'
+              - instanceId: >-
+                  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2
                 state: INITIATED
-                instanceName: Swagger instance test name 2
+                instanceName: Swagger instance test name_2
             failedAttempts: 0
             remainingAttempts: 3
-        allowEmptyValue: false
         items:
-          $ref: '#/definitions/MethodInfo'
-    title: GetMethodInfoResponse
+          type: object
+          properties:
+            activeInstances:
+              type: integer
+              format: int32
+            blockedUntil:
+              type: string
+              format: date-time
+            failedAttempts:
+              type: integer
+              format: int32
+            instances:
+              type: array
+              items:
+                type: object
+            methodType:
+              type: string
+              enum:
+                - PASSWORD
+                - ACTIVATION_CODE
+                - SMS
+                - CM
+                - SPNEGO
+                - TLS_CLIENT
+            remainingAttempts:
+              type: integer
+              format: int32
+            state:
+              type: string
+              enum:
+                - ACTIVE
+                - BLOCKED_MAN
+                - BLOCKED_USAGE_TEMP
+                - BLOCKED_USAGE_PERM
+                - DEACTIVATED
+          title: MethodInfo
+    title: GetMethodInfoResponse.Data
   GetMethodParamsRequest:
     type: object
     required:
@@ -958,31 +1612,53 @@ definitions:
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: GetMethodParamsRequest
   GetMethodParamsResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        properties:
+          methodSpecific:
+            type: object
+            example:
+              algType: 2
+              salt: ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=
+        title: GetMethodParamsResponse.Data
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: GetMethodParamsResponse
+  GetMethodParamsResponse.Data:
     type: object
     properties:
       methodSpecific:
         type: object
         example:
           algType: 2
-          salt: 5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=
-        allowEmptyValue: false
-    title: GetMethodParamsResponse
+          salt: ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=
+    title: GetMethodParamsResponse.Data
   GetTransactionStateRequest:
     type: object
     required:
@@ -993,22 +1669,59 @@ definitions:
         format: byte
         example: >-
           41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        allowEmptyValue: false
       muid:
         type: string
         example: cg2t1
         description: it is empty for the case of an anonymous transaction
-        allowEmptyValue: true
+      tenant:
+        type: string
+        example: Monet+
     title: GetTransactionStateRequest
   GetTransactionStateResponse:
     type: object
     properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        required:
+          - state
+        properties:
+          muid:
+            type: string
+            example: cg2t1
+          state:
+            type: string
+            example: INITIATED
+            enum:
+              - INITIATED
+              - LOADED
+              - EXPIRED
+              - AUTHORIZED
+              - FAILED
+              - CANCELED
+        title: GetTransactionStateResponse.Data
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: GetTransactionStateResponse
+  GetTransactionStateResponse.Data:
+    type: object
+    required:
+      - state
+    properties:
       muid:
         type: string
+        example: cg2t1
       state:
         type: string
         example: INITIATED
-        allowEmptyValue: false
         enum:
           - INITIATED
           - LOADED
@@ -1016,13 +1729,10 @@ definitions:
           - AUTHORIZED
           - FAILED
           - CANCELED
-    title: GetTransactionStateResponse
-  IdPortCaseResponse:
+    title: GetTransactionStateResponse.Data
+  IdportCaseResponse:
     type: object
-    properties:
-      result:
-        $ref: '#/definitions/Result'
-    title: IdPortCaseResponse
+    title: IdportCaseResponse
   InitiateInstanceRequest:
     type: object
     required:
@@ -1031,48 +1741,70 @@ definitions:
     properties:
       methodSpecific:
         type: object
-        example:
-          value: BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM=
         description: depends on MethodType
-        allowEmptyValue: false
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       name:
         type: string
         example: Swagger instance test name
-        allowEmptyValue: true
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
       validTo:
         type: string
         format: date-time
         example: '2018-07-13T09:28:01Z'
-        allowEmptyValue: true
     title: InitiateInstanceRequest
   InitiateInstanceResponse:
     type: object
     properties:
-      instanceInfo:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        required:
+          - instanceInfo
+        properties:
+          instanceInfo:
+            example:
+              instanceId: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+              state: ACTIVE
+              instanceName: Swagger instance test name
+            $ref: '#/definitions/InstanceInfo'
+        title: InitiateInstanceResponse.Data
+      message:
         type: string
-        example:
-          instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-          state: INITIATED
-          instanceName: Swagger instance test name
-        allowEmptyValue: false
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: InitiateInstanceResponse
+  InitiateInstanceResponse.Data:
+    type: object
+    required:
+      - instanceInfo
+    properties:
+      instanceInfo:
+        example:
+          instanceId: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+          state: ACTIVE
+          instanceName: Swagger instance test name
+        $ref: '#/definitions/InstanceInfo'
+    title: InitiateInstanceResponse.Data
   InitiateTransactionRequest:
     type: object
     required:
@@ -1081,7 +1813,6 @@ definitions:
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - SMS
@@ -1089,249 +1820,194 @@ definitions:
       muid:
         type: string
         example: cg2t1
-        description: the anonymous transaction is established if MUID is missing
-        allowEmptyValue: true
+        description: it is empty for the case of an anonymous transaction
       notificationDestination:
         type: string
-        example: test destination
-        allowEmptyValue: true
+        example: IAM
       operationType:
         type: string
         example: AUTHENTICATION
-        allowEmptyValue: true
         enum:
           - AUTHENTICATION
           - AUTHORIZATION
       processingOptions:
-        $ref: '#/definitions/ProcessingOptions'
+        type: object
+        properties:
+          authorizationFlow:
+            type: string
+            example: ONLINE_OFFLINE
+            enum:
+              - ONLINE
+              - OFFLINE
+              - ONLINE_OFFLINE
+          offlineChallenge:
+            type: string
+            example: QR
+            enum:
+              - QR
+              - NONE
+              - QR_NONE
+        title: ProcessingOptions
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
       transactionData:
-        $ref: '#/definitions/TransactionData'
+        type: object
+        required:
+          - data
+          - locale
+          - template
+        properties:
+          data:
+            type: string
+            format: byte
+            example: >-
+              U1RYMCVUUk5fSUQlJVRSTl9USU1FJVMwJENBU0VNb2JpbGUgdGVjaG5pY2FsIHRyYW5zYWN0aW9uJCo=
+          locale:
+            example: cs
+            description: ISO 639-1
+            $ref: '#/definitions/Locale'
+          template:
+            type: string
+            example: AUTHENTICATION
+        title: TransactionData
       type:
         type: string
         example: PIN
-        description: for CM only
-        allowEmptyValue: true
         enum:
           - PIN
           - NO_PIN
-          - ALT_SECRET
+          - INFORMATION_MESSAGE
+          - ALT_SECRET_ACTIVATION
       validity:
         type: string
         format: date-time
-        example: '2020-10-10T05:05:05.235Z'
+        example: '2018-07-17T12:44:10.173Z'
         description: use the appropriate timestamp
-        allowEmptyValue: true
     title: InitiateTransactionRequest
   InitiateTransactionResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        required:
+          - caseId
+        properties:
+          caseId:
+            type: string
+            format: byte
+            example: >-
+              41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
+          methodSpecific:
+            type: object
+            example:
+              salt: ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=
+              cipherPublicKey: >-
+                MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==
+              algType: 2
+              nonce: l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o
+        title: InitiateTransactionResponse.Data
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: InitiateTransactionResponse
+  InitiateTransactionResponse.Data:
+    type: object
+    required:
+      - caseId
     properties:
       caseId:
         type: string
         format: byte
         example: >-
           41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
-        allowEmptyValue: false
       methodSpecific:
         type: object
         example:
-          salt: 5dpn/LfE8uoVqoTc+v5ujE1ftnVxhtJ0GkCPZQr37pY=
+          salt: ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=
           cipherPublicKey: >-
             MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==
           algType: 2
           nonce: l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o
-        allowEmptyValue: false
-    title: InitiateTransactionResponse
-  JSendActivateInstanceResponse:
+    title: InitiateTransactionResponse.Data
+  InstanceInfo:
     type: object
     properties:
-      status:
+      activated:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/ActivateInstanceResponse'
-    title: JSendActivateInstanceResponse
-  JSendActivateMethodResponse:
+        format: date-time
+      blocked:
+        type: string
+        format: date-time
+      deactivated:
+        type: string
+        format: date-time
+      instanceId:
+        type: string
+      instanceName:
+        type: string
+      lastAccess:
+        type: string
+        format: date-time
+      state:
+        type: string
+        enum:
+          - ACTIVE
+          - BLOCKED_MAN
+          - DEACTIVATED
+          - EXPIRED
+          - INITIATED
+      validTo:
+        type: string
+        format: date-time
+    title: InstanceInfo
+  Locale:
     type: object
     properties:
-      status:
+      country:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/ActivateMethodResponse'
-    title: JSendActivateMethodResponse
-  JSendBlockInstanceResponse:
-    type: object
-    properties:
-      status:
+      displayCountry:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/BlockInstanceResponse'
-    title: JSendBlockInstanceResponse
-  JSendBlockMethodResponse:
-    type: object
-    properties:
-      status:
+      displayLanguage:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/BlockMethodResponse'
-    title: JSendBlockMethodResponse
-  JSendCancelTransactionResponse:
-    type: object
-    properties:
-      status:
+      displayName:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/CancelTransactionResponse'
-    title: JSendCancelTransactionResponse
-  JSendDeactivateInstanceResponse:
-    type: object
-    properties:
-      status:
+      displayScript:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/DeactivateInstanceResponse'
-    title: JSendDeactivateInstanceResponse
-  JSendDeactivateMethodResponse:
-    type: object
-    properties:
-      status:
+      displayVariant:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/DeactivateMethodResponse'
-    title: JSendDeactivateMethodResponse
-  JSendGetActivationCodeResponse:
-    type: object
-    properties:
-      status:
+      extensionKeys:
+        type: array
+        items:
+          type: object
+          title: Character
+      iso3Country:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/GetActivationCodeResponse'
-    title: JSendGetActivationCodeResponse
-  JSendGetMethodInfoResponse:
-    type: object
-    properties:
-      status:
+      iso3Language:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/GetMethodInfoResponse'
-    title: JSendGetMethodInfoResponse
-  JSendGetMethodParamsResponse:
-    type: object
-    properties:
-      status:
+      language:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/GetMethodParamsResponse'
-    title: JSendGetMethodParamsResponse
-  JSendGetTransactionStateResponse:
-    type: object
-    properties:
-      status:
+      script:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/GetTransactionStateResponse'
-    title: JSendGetTransactionStateResponse
-  JSendInitiateInstanceResponse:
-    type: object
-    properties:
-      status:
+      unicodeLocaleAttributes:
+        type: array
+        items:
+          type: string
+      unicodeLocaleKeys:
+        type: array
+        items:
+          type: string
+      variant:
         type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/InitiateInstanceResponse'
-    title: JSendInitiateInstanceResponse
-  JSendInitiateTransactionResponse:
-    type: object
-    properties:
-      status:
-        type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/InitiateTransactionResponse'
-    title: JSendInitiateTransactionResponse
-  JSendSetInstancePropertyResponse:
-    type: object
-    properties:
-      status:
-        type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/SetInstancePropertyResponse'
-    title: JSendSetInstancePropertyResponse
-  JSendUnblockInstanceResponse:
-    type: object
-    properties:
-      status:
-        type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/UnblockInstanceResponse'
-    title: JSendUnblockInstanceResponse
-  JSendUnblockMethodResponse:
-    type: object
-    properties:
-      status:
-        type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/UnblockMethodResponse'
-    title: JSendUnblockMethodResponse
-  JSendVerifyTransactionResponse:
-    type: object
-    properties:
-      status:
-        type: string
-        example: success
-        allowEmptyValue: false
-      data:
-        allowEmptyValue: false
-        $ref: '#/definitions/VerifyTransactionResponse'
-    title: JSendVerifyTransactionResponse
+    title: Locale
   MethodInfo:
     type: object
     properties:
@@ -1355,6 +2031,8 @@ definitions:
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       remainingAttempts:
         type: integer
         format: int32
@@ -1373,7 +2051,6 @@ definitions:
       authorizationFlow:
         type: string
         example: ONLINE_OFFLINE
-        allowEmptyValue: true
         enum:
           - ONLINE
           - OFFLINE
@@ -1381,64 +2058,59 @@ definitions:
       offlineChallenge:
         type: string
         example: QR
-        allowEmptyValue: true
         enum:
           - QR
           - NONE
           - QR_NONE
     title: ProcessingOptions
-  Result:
-    type: object
-    properties:
-      code:
-        type: integer
-        format: int32
-      errorSpecificData:
-        $ref: '#/definitions/ErrorData'
-      message:
-        type: string
-    title: Result
   SetInstancePropertyRequest:
     type: object
     required:
       - instanceId
       - methodType
       - muid
-      - name
     properties:
       instanceId:
         type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
+        example: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       name:
         type: string
         example: Swagger instance test name
-        allowEmptyValue: true
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
       validTo:
         type: string
         format: date-time
         example: '2018-07-13T09:28:01Z'
-        allowEmptyValue: true
     title: SetInstancePropertyRequest
   SetInstancePropertyResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: SetInstancePropertyResponse
   TransactionData:
     type: object
@@ -1451,19 +2123,15 @@ definitions:
         type: string
         format: byte
         example: >-
-          PFdZU0lXWVMgeG1sbnM9Imh0dHA6Ly9tZXAubW9uZXRwbHVzLmN6IiB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB2ZXJzaW9uPSIxLjIiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL21lcC5tb25ldHBsdXMuY3ogbWVwX3d5c2l3eXNfMV8yLnhzZCI+DQoJPHQ+DQoJCTxsdlNwZWMgbD0iTsOhemV2IHRyYW5zYWtjZSIgbHdzPSIiIHdzPSIiPlDFmWlobMOhxaFlbsOtIGRvIGFwbGlrYWNlPC9sdlNwZWM+DQoJCTxsdiBpZD0iQVBQX0lEIiBsPSJBcGxpa2FjZSI+QkxVRTwvbHY+DQoJCTxsdiBpZD0iVFJBTlNBQ1RJT05fSUQiIGw9IklEIG9wZXJhY2UiPjE2MDcyNjAwMDAwMDA1NzwvbHY+DQoJCTxsdiBpZD0iQVBQTElDQVRJT05fTkFNRSIgbD0iTsOhemV2IGFwbGlrYWNlIj5CTFVFPC9sdj4NCgkJPGx2IGlkPSJUSU1FU1RBTVAiIGw9IkRhdHVtIGEgxI1hcyB0cmFuc2FrY2UiPjI2LjA3LjIwMTYgMTU6MjQ6MjA8L2x2Pg0KCQk8bHYgaWQ9IkNBU0VfTkFNRSIgbD0iTsOhemV2IHRyYW5zYWtjZSI+UMWZaWhsw6HFoWVuw60gZG8gYXBsaWthY2U8L2x2Pg0KCTwvdD4NCjwvV1lTSVdZUz4=
-        allowEmptyValue: false
+          U1RYMCVUUk5fSUQlJVRSTl9USU1FJVMwJENBU0VNb2JpbGUgdGVjaG5pY2FsIHRyYW5zYWN0aW9uJCo=
       locale:
-        type: string
         example: cs
         description: ISO 639-1
-        allowEmptyValue: false
+        $ref: '#/definitions/Locale'
       template:
         type: string
         example: AUTHENTICATION
-        allowEmptyValue: false
     title: TransactionData
-    description: 'it depends on methodType (for SMS and CM is required, for PWD isn''t'
   UnblockInstanceRequest:
     type: object
     required:
@@ -1473,28 +2141,38 @@ definitions:
     properties:
       instanceId:
         type: string
-        example: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
-        allowEmptyValue: false
+        example: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: UnblockInstanceRequest
   UnblockInstanceResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: UnblockInstanceResponse
   UnblockMethodRequest:
     type: object
@@ -1505,23 +2183,34 @@ definitions:
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: UnblockMethodRequest
   UnblockMethodResponse:
     type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
     title: UnblockMethodResponse
   VerifyTransactionRequest:
     type: object
@@ -1536,42 +2225,118 @@ definitions:
         example: >-
           41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf
         description: it is get from /initiateTransaction response
-        allowEmptyValue: false
       chap:
-        $ref: '#/definitions/Chap'
+        type: object
+        required:
+          - authProtocol
+          - challenge
+          - response
+          - username
+        properties:
+          authProtocol:
+            type: integer
+            format: int64
+            example: 1
+          challenge:
+            type: string
+            format: byte
+            example: MzM5MjA1
+          response:
+            type: string
+            format: byte
+            example: MzM5MjA1
+          username:
+            type: string
+            example: cg2t1
+        title: Chap
       code:
         type: string
         example: >-
           kuxejDzuNbSh1z6VGzYqo7Bv90IpfRavzGfxBYN9yl6D549zaSawq6+Cb0RDQLUz+vpFCgPBMHs73AQO1TpkVCACO/XiDfAf6P2ad61pPlXN02+L6fARtxXcOqowuM5AdPQioV4Byo1/guSjsT/BGNL0MpIjw5NgMtpB5NNw24+2PYx+8lzZM25NPTNaylTJNXBiCL3kBV/p68hc2p4EDzSSRjgA0uTH1oNMIqyNXXPOFGCKU9RSylrBnwLpCUkq
         description: it is computed from /initiateTransaction response
-        allowEmptyValue: false
       methodType:
         type: string
         example: PASSWORD
-        allowEmptyValue: false
         enum:
           - PASSWORD
           - ACTIVATION_CODE
           - SMS
           - CM
+          - SPNEGO
+          - TLS_CLIENT
       muid:
         type: string
         example: cg2t1
-        allowEmptyValue: false
       tenant:
         type: string
         example: Monet+
-        allowEmptyValue: true
     title: VerifyTransactionRequest
   VerifyTransactionResponse:
     type: object
     properties:
-      instanceInfo:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: object
+        properties:
+          instanceInfo:
+            example:
+              instanceId: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+              state: ACTIVE
+              instanceName: Swagger instance test name
+            $ref: '#/definitions/InstanceInfo'
+          method:
+            example:
+              - methodType: PASSWORD
+                state: ACTIVE
+                activeInstances: 1
+                instances:
+                  - instanceId: >-
+                      9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+                    state: ACTIVE
+                    instanceName: Swagger instance test name
+                  - instanceId: >-
+                      9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2
+                    state: INITIATED
+                    instanceName: Swagger instance test name_2
+                failedAttempts: 0
+                remainingAttempts: 3
+            $ref: '#/definitions/MethodInfo'
+        title: VerifyTransactionResponse.Data
+      message:
         type: string
+      status:
+        type: string
+        enum:
+          - success
+          - fail
+          - error
+    title: VerifyTransactionResponse
+  VerifyTransactionResponse.Data:
+    type: object
+    properties:
+      instanceInfo:
         example:
-          instanceId: 'PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa'
+          instanceId: 9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
           state: ACTIVE
           instanceName: Swagger instance test name
-          lastAccess: '2018-07-13T09:28:01Z'
-        allowEmptyValue: false
-    title: VerifyTransactionResponse
+        $ref: '#/definitions/InstanceInfo'
+      method:
+        example:
+          - methodType: PASSWORD
+            state: ACTIVE
+            activeInstances: 1
+            instances:
+              - instanceId: >-
+                  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3
+                state: ACTIVE
+                instanceName: Swagger instance test name
+              - instanceId: >-
+                  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2
+                state: INITIATED
+                instanceName: Swagger instance test name_2
+            failedAttempts: 0
+            remainingAttempts: 3
+        $ref: '#/definitions/MethodInfo'
+    title: VerifyTransactionResponse.Data

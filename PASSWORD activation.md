@@ -10,19 +10,19 @@ This flow describes how to activate PASSWORD method.
 * the PASSWORD method must be activated at first
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
+| `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  true |  2 |
 
 * REST API callback:
 **`IAPI/activateMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/activateMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
   "methodSpecific": {
@@ -34,7 +34,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
   "data": {
     "methodSpecific": {
       "algType": 2,
-      "salt": "+v88KHs1CoLQkV02flyOYuyDBx59HXCRXMMWIgJwASk="
+      "salt": "S4IA9/pt+mOclZ6bRlK48lYktaDdaAJHG16Fot6mXuA="
     }
   }
 }
@@ -46,35 +46,35 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 * creating instance in INITIATED state and saving the password hash
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `name` | instance friendly name |  true |  Swagger instance test name |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `methodSpecific.value` | base64-encoded password hash (according to algorithm type) |  true |  BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM= |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `name` | instance friendly name |  false |  Swagger instance test name |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
+| `methodSpecific.value` | base64-encoded password hash (according to algorithm type) |  false |  BRS2IIsHA/vX+burYewoRgi+DMXvOb+wabBiUMtNNPM= |
 
 * REST API callback:
 **`IAPI/initiateInstance`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
   "methodSpecific": {
-    "value": "JLL1rW5aI9EJgxmrBZCpngGqz+FIgx1+ln1HuqTAGCA="
+    "value": "SCJ0RI0Ra2lJUg2OMss2jhwYlmwUUvoGcTWSXg6naW4="
   },
-  "name": "JMTest - 2020-01-13 11-23-05.050"
+  "name": "JMTest - 2020-07-29 08-23-43.923"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "@type": "cz.monetplus.idport.model.InstanceInfo",
-      "instanceId": "PASSWORD:cg2t1:a8968b97-b27d-4880-a8aa-a35ed64be173",
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "PASSWORD:2ab8a723-c4df-4e31-b214-ed6d223b9fb1:cg2t1",
       "state": "INITIATED",
-      "instanceName": "JMTest - 2020-01-13 11-23-05.050"
+      "instanceName": "JMTest - 2020-07-29 08-23-43.923"
     }
   }
 }
@@ -83,31 +83,31 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 * confirmation of activation and transition of instance state to ACTIVE
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `instanceId` | instance identifier |  true |  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/activateInstance`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/activateInstance
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:a8968b97-b27d-4880-a8aa-a35ed64be173"
+  "instanceId": "PASSWORD:2ab8a723-c4df-4e31-b214-ed6d223b9fb1:cg2t1"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "@type": "cz.monetplus.idport.model.InstanceInfo",
-      "instanceId": "PASSWORD:cg2t1:a8968b97-b27d-4880-a8aa-a35ed64be173",
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "PASSWORD:2ab8a723-c4df-4e31-b214-ed6d223b9fb1:cg2t1",
       "state": "ACTIVE",
-      "instanceName": "JMTest - 2020-01-13 11-23-05.050"
+      "instanceName": "JMTest - 2020-07-29 08-23-43.923"
     }
   }
 }

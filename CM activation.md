@@ -10,30 +10,26 @@ This flow describes steps need to be done prior activation of the first instance
 * the CM method must be activated at first to be allowed to activate mobile instances
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/activateMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/activateMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
-  "methodType": "CM",
-  "methodSpecific": {
-    "algType": 2
-  }
+  "methodType": "CM"
 }
 {
   "status": "success",
   "data": {
     "methodSpecific": {
-      "salt": "sHHfuUGbOCDUQwJcG0fTej8o+9oHQj6AhGQWDwwtylQ="
+      "salt": "jR/4zwxmbaKnzR33SiEzLLPPhV6gSFrzISeeadpp5Us="
     }
   }
 }
@@ -42,31 +38,28 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 * the ACTIVATION_CODE method must at first to be allowed to generate activation codes
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
-| `methodSpecific.algType` | algorithm type for calculation of password hash and transaction verification code |  false |  2 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
+
 
 * REST API callback:
 **`IAPI/activateMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/activateMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
-  "methodType": "ACTIVATION_CODE",
-  "methodSpecific": {
-    "algType": 2
-  }
+  "methodType": "ACTIVATION_CODE"
 }
 {
   "status": "success",
   "data": {
     "instanceInfo": {
-      "@type": "cz.monetplus.idport.model.InstanceInfo",
-      "instanceId": "ACTIVATION_CODE:cg2t1:9d4505db-2c8a-406a-98cd-7e457ea7a7ec",
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "ACTIVATION_CODE:34aeb142-5619-4793-b60b-faed8ccaa18a:cg2t1",
       "state": "ACTIVE"
     }
   }
@@ -76,27 +69,26 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 * generate activation code for specified `muid`
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/activationCode`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/activationCode
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
-  "methodType": "CM",
   "activationType": "FULL"
 }
 {
   "status": "success",
   "data": {
-    "code": "025817",
+    "code": "802415",
     "userId": "cg2t1@monetplus.cz",
-    "qrData": "UVI1fDF8RTMzMDI4OEJ8Y2cydDFAbW9uZXRwbHVzLmN6fDAyNTgxNw=="
+    "qrData": "UVI1fDF8MjI3QjI0QjB8Y2cydDFAbW9uZXRwbHVzLmN6fDgwMjQxNQ=="
   }
 }
 ```

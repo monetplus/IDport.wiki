@@ -13,18 +13,18 @@ This section documents API callbacks for management of methods and instances, i.
 * get information about state and blocking rules of specified method types
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodTypes` | array of types of used methods |  false |  ["PASSWORD"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `methodTypes` | array of types of used methods |  true |  ["PASSWORD"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/methodInfo`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/methodInfo
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodTypes": [
     "PASSWORD"
@@ -51,26 +51,26 @@ POST http://${BASE_URL}/case-iapi/v1/methodInfo
 * method state remains unchanged
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `instanceId` | instance identifier |  true |  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/blockInstance`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/blockInstance
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:29dc89e8-4711-4517-8fbe-2f810a9732c5"
+  "instanceId": "PASSWORD:15059c3c-c3b4-48cf-8642-54c951caa3dd:cg2t1"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```
 ### Unblock instance
@@ -78,26 +78,26 @@ POST http://${BASE_URL}/case-iapi/v1/blockInstance
 * method state remains unchanged
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `instanceId` | instance identifier |  true |  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/unblockInstance`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/unblockInstance
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:29dc89e8-4711-4517-8fbe-2f810a9732c5"
+  "instanceId": "PASSWORD:15059c3c-c3b4-48cf-8642-54c951caa3dd:cg2t1"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```
 ### Deactivate instance
@@ -106,26 +106,26 @@ POST http://${BASE_URL}/case-iapi/v1/unblockInstance
 * method state remains unchanged
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `instanceId` | instance identifier |  false |  PASSWORD:cg2t1:nL6ZlKzC06ecUQV9yQs7ghx37jgutgwa |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `instanceId` | instance identifier |  true |  9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3 |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/deactivateInstance`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/deactivateInstance
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD",
-  "instanceId": "PASSWORD:cg2t1:29dc89e8-4711-4517-8fbe-2f810a9732c5"
+  "instanceId": "PASSWORD:15059c3c-c3b4-48cf-8642-54c951caa3dd:cg2t1"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```
 ### Block method
@@ -133,24 +133,24 @@ POST http://${BASE_URL}/case-iapi/v1/deactivateInstance
 * instances state remains unchanged but their usage is limited
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/blockMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/blockMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```
 ### Unblock method
@@ -158,24 +158,24 @@ POST http://${BASE_URL}/case-iapi/v1/blockMethod
 * instances state remains unchanged
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/unblockMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/unblockMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```
 ### Deactivate method
@@ -183,23 +183,23 @@ POST http://${BASE_URL}/case-iapi/v1/unblockMethod
 * all usable instances are deactivated
 * used parameters:
 
-| Parameter | Description | Optional | Value example |
+| Parameter | Description | Required | Value example |
 | --- | --- | --- | --- |
-| `methodType` | type of used method |  false |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
-| `muid` | user identifier |  false |  cg2t1 |
-| `tenant` | organisation name, if not supplied, default value from configuration is taken |  true |  Monet+ |
+| `methodType` | type of used method |  true |  ["PASSWORD","ACTIVATION_CODE","SMS","CM","SPNEGO","TLS_CLIENT"] |
+| `muid` | user identifier |  true |  cg2t1 |
+| `tenant` | organisation name, if not supplied, default value from configuration is taken |  false |  Monet+ |
 
 * REST API callback:
 **`IAPI/deactivateMethod`**
 ```
 POST http://${BASE_URL}/case-iapi/v1/deactivateMethod
 {
-  "tenant": "Monet+",
+  "tenant": "idport",
   "muid": "cg2t1",
   "methodType": "PASSWORD"
 }
 {
   "status": "success",
-  "data": {}
+  "data": null
 }
 ```
