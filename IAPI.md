@@ -271,7 +271,7 @@ POST /v1/activateMethod
 #### Example HTTP response
 
 ##### Response 200
-```json
+```json5
 {
   "code" : 0,
   "data" : {
@@ -286,7 +286,8 @@ POST /v1/activateMethod
       "validTo" : "string"
     },
     "methodSpecific" : {
-      "id" : "string"
+      "id" : "string",          // method specific configuration parameters (e.g. salt, encKey, ...)
+      "config": "object"        // method specific configuration objects  (e.g. password complexity)
     }
   },
   "message" : "string",
@@ -1183,13 +1184,21 @@ POST /v1/methodParams
 #### Example HTTP response
 
 ##### Response 200
-```json
+```json5
 {
   "code" : 0,
   "data" : {
     "methodSpecific" : {
       "algType" : 2,
       "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U="
+      "complexity": {                     // optional, based on method configuration
+        "minLength": 5,
+        "maxLength": 8,
+        "requiresDigits": true,
+        "requiresUppercaseLetters": true,
+        "requiresLowercaseLetters": true,
+        "requiresOtherCharacters": true
+      }
     }
   },
   "message" : "string",
