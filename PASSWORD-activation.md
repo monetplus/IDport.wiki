@@ -19,7 +19,7 @@ This flow describes how to activate PASSWORD method.
 
 * REST API callback:
 **`IAPI/activateMethod`**
-```
+```json5
 POST http://${BASE_URL}/case-iapi/v1/activateMethod
 {
   "tenant": "idport",
@@ -35,6 +35,14 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
     "methodSpecific": {
       "algType": 2,
       "salt": "S4IA9/pt+mOclZ6bRlK48lYktaDdaAJHG16Fot6mXuA="
+      "complexity": {                         // optional, based on PASSWORD method configuration
+        "minLength": 5,
+        "maxLength": 8,
+        "requiresDigits": true,
+        "requiresUppercaseLetters": true,
+        "requiresLowercaseLetters": true,
+        "requiresOtherCharacters": true
+      }
     }
   }
 }
@@ -56,7 +64,7 @@ POST http://${BASE_URL}/case-iapi/v1/activateMethod
 
 * REST API callback:
 **`IAPI/initiateInstance`**
-```
+```json5
 POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 {
   "tenant": "idport",
@@ -92,7 +100,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 
 * REST API callback:
 **`IAPI/activateInstance`**
-```
+```json5
 POST http://${BASE_URL}/case-iapi/v1/activateInstance
 {
   "tenant": "idport",
