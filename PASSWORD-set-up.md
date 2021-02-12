@@ -23,7 +23,7 @@ There are several use-cases that can utilize this flow, e.g.:
 
 * REST API callback:
 **`IAPI/methodParams`**
-```
+```json5
 POST http://${BASE_URL}/case-iapi/v1/methodParams
 {
   "tenant": "idport",
@@ -36,6 +36,14 @@ POST http://${BASE_URL}/case-iapi/v1/methodParams
     "methodSpecific": {
       "algType": 2,
       "salt": "S4IA9/pt+mOclZ6bRlK48lYktaDdaAJHG16Fot6mXuA="
+      "complexity": {                           // optional, based on PASSWORD method configuration
+        "minLength": 5,
+        "maxLength": 8,
+        "requiresDigits": true,
+        "requiresUppercaseLetters": true,
+        "requiresLowercaseLetters": true,
+        "requiresOtherCharacters": true
+      }
     }
   }
 }
@@ -57,7 +65,7 @@ POST http://${BASE_URL}/case-iapi/v1/methodParams
 
 * REST API callback:
 **`IAPI/initiateInstance`**
-```
+```json5
 POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 {
   "tenant": "idport",
@@ -93,7 +101,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateInstance
 
 * REST API callback:
 **`IAPI/activateInstance`**
-```
+```json5
 POST http://${BASE_URL}/case-iapi/v1/activateInstance
 {
   "tenant": "idport",
