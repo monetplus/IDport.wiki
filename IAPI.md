@@ -1188,7 +1188,7 @@ POST /v1/methodParams
 {
   "code" : 0,
   "data" : {
-    "methodSpecific" : {
+    "methodSpecific" : {                  // this example is PASSWORD method specific
       "algType" : 2,
       "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U="
       "complexity": {                     // optional, based on method configuration
