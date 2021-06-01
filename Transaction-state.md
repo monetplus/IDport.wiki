@@ -30,6 +30,7 @@ POST http://${BASE_URL}/case-iapi/v1/transactionState
     "state": "INITIATED"
   }
 }
+```
 ### Notification
 * if there is specified property `idport.transaction.${dest_key}.destination: ${notification-URL}` in IDport Config, it is possible to use `${dest_key}` as `notificationDestination` parameter during transaction initiation
 * used parameters:
