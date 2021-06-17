@@ -1,3 +1,4 @@
+
 # idport-case-iapi-docker
 
 
@@ -163,10 +164,10 @@ POST /v1/activateInstance
 ##### Request body
 ```json
 {
-  "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
-  "methodType" : "PASSWORD",
-  "muid" : "64728948",
-  "tenant" : "Monet+"
+  "instanceId": "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
+  "methodType": "PASSWORD",
+  "muid": "64728948",
+  "tenant": "Monet+"
 }
 ```
 
@@ -176,21 +177,15 @@ POST /v1/activateInstance
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "data" : {
-    "instanceInfo" : {
-      "activated" : "string",
-      "blocked" : "string",
-      "deactivated" : "string",
-      "instanceId" : "string",
-      "instanceName" : "string",
-      "lastAccess" : "string",
-      "state" : "string",
-      "validTo" : "string"
+  "data": {
+    "instanceInfo": {
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
+      "state": "ACTIVE",
+      "instanceName": "LGE LG-H440n"
     }
   },
-  "message" : "string",
-  "status" : "string"
+  "status": "success"
 }
 ```
 
@@ -273,25 +268,14 @@ POST /v1/activateMethod
 ##### Response 200
 ```json5
 {
-  "code" : 0,
-  "data" : {
-    "instanceInfo" : {
-      "activated" : "string",
-      "blocked" : "string",
-      "deactivated" : "string",
-      "instanceId" : "string",
-      "instanceName" : "string",
-      "lastAccess" : "string",
-      "state" : "string",
-      "validTo" : "string"
-    },
-    "methodSpecific" : {
-      "id" : "string",          // method specific configuration parameters (e.g. salt, encKey, ...)
-      "config": "object"        // method specific configuration objects  (e.g. password complexity)
+  "data": {
+    "methodSpecific": {
+      "@class": "cz.monetplus.idport.component.model.ActivationProperties$PwdMethodActivationProperties",
+      "algType": 2,
+      "salt": "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U="
     }
   },
-  "message" : "string",
-  "status" : "string"
+  "status": "success"
 }
 ```
 
@@ -370,14 +354,12 @@ POST /v1/activationCode
 ##### Response 200
 ```json
 {
-  "code" : 0,
   "data" : {
     "code" : "240537",
     "qrData" : "UVI1fDF8QTAzNDk0QkV8Y2cydDFAbW9uZXRwbHVzLmN6fDIzNzQyMQ==",
     "userId" : "cg2t1@monetplus.cz"
   },
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -458,9 +440,7 @@ POST /v1/blockInstance
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -540,9 +520,7 @@ POST /v1/blockMethod
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -623,9 +601,7 @@ POST /v1/cancelTransaction
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -706,9 +682,7 @@ POST /v1/deactivateInstance
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -788,9 +762,7 @@ POST /v1/deactivateMethod
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -858,7 +830,9 @@ POST /v1/initiateInstance
 ##### Request body
 ```json
 {
-  "methodSpecific" : "object",
+  "methodSpecific": {
+    "value": "RDzNDcHmmvrE/qWKYQx0v494ZllOKwMaex+YNr1dpgs="
+  },
   "methodType" : "PASSWORD",
   "muid" : "64728948",
   "name" : "Swagger instance test name",
@@ -873,21 +847,15 @@ POST /v1/initiateInstance
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "data" : {
-    "instanceInfo" : {
-      "activated" : "string",
-      "blocked" : "string",
-      "deactivated" : "string",
-      "instanceId" : "string",
-      "instanceName" : "string",
-      "lastAccess" : "string",
-      "state" : "string",
-      "validTo" : "string"
+  "data": {
+    "instanceInfo": {
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
+      "state": "ACTIVE",
+      "instanceName": "LGE LG-H440n"
     }
   },
-  "message" : "string",
-  "status" : "string"
+  "status": "success"
 }
 ```
 
@@ -966,22 +934,7 @@ POST /v1/initiateTransaction
   "tenant" : "Monet+",
   "transactionData" : {
     "data" : "U1RYMCVUUk5fSUQlJVRSTl9USU1FJVMwJENBU0VNb2JpbGUgdGVjaG5pY2FsIHRyYW5zYWN0aW9uJCo=",
-    "locale" : {
-      "country" : "string",
-      "displayCountry" : "string",
-      "displayLanguage" : "string",
-      "displayName" : "string",
-      "displayScript" : "string",
-      "displayVariant" : "string",
-      "extensionKeys" : [ { } ],
-      "iso3Country" : "string",
-      "iso3Language" : "string",
-      "language" : "string",
-      "script" : "string",
-      "unicodeLocaleAttributes" : [ "string" ],
-      "unicodeLocaleKeys" : [ "string" ],
-      "variant" : "string"
-    },
+    "locale" : "cs",
     "template" : "AUTHENTICATION"
   },
   "type" : "PIN",
@@ -995,18 +948,31 @@ POST /v1/initiateTransaction
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "data" : {
-    "caseId" : "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
-    "methodSpecific" : {
-      "salt" : "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=",
-      "cipherPublicKey" : "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
-      "algType" : 2,
-      "nonce" : "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
+  "data": {
+    "caseId": "41QHE14SDOdId+d+g9isQVRgpkPKRRAoYWcaLVt//BdW4VjjSf0QfEmMMPzRGo6wl1TCcx5GUtGFr8sfh315Tuj4AT/ea4sSyv9z7Tgklo2RhV9zMhDOh7bBI5vp+uPf",
+    "encryptionHeader": {
+      "alg": "ECDH-ES",
+      "enc": "A256GCM",
+      "epk": {
+        "crv": "P-521",
+        "kid": "e482445b-9276-4dcd-b602-d55fa3c03d05",
+        "kty": "EC",
+        "x": "AImgIrUIo4jouXSYc6KDkGFrbCoVYN0bB9m7UmSW_32rIeQvbyKd2tke2YagMePvNm50lQyb4JHWBQXPgXq6Cgzx",
+        "y": "ALl3_-nmRaQIB8yNy09wP6WsbYJWsHRuJVOY40kXADjNDWzendO1E_gOR1gNr0J5W5aVMIbbWglRxt4XMl1t_PIT"
+      }
+    },
+    "expiration": {
+      "seconds": 600,
+      "timestamp": "2018-07-17T12:44:10.173Z"
+    },
+    "methodSpecific": {
+      "salt": "ZyzptbmtG7VnA9621BbhcsWMAVFp6BKkHwK0FqxmB3U=",
+      "cipherPublicKey": "MIHfMA0GCSqGSIb3DQEBAQUAA4HNADCByQKBwQCbA+nA4Oyfe4OiFeYGRK8O02+q3ObJ3IZPhYw7SJ5ULhygpZNhIcL5X0c1c2/yHuVoD7PKmoguQUu5Jj5uRC2ovvC8+X+xPRfohrhw8IXQ/DJC8AqRifCCUWshL8qzA4NNzIDIcMG+gLstSHdcMt6+opQb7AemGPfKiWVYw8wsTI9omkfT5QeMWTGJjBD38DFTLzEua/E56lm4MKDM4rk2PxD0Va0h2aZG7T0F6RwqhM7YYLhbc9LVwr840U9/EfUCAwEAAQ==",
+      "algType": 2,
+      "nonce": "l9ned9tLn4hpytmcXjLS2hiYcs85iPDwM6Kx5QRxiPoNilzlAi8BoDxt7YJ/nQ1o"
     }
   },
-  "message" : "string",
-  "status" : "string"
+  "status": "success"
 }
 ```
 
@@ -1086,27 +1052,26 @@ POST /v1/methodInfo
 ##### Response 200
 ```json
 {
-  "code" : 0,
   "data" : {
     "methodInfo" : [ {
       "methodType" : "PASSWORD",
       "state" : "ACTIVE",
       "activeInstances" : 1,
       "instances" : [ {
+        "@type":  "cz.monetplus.idport.component.model.InstanceInfo",
         "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
         "state" : "ACTIVE",
-        "instanceName" : "Swagger instance test name"
+        "instanceName" : "LGE LG-H440n"
       }, {
         "instanceId" : "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3_2",
         "state" : "INITIATED",
-        "instanceName" : "Swagger instance test name_2"
+        "instanceName" : "LGE LG-H440n_2"
       } ],
       "failedAttempts" : 0,
       "remainingAttempts" : 3
     } ]
   },
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -1186,7 +1151,6 @@ POST /v1/methodParams
 ##### Response 200
 ```json5
 {
-  "code" : 0,
   "data" : {
     "methodSpecific" : {                  // this example is PASSWORD method specific
       "algType" : 2,
@@ -1201,8 +1165,7 @@ POST /v1/methodParams
       }
     }
   },
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -1347,9 +1310,7 @@ POST /v1/setInstanceProperty
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -1429,13 +1390,10 @@ POST /v1/transactionState
 ##### Response 200
 ```json
 {
-  "code" : 0,
   "data" : {
-    "muid" : "cg2t1",
     "state" : "INITIATED"
   },
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -1516,9 +1474,7 @@ POST /v1/unblockInstance
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -1598,9 +1554,7 @@ POST /v1/unblockMethod
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "message" : "string",
-  "status" : "string"
+  "status" : "success"
 }
 ```
 
@@ -1688,30 +1642,16 @@ POST /v1/verifyTransaction
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "data" : {
-    "instanceInfo" : {
-      "activated" : "string",
-      "blocked" : "string",
-      "deactivated" : "string",
-      "instanceId" : "string",
-      "instanceName" : "string",
-      "lastAccess" : "string",
-      "state" : "string",
-      "validTo" : "string"
-    },
-    "method" : {
-      "activeInstances" : 0,
-      "blockedUntil" : "string",
-      "failedAttempts" : 0,
-      "instances" : [ "object" ],
-      "methodType" : "string",
-      "remainingAttempts" : 0,
-      "state" : "string"
+  "data": {
+    "instanceInfo": {
+      "@type": "cz.monetplus.idport.component.model.InstanceInfo",
+      "instanceId": "9e67b9e786c8a156b6135107841ed44c12e93420be366a02ba91f6fd0efc84c3",
+      "state": "ACTIVE",
+      "instanceName": "LGE LG-H440n",
+      "lastAccess": "2021-06-07T09:13:47.123758Z"
     }
   },
-  "message" : "string",
-  "status" : "string"
+  "status": "success"
 }
 ```
 
