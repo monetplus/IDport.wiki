@@ -87,16 +87,64 @@ GET /v1/accessCase
 ##### Response 200
 ```json
 {
-  "code" : 0,
-  "data" : {
-    "list" : [ {
-      "id" : "string",
-      "type" : "string"
-    } ],
-    "tenant" : "Monet+"
-  },
-  "message" : "string",
-  "status" : "string"
+  "status": "success",
+  "data": {
+    "tenant": "idport",
+    "list": [
+      {
+        "id": "blockingRules",
+        "type": "readwrite"
+      },
+      {
+        "id": "blockMethod",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "blockInstance",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "deactivateMethod",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "deactivateInstance",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "initiateInstance",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "setInstanceProperty",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "getActivationCode",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "activateInstance",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "activateMethod",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "unblockInstance",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "unblockMethod",
+        "type": "onbehalfof"
+      },
+      {
+        "id": "getMethodInfo",
+        "type": "onbehalfof"
+      }
+    ]
+  }
 }
 ```
 
