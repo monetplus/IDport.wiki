@@ -1276,7 +1276,29 @@ GET /v1/ping
 
 ##### Response 200
 ```json
-{ }
+{
+  "status": "success",
+  "data": {
+    "details": [
+      {
+        "resource": "APP",
+        "code": 0,
+        "detail": {
+          "version": "1.3.0",
+          "module": "IDPORT - CASE IAPI Docker Module"
+        }
+      },
+      {
+        "resource": "DB",
+        "code": 0
+      },
+      {
+        "resource": "CASECore",
+        "code": 0
+      }
+    ]
+  }
+}
 ```
 
 </details>
