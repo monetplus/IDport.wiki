@@ -3,7 +3,8 @@
 This flow describes how to initiate and verify PASSWORD transaction.
 1. [Initiate login with password](#initiate-login-with-password) **`IAPI/initiateTransaction`**
 2. [Calculate crypto with password](#calculate-crypto-with-password)
-3. [Verify PASSWORD transaction](#verify-password-transaction) **`IAPI/verifyTransaction`**
+3. [Encrypt password hash with RSA key](#encrypt-password-hash-with-rsa-key)
+4. [Verify PASSWORD transaction](#verify-password-transaction) **`IAPI/verifyTransaction`**
 
 ### Initiate login with password
 * initiate transaction for specified `muid` and `methodType = PASSWORD`
