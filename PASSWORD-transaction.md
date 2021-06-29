@@ -50,9 +50,11 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 ### Calculate crypto with password
 * for `algType = 2`
   * calculation of `transaction verification code = sha256(sha256(salt||password)||nonce)` where `password` is password supplied by user, `salt` is parameter `.data.methodSpecific.salt` from **`IAPI/activateMethod`** response and `nonce` is parameter `.data.methodSpecific.nonce` from **`IAPI/intiateTransaction`** response.
+### Encrypt password hash with RSA key
+* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
+* algorithm `RSA/ECB/PKCS1Padding` is used for encryption and password hash enters encryption as a Base64 byte array
 ### Verify PASSWORD transaction
 * transaction verification with `code` = transaction verification code calculated with cryptography in previous step
-* `code` can be optionally encrypted with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
 * used parameters:
 
 | Parameter | Description | Required | Value example |
