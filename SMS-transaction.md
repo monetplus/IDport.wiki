@@ -50,6 +50,7 @@ POST http://${BASE_URL}/case-iapi/v1/initiateTransaction
 ### Encrypt SMS code with RSA key
 * optional step
 * encrypt code from SMS with RSA `methodSpecific.cipherPublicKey` from **`IAPI/initiateTransaction`** response (if provided)
+* algorithm `RSA/ECB/PKCS1Padding` is used for encryption and SMS OTP enters encryption as a UTF8 byte array
 ### Verify SMS transaction
 * transaction verification with `code` = (encrypted) SMS code from previous step
 * used parameters:
