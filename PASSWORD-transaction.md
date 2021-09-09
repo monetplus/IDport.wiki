@@ -1,12 +1,12 @@
 # PASSWORD transaction
 
 This flow describes how to initiate and verify PASSWORD transaction.
-1. [Initiate login with password](#initiate-login-with-password) **`IAPI/initiateTransaction`**
+1. [Initiate password verification](#initiate-password-verification) **`IAPI/initiateTransaction`**
 2. [Calculate crypto with password](#calculate-crypto-with-password)
 3. [Encrypt password hash with RSA key](#encrypt-password-hash-with-rsa-key)
 4. [Verify PASSWORD transaction](#verify-password-transaction) **`IAPI/verifyTransaction`**
 
-### Initiate login with password
+### Initiate password verification
 * initiate transaction for specified `muid` and `methodType = PASSWORD`
 * used parameters:
 
