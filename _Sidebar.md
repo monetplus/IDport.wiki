@@ -20,7 +20,7 @@
   * CM
     * [Activation](cm-activation)
     * [Online login](cm-online-login)
-    * [Login with OTP](cm-login-with-otp)
+    * [Verification with OTP](cm-verification-with-otp)
     * [Online transaction](cm-online-transaction)
     * [Offline transaction](cm-offline-transaction)
     * [Anonymous QR code](cm-anonymous-qr-code)
