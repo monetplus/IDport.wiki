@@ -1,11 +1,11 @@
-# CM login with OTP
+# CM verification with OTP
 
 This flow describes how to initiate transaction for authentication and verify it with OTP generated in offline mobile device.
-1. [Initiate offline login](#initiate-offline-login) **`IAPI/initiateTransaction`**
+1. [Initiate offline verification](#initiate-offline-verification) **`IAPI/initiateTransaction`**
 2. [Get OTP from mobile app](#get-otp-from-mobile-app)
 3. [Verify CM offline transaction](#verify-cm-offline-transaction) **`IAPI/verifyTransaction`**
 
-### Initiate offline login
+### Initiate offline verification
 * initiate authentication transaction with OTP from offline mobile instance
 * specific parameters setting:
   * `operationType = AUTHENTICATION`
