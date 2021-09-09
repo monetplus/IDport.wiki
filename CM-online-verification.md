@@ -1,10 +1,10 @@
-# CM online login
+# CM online verification
 
 This flow describes how to initiate transaction for authentication with online mobile device.
-1. [Initiate online login](#initiate-online-login) **`IAPI/initiateTransaction`**
+1. [Initiate online verification](#initiate-online-verification) **`IAPI/initiateTransaction`**
 2. [Authorize transaction in mobile app](#authorize-transaction-in-mobile-app)
 
-### Initiate online login
+### Initiate online verification
 * initiate authentication with online mobile instance
 * specific parameters setting:
   * `operationType = AUTHENTICATION`
