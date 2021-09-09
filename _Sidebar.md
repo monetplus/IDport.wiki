@@ -19,7 +19,7 @@
     * [Transaction](sms-transaction)
   * CM
     * [Activation](cm-activation)
-    * [Online login](cm-online-login)
+    * [Online verification](cm-online-verification)
     * [Verification with OTP](cm-verification-with-otp)
     * [Online transaction](cm-online-transaction)
     * [Offline transaction](cm-offline-transaction)
