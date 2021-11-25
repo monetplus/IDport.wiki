@@ -4,10 +4,11 @@
   * [Wildfly](Wildfly)
   * [Architecture](idport-architecture)
 * REST API
-  * [IAPI](iapi)
+  * [IAPI 1.3](iapi-1.3)
+  * [IAPI 1.4](iapi-1.4)
   * [IAM](iam)
 * [Model](model)
-* [Scenarios](flow)
+* [Scenarios (1.3)](flow)
   * [Method and instance management](method-and-instance-management)
   * [Transaction state](transaction-state)
   * PASSWORD
